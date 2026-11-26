@@ -1,0 +1,11 @@
+Phase A: 2 threads, per-thread stream, no CPPN encode
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+A-stream: OK in 38.1s  accs=[0.809, 0.91]
+Phase B: 2 threads, default stream, no CPPN encode
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+B-nostream: OK in 34.8s  accs=[0.84, 0.933]
+Phase C: 2 threads, per-thread stream, WITH CPPN encode
+C-cppn: OK in 30.8s  accs=[0.764, 0.756]
+bisect done
