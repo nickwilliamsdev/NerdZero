@@ -27,3 +27,138 @@ scoring random on all 120 official tasks...
   random task 60/120 (mean@300 so far 0.923)
   random task 70/120 (mean@300 so far 0.924)
   random task 80/120 (mean@300 so far 0.923)
+  random task 90/120 (mean@300 so far 0.918)
+  random task 100/120 (mean@300 so far 0.920)
+  random task 110/120 (mean@300 so far 0.918)
+
+genome           |  mean@100 |  mean@300 | solved@300
+--------------------------------------------------
+grid15-winner    |    0.9631 |    0.9992 |  119/120
+random           |    0.7731 |    0.9183 |   42/120
+
+HARD tasks (random@300 < 0.9): 33 of 120
+  grid15-winner solves 33/33 of those hard tasks
+
+gap (grid15-winner - random): @100 = +0.1900   @300 = +0.0809
+
+Per-task (id, random@300, g15@300) sorted by random@300 ascending:
+  981571dc  rand300=0.352 g15_300=1.000  HARD SOLVED
+  a6f40cea  rand300=0.446 g15_300=1.000  HARD SOLVED
+  6ffbe589  rand300=0.540 g15_300=1.000  HARD SOLVED
+  6e4f6532  rand300=0.570 g15_300=1.000  HARD SOLVED
+  67e490f4  rand300=0.612 g15_300=1.000  HARD SOLVED
+  135a2760  rand300=0.665 g15_300=1.000  HARD SOLVED
+  0934a4d8  rand300=0.688 g15_300=1.000  HARD SOLVED
+  fc7cae8d  rand300=0.710 g15_300=1.000  HARD SOLVED
+  1818057f  rand300=0.729 g15_300=1.000  HARD SOLVED
+  b99e7126  rand300=0.741 g15_300=1.000  HARD SOLVED
+  edb79dae  rand300=0.758 g15_300=1.000  HARD SOLVED
+  de809cff  rand300=0.760 g15_300=1.000  HARD SOLVED
+  800d221b  rand300=0.762 g15_300=1.000  HARD SOLVED
+  d8e07eb2  rand300=0.767 g15_300=1.000  HARD SOLVED
+  b5ca7ac4  rand300=0.785 g15_300=1.000  HARD SOLVED
+  8b7bacbf  rand300=0.788 g15_300=1.000  HARD SOLVED
+  269e22fb  rand300=0.790 g15_300=1.000  HARD SOLVED
+  aa4ec2a5  rand300=0.813 g15_300=1.000  HARD SOLVED
+  58f5dbd5  rand300=0.822 g15_300=1.000  HARD SOLVED
+  7b0280bc  rand300=0.831 g15_300=1.000  HARD SOLVED
+  e87109e9  rand300=0.833 g15_300=1.000  HARD SOLVED
+  64efde09  rand300=0.836 g15_300=1.000  HARD SOLVED
+  db0c5428  rand300=0.837 g15_300=0.997  HARD SOLVED
+  e3721c99  rand300=0.839 g15_300=1.000  HARD SOLVED
+  4c416de3  rand300=0.846 g15_300=1.000  HARD SOLVED
+  bf45cf4b  rand300=0.861 g15_300=1.000  HARD SOLVED
+  b10624e5  rand300=0.863 g15_300=1.000  HARD SOLVED
+  dfadab01  rand300=0.870 g15_300=1.000  HARD SOLVED
+  5dbc8537  rand300=0.878 g15_300=1.000  HARD SOLVED
+  4e34c42c  rand300=0.882 g15_300=1.000  HARD SOLVED
+  71e489b6  rand300=0.882 g15_300=1.000  HARD SOLVED
+  221dfab4  rand300=0.890 g15_300=1.000  HARD SOLVED
+  a251c730  rand300=0.894 g15_300=1.000  HARD SOLVED
+  db695cfb  rand300=0.904 g15_300=1.000       SOLVED
+  13e47133  rand300=0.905 g15_300=1.000       SOLVED
+  195c6913  rand300=0.910 g15_300=1.000       SOLVED
+  7c66cb00  rand300=0.914 g15_300=1.000       SOLVED
+  7491f3cf  rand300=0.914 g15_300=1.000       SOLVED
+  7ed72f31  rand300=0.920 g15_300=1.000       SOLVED
+  45a5af55  rand300=0.923 g15_300=1.000       SOLVED
+  6e453dd6  rand300=0.925 g15_300=1.000       SOLVED
+  a32d8b75  rand300=0.933 g15_300=1.000       SOLVED
+  c7f57c3e  rand300=0.935 g15_300=1.000       SOLVED
+  4c7dc4dd  rand300=0.938 g15_300=1.000       SOLVED
+  2ba387bc  rand300=0.938 g15_300=1.000       SOLVED
+  16b78196  rand300=0.940 g15_300=1.000       SOLVED
+  142ca369  rand300=0.941 g15_300=1.000       SOLVED
+  cbebaa4b  rand300=0.946 g15_300=1.000       SOLVED
+  8b9c3697  rand300=0.952 g15_300=1.000       SOLVED
+  a395ee82  rand300=0.952 g15_300=1.000       SOLVED
+  2d0172a1  rand300=0.955 g15_300=1.000       SOLVED
+  65b59efc  rand300=0.955 g15_300=1.000       SOLVED
+  3a25b0d8  rand300=0.959 g15_300=1.000       SOLVED
+  36a08778  rand300=0.959 g15_300=1.000       SOLVED
+  7b3084d4  rand300=0.960 g15_300=1.000       SOLVED
+  b9e38dc0  rand300=0.962 g15_300=1.000       SOLVED
+  16de56c4  rand300=0.962 g15_300=1.000       SOLVED
+  4a21e3da  rand300=0.966 g15_300=1.000       SOLVED
+  38007db0  rand300=0.970 g15_300=1.000       SOLVED
+  80a900e0  rand300=0.971 g15_300=1.000       SOLVED
+  581f7754  rand300=0.972 g15_300=1.000       SOLVED
+  8698868d  rand300=0.972 g15_300=1.000       SOLVED
+  c4d067a0  rand300=0.974 g15_300=1.000       SOLVED
+  2c181942  rand300=0.974 g15_300=1.000       SOLVED
+  7666fa5d  rand300=0.977 g15_300=1.000       SOLVED
+  62593bfd  rand300=0.978 g15_300=0.999       SOLVED
+  8e5c0c38  rand300=0.979 g15_300=0.911       miss
+  88e364bc  rand300=0.982 g15_300=1.000       SOLVED
+  cb2d8a2c  rand300=0.984 g15_300=1.000       SOLVED
+  a25697e4  rand300=0.984 g15_300=1.000       SOLVED
+  faa9f03d  rand300=0.986 g15_300=1.000       SOLVED
+  e12f9a14  rand300=0.986 g15_300=1.000       SOLVED
+  8f215267  rand300=0.987 g15_300=1.000       SOLVED
+  8f3a5a89  rand300=0.987 g15_300=1.000       SOLVED
+  5545f144  rand300=0.988 g15_300=1.000       SOLVED
+  2b83f449  rand300=0.988 g15_300=1.000       SOLVED
+  d59b0160  rand300=0.988 g15_300=1.000       SOLVED
+  7b80bb43  rand300=0.990 g15_300=1.000       SOLVED
+  409aa875  rand300=0.992 g15_300=1.000       SOLVED
+  247ef758  rand300=0.993 g15_300=1.000       SOLVED
+  a47bf94d  rand300=0.995 g15_300=1.000       SOLVED
+  9bbf930d  rand300=0.996 g15_300=1.000       SOLVED
+  271d71e2  rand300=0.997 g15_300=1.000       SOLVED
+  dd6b8c4b  rand300=1.000 g15_300=1.000       SOLVED
+  f931b4a8  rand300=1.000 g15_300=1.000       SOLVED
+  eee78d87  rand300=1.000 g15_300=1.000       SOLVED
+  1ae2feb7  rand300=1.000 g15_300=1.000       SOLVED
+  f560132c  rand300=1.000 g15_300=1.000       SOLVED
+  21897d95  rand300=1.000 g15_300=1.000       SOLVED
+  20270e3b  rand300=1.000 g15_300=1.000       SOLVED
+  291dc1e1  rand300=1.000 g15_300=1.000       SOLVED
+  da515329  rand300=1.000 g15_300=1.000       SOLVED
+  e8686506  rand300=1.000 g15_300=1.000       SOLVED
+  28a6681f  rand300=1.000 g15_300=1.000       SOLVED
+  dbff022c  rand300=1.000 g15_300=1.000       SOLVED
+  e376de54  rand300=1.000 g15_300=1.000       SOLVED
+  d35bdbdc  rand300=1.000 g15_300=1.000       SOLVED
+  20a9e565  rand300=1.000 g15_300=1.000       SOLVED
+  35ab12c3  rand300=1.000 g15_300=1.000       SOLVED
+  b0039139  rand300=1.000 g15_300=1.000       SOLVED
+  53fb4810  rand300=1.000 g15_300=1.000       SOLVED
+  58490d8a  rand300=1.000 g15_300=1.000       SOLVED
+  446ef5d2  rand300=1.000 g15_300=1.000       SOLVED
+  5961cc34  rand300=1.000 g15_300=1.000       SOLVED
+  3e6067c3  rand300=1.000 g15_300=1.000       SOLVED
+  3dc255db  rand300=1.000 g15_300=1.000       SOLVED
+  78332cb0  rand300=1.000 g15_300=1.000       SOLVED
+  88bcf3b4  rand300=1.000 g15_300=1.000       SOLVED
+  b6f77b65  rand300=1.000 g15_300=1.000       SOLVED
+  89565ca0  rand300=1.000 g15_300=1.000       SOLVED
+  9385bd28  rand300=1.000 g15_300=1.000       SOLVED
+  97d7923e  rand300=1.000 g15_300=1.000       SOLVED
+  4c3d4a41  rand300=1.000 g15_300=1.000       SOLVED
+  9aaea919  rand300=1.000 g15_300=1.000       SOLVED
+  332f06d7  rand300=1.000 g15_300=1.000       SOLVED
+  136b0064  rand300=1.000 g15_300=1.000       SOLVED
+  31f7f899  rand300=1.000 g15_300=1.000       SOLVED
+  abc82100  rand300=1.000 g15_300=1.000       SOLVED
+  898e7135  rand300=1.000 g15_300=1.000       SOLVED
+  7b5033c1  rand300=1.000 g15_300=1.000       SOLVED

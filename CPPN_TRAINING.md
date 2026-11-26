@@ -718,13 +718,59 @@ Three findings:
 3. random@20 (0.578) is a transient plateau, not a pattern (10 and 300
    bracket it normally).
 
-**Current decisive number in flight:** the all-120 official baseline
-(`eval_all120_grid30.py`, grid-15 winner + random, 120 tasks, single
-300-step pass read @100 and @300, per-task streamed to
-`eval_all120_grid30.jsonl`). ~8 h on the shared GB10. This gives the
-genome's full-set performance on the true distribution, the per-task
-failure list (where random@300 < 0.90 = "hard"), and how many hard tasks
-the genome solves — the failure tasks are what the next iteration targets.
+**ALL-120 official baseline RESULT (`eval_all120_grid30.txt`/`.jsonl`,
+grid-15 winner vs random, all 120 official tasks, single 300-step pass read
+@100 and @300):**
+
+| genome | mean@100 | mean@300 | solved@300 |
+|---|---|---|---|
+| **grid-15 winner (transferred)** | **0.9631** | **0.9992** | **119/120** |
+| random | 0.7731 | 0.9183 | 42/120 |
+
+- **The transferred grid-15 genome solves 119 of 120 official test tasks
+  at 300 steps** (mean 0.9992). The 33 "hard" tasks (random@300 < 0.90)
+  are ALL solved by the genome (33/33, 31 of them at 1.000) — random
+  scores 0.352–0.878 on them, the genome 0.997–1.000. The single miss:
+  task 8e5c0c38 (genome 0.911 @300, 0.994 @100 — it DEGRADES from 100 to
+  300 steps, and random actually scores higher at 300, 0.979: a task the
+  long in-context run overfits).
+- The genome's value is now fully quantified on the true distribution:
+  +0.190 @100 steps (sample efficiency: 0.963 vs 0.773), +0.081 @300
+  (real accuracy: 0.999 vs 0.918).
+- **This resets the bar for the in-flight grid-30 runs**: the cheap option
+  (transfer the grid-15 genome, run at grid 30) is already 119/120. The
+  pop16/pop32 grid-30-native runs must beat 0.9992 @300 and 0.9631 @100
+  to justify the retraining — with 119/120 solved, the only room is the
+  0.08 @300 gap to random and the one degraded task.
+
+### 2026-11-26: memory footprint + population-size lever
+
+**VRAM is not the constraint.** The GB10 is a unified-memory system (no
+discrete VRAM): ~121 GB total, ~43 GB available. Per-process footprint is
+tiny — the pop16 training run holds ~1.4 GB, the all-120 eval ~1.9 GB, and
+the vLLM serving engine (the model) holds ~56 GB. nerd-muzero uses ~3 GB
+total. Crucially, **population size costs wall-time, not memory**:
+`evaluate_genome` builds ONE phenotype (~69k params ≈ 0.3 MB), adapts it,
+scores it, frees it, before the next genome (sequential `for genome in
+population` loop, not batched). So pop 32/48/100 are memory-safe; the only
+cost is more eval work per generation.
+
+**Has larger population helped historically? Yes.** The one clean
+same-recipe pop A/B in the logs: `sweep_lr10_e12_s0` (**pop=8**) winner
+fitness **0.7214** vs `sweep_lr10_e12_pop16_s0` (**pop=16**) **0.7522** —
+same gated-d48 recipe, only population differs. **pop 8->16 gained +0.031**
+in-sample and the pop16 genome became the champion (0.8547 -> 1.0 under
+Adam). So the direction is validated; the open question is only the
+marginal 16->32.
+
+**In flight (launched 2026-11-26):** pop=32 run, a controlled same-seed A/B
+against the in-flight pop16 run (`launch_grid30_adam_pop32_e12_s0.sh`,
+identical grid-30 recipe EXCEPT pop 16->32, seed 0, 30 gens, per-gen
+checkpoint `cppn_arc_grid30_adam100_pop32_e12_s0.pkl.ckpt`). Verdict:
+compare the two best-seen fitness trajectories gen-by-gen, then the winners
+on the all-120 official set. Caveat: both runs now share the contended GB10,
+so BOTH run ~2x slower (pop16 at ~3.5 h/gen -> ~7 h/gen; pop32 is 2x the
+per-gen eval work of pop16 by construction). Memory is unaffected.
 
 ## File map
 
@@ -745,6 +791,7 @@ the genome solves — the failure tasks are what the next iteration targets.
 | `eval_ckpt_set13.py` / `eval_ckpt_gen26_set13.txt` | early-read harness: scores the in-flight `.ckpt` vs the old best on set-13 Adam-300, so the run can be judged before it ends. Gen-26 result: **1.0000** (first 16/16 on set-13) vs old best 0.9837 (2026-11-24). |
 | `launch_adam300_pop16_e12_s0.sh` | launch for the grid-15 Adam meta-selection run (pop16/e12/lr0.1/30 gens, `--in-context-optimizer adam --adam-lr 0.01 --eval-sgd-steps 100`). |
 | `launch_grid30_adam_pop16_e12_s0.sh` | grid-30 Adam meta-selection launch (pop16/e12, rotating 12-task eval from the full 1000-task pool — fixes the fixed-eval saturation). |
+| `launch_grid30_adam_pop32_e12_s0.sh` | pop=32 version of the grid-30 run — controlled same-seed A/B on population size vs the pop16 run (VRAM-neutral; costs 2x wall-time per gen). |
 | `diag_adam_budget_grid30.py` / `.txt` | grid-30 eval-budget probe (10/20/50/100/300 read off one 300-step pass, grid-15 winner vs random, 16 grid-30 tasks). Result: 100-step selection validated; random-300 hits 0.9988 (2026-11-25). |
 | `diag_selection_noise.py` / `.txt` | selection-noise floor: same genome, 4 independent episode draws, 12 grid-30 tasks @100 steps. Result: std 0.0258 across draws, but within-gen ranking is noise-free (shared episodes) → in-flight protocol sound (2026-11-25). |
 | `diag_official_budget_grid30.py` / `.txt` | OFFICIAL big-grid budget probe: grid-15 winner (transferred) + grid-30 native gen-13 ckpt + random on 12 official tasks (grid>15, grid-15 couldn't run them), single 300-step pass read at 10/20/50/100/300. Result: random@300 = 0.8607 on official (vs 0.9988 on train pool) → genome is LOAD-BEARING on the true test distribution; g30-native ≈ g15-transfer so far (2026-11-25). |
