@@ -190,7 +190,23 @@ steps where random needs 300).
 - **grid-30 pop=32 run** — identical recipe, only population 16→32, same
   seed 0, so it is a controlled A/B on population size. (VRAM-neutral; costs
   2× wall-time per gen.)
-- **Efficiency work — result (2026-11-26):** the eval loop IS the bottleneck
+- **Grid-30 pop16 run RESULT (30 gens done, 2026-11-27):** trajectory
+climbed 0.96 → **0.9968 (gen 22, the peak) → 0.9915 (gen 30, saved
+winner)**. In-sample selection kept finding signal all the way through
+(no saturation, rotating 12-task eval from the 1000-task pool did its
+job). The saved winner is NOT the best-seen (0.9915 < 0.9968) —
+`best_seen` checkpointing is exactly why that peak is recoverable;
+both genomes are now being scored on the all-120 official set
+(`eval_g30_pop16_all120.py`) to answer: did grid-30-native selection
+beat the grid-15-transfer bar (0.9631@100 / 0.9992@300 / 119 solved)?
+
+**Grid-30 pop32 run (still in flight):** gen 5/30, early best 0.9924
+(gen 5) — already at the pop16 run's final-gen in-sample level in one
+sixth of the generations, though in-sample fitness is not the final
+yardstick (all-120 is). Slower per gen than pop16 (~14–18k s vs ~8–12k
+s): double the genomes to evaluate + shared GPU.
+
+**Efficiency work — result (2026-11-26):** the eval loop IS the bottleneck
 (~69k-param phenotype adapted 100–300 steps per task per genome, all
 sequential). Tested CPU-thread + per-thread-CUDA-stream parallelization of
 the per-task eval (`bench_parallel_eval2.py`, 12 grid-30 episodes, 100 Adam
