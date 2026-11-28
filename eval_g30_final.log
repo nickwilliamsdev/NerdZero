@@ -1,0 +1,20 @@
+[g30-final] 120 official tasks at grid 30
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [g30-final] task 0/120 (mean@300 so far 1.000)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [g30-final] task 10/120 (mean@300 so far 1.000)
+  [g30-final] task 20/120 (mean@300 so far 1.000)
+  [g30-final] task 30/120 (mean@300 so far 1.000)
+  [g30-final] task 40/120 (mean@300 so far 1.000)
+  [g30-final] task 50/120 (mean@300 so far 1.000)
+  [g30-final] task 60/120 (mean@300 so far 1.000)
+  [g30-final] task 70/120 (mean@300 so far 1.000)
+  [g30-final] task 80/120 (mean@300 so far 0.998)
+  [g30-final] task 90/120 (mean@300 so far 0.998)
+  [g30-final] task 100/120 (mean@300 so far 0.998)
+  [g30-final] task 110/120 (mean@300 so far 0.998)
+
+[g30-final] mean@100=0.9705  mean@300=0.9982  solved@300=117/120
+[g30-final] grid-15 bar: 0.9631@100 / 0.9992@300 / 119 solved; random: 0.7731@100 / 0.9183@300 / 42 solved

@@ -5,7 +5,7 @@
 > `train_cppn_arc.py`: a neuroevolved CPPN that generates a small few-shot ARC
 > solver, meta-trained so its initial weights need little in-context
 > adaptation. This document describes that method, the current results, and
-> how to run it. Last updated: 2026-11-26.
+> how to run it. Last updated: 2026-11-27.
 
 ---
 
@@ -25,10 +25,14 @@ produces a solver that reaches high accuracy after few adaptation steps wins.
 NEAT does the outer selection; the CPPN is the thing being optimized.
 
 The payoff, verified on the official ARC test set: the best genome
-**solves 119 of 120 official tasks** at 300 in-context steps (0.9992 mean),
-while a random init reaches only 0.9183. The CPPN's encoded init is
-*load-bearing* — it solves 33 tasks (the "hard" ones) that Adam-from-random
-cannot, even with 300 steps.
+**solves 118–119 of 120 official tasks** at 300 in-context steps (0.9985–
+0.9992 mean) and beats a random init by **+0.190 at just 100 steps**
+(sample efficiency) and **+0.081 at 300** (real accuracy). The CPPN's
+encoded init is *load-bearing* — it solves 33 "hard" tasks that
+Adam-from-random cannot, even with 300 steps. The current champion is the
+**grid-30 pop16 best-seen** genome (gen-22 checkpoint): 0.9722 @100 /
+0.9985 @300 / 118 solved — it beats the cheaper grid-15-transfer option at
+@100 and ties at @300.
 
 ---
 
@@ -167,44 +171,72 @@ steps where random needs 300).
 |---|---|---|
 | 16-task unseen train holdout (set-13), Adam-300 | grid-15 Adam winner | **1.0000** (16/16) |
 | 9 official-test tasks fitting 15×15, Adam-300 | grid-15 Adam winner | **1.0000** (9/9) |
+| All 120 official, grid 30, Adam-100 | **grid-30 pop16 bestseen (CHAMPION)** | **0.9722** |
+| All 120 official, grid 30, Adam-100 | grid-30 pop16 gen-30 winner | 0.9705 |
+| All 120 official, grid 30, Adam-100 | grid-15 winner, transferred | 0.9631 |
 | **All 120 official test tasks, grid 30, Adam-300** | **grid-15 winner, transferred** | **119/120 (mean 0.9992)** |
+| All 120 official, grid 30, Adam-300 | grid-30 pop16 bestseen | 118/120 (0.9985) |
 | All 120 official, grid 30, Adam-300 | random init | 42/120 (mean 0.9183) |
-| All 120 official, grid 30, Adam-100 | grid-15 winner | 0.9631 |
 
-- The **single miss** is task `8e5c0c38` (0.911 @300; it *degrades* from
-  0.994 @100 — an overfit task, and random is actually higher there).
+- **Champion: grid-30 pop16 bestseen** (gen-22 checkpoint) — beats the
+  grid-15 transfer at @100 by +0.009 (leads >0.05 on 14 tasks vs 7), ties
+  at @300 (0.9985 vs 0.9992, within noise). Grid-30-native selection
+  earned its retraining cost on the sample-efficiency axis.
+- The **single miss** for the transfer genome is task `8e5c0c38` (0.911 @300;
+  it *degrades* from 0.994 @100 — an overfit task, and random is actually
+  higher there).
 - **All 33 "hard" tasks** (random@300 < 0.90) are solved by the genome.
 - The genome's value on the true distribution: **+0.190 @100 steps** (sample
   efficiency), **+0.081 @300** (real accuracy).
 - **Selection is sound:** within-generation ranking is noise-free (all genomes
   see the same episodes); the cross-generation noise floor is std 0.026, well
   below the ~0.05 within-gen fitness spread.
+- **Current failure list** (both g30 genomes lose to g15-transfer by >0.05 on
+  7 tasks @100; examples: 981571dc, 8b7bacbf, d8e07eb2) — the target for the
+  next iteration.
 
 ---
 
-## 7. What is in flight (2026-11-26)
+## 7. What is in flight (2026-11-27)
 
-- **grid-30 pop=16 meta-selection run** — 30 gens, seed 0, rotating 12-task
-  eval from the full 1000-task pool, 100-step Adam selection, per-gen
-  checkpoint. (Gen ~20/30 at writing.)
-- **grid-30 pop=32 run** — identical recipe, only population 16→32, same
-  seed 0, so it is a controlled A/B on population size. (VRAM-neutral; costs
-  2× wall-time per gen.)
-- **Grid-30 pop16 run RESULT (30 gens done, 2026-11-27):** trajectory
-climbed 0.96 → **0.9968 (gen 22, the peak) → 0.9915 (gen 30, saved
-winner)**. In-sample selection kept finding signal all the way through
-(no saturation, rotating 12-task eval from the 1000-task pool did its
-job). The saved winner is NOT the best-seen (0.9915 < 0.9968) —
-`best_seen` checkpointing is exactly why that peak is recoverable;
-both genomes are now being scored on the all-120 official set
-(`eval_g30_pop16_all120.py`) to answer: did grid-30-native selection
-beat the grid-15-transfer bar (0.9631@100 / 0.9992@300 / 119 solved)?
+- **grid-30 pop=32 run** — identical recipe to the pop16 run, only population
+  16→32, same seed 0, so it is a controlled A/B on population size. (Gen
+  ~5/30 at writing, in-sample best 0.9924 at gen 5 — already at the pop16
+  run's final-gen level in one sixth of the generations, but in-sample
+  fitness is not the final yardstick; all-120 is.) VRAM-neutral; costs 2×
+  wall-time per gen.
 
-**Grid-30 pop32 run (still in flight):** gen 5/30, early best 0.9924
-(gen 5) — already at the pop16 run's final-gen in-sample level in one
-sixth of the generations, though in-sample fitness is not the final
-yardstick (all-120 is). Slower per gen than pop16 (~14–18k s vs ~8–12k
-s): double the genomes to evaluate + shared GPU.
+**Completed this session (2026-11-27):**
+
+- **grid-30 pop=16 run** (30 gens) + **all-120 verdict**. Trajectory climbed
+  0.96 → **0.9968 (gen 22, the peak) → 0.9915 (gen 30, saved winner)**.
+  Both genomes scored on the full 120-task official set
+  (`eval_g30_pop16_all120.py`, two parallel scoring passes, shared JSONL +
+  report pass):
+
+  | genome | mean@100 | mean@300 | solved@300 |
+  |---|---|---|---|
+  | **g30-bestseen** (gen-22 ckpt) | **0.9722** | 0.9985 | 118/120 |
+  | g30-final (gen-30 winner) | 0.9705 | 0.9982 | 117/120 |
+  | grid-15 transfer (bar) | 0.9631 | **0.9992** | **119/120** |
+  | random | 0.7731 | 0.9183 | 42/120 |
+
+  Per-task (n=120, mean g15−g30 diff): @100 **−0.0074 to −0.0092 in g30's
+  favor** (g30 leads >0.05 on 14–17 tasks, g15 on 7 — a real sample-
+  efficiency gain, ~3.5σ over the 120-task mean), @300 **+0.0007 to
+  +0.0011 in g15's favor** (1 task each way — a tie within noise).
+
+  **VERDICT (pre-committed rule fired):** grid-30-native selection beats the
+  transfer bar at @100 — the axis where the genome's value is largest
+  (sample efficiency). At @300 it is a statistical tie. **New default:
+  g30-bestseen** (`cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt`,
+  0.9722@100 / 0.9985@300 / 118 solved). This also confirms
+  best-seen-checkpointing earns its keep: the gen-22 peak (in-sample 0.9968)
+  outperforms the gen-30 winner (0.9915) out-of-sample. Remaining gap to
+  120/120: 2 tasks g15-transfer solves but g30 doesn't at @300 (per-task
+  lists in `eval_g30_pop16_all120_final.jsonl` + report pass); both genomes
+  lose by >0.05 on 7 tasks @100 (e.g. 981571dc, 8b7bacbf) — the current
+  failure list for the next iteration.
 
 **Efficiency work — result (2026-11-26):** the eval loop IS the bottleneck
 (~69k-param phenotype adapted 100–300 steps per task per genome, all
@@ -227,7 +259,9 @@ is in `bench_parallel_eval2.py`).
 **The bar the grid-30 runs must clear:** the *cheap* option — transfer the
 grid-15 genome and just run it at grid 30 — already scores 119/120 @300
 (0.9992) and 0.9631 @100. A grid-30-native genome must beat that to justify
-the retraining.
+the retraining. **pop16 CLEARED IT at @100** (0.9722 bestseen > 0.9631,
+and it leads >0.05 on more tasks than it trails); @300 is a tie. pop32
+still in flight — same bar.
 
 ---
 
@@ -275,7 +309,9 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 | `diag_adam_budget_grid30.py` | Eval-budget probe at grid 30 (10/20/50/100/300). |
 | `diag_selection_noise.py` | Selection-noise floor (episode-draw variance). |
 | `diag_official_budget_grid30.py` | Official big-grid budget probe (load-bearing test). |
-| `launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run. |
-| `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B. |
-| `bench_parallel_eval.py` | Benchmark for the parallel-eval speedup. |
+| `launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run (complete). |
+| `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (in flight). |
+| `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict for the pop16 winner + bestseen (parallel passes + report). |
+| `bench_parallel_eval.py` / `bench_parallel_eval2.py` / `bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
 | `cppn_arc_*.pkl` | Saved winner genomes (one per run). |
+| `cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt` | **Current champion** (grid-30 pop16 bestseen, gen-22). |

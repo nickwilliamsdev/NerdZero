@@ -107,7 +107,7 @@ def report():
         seen.add(key)
         d = results.setdefault(r["genome"], {x: [] for x in READS})
         for x in READS:
-            d[x].append(r["acc"][x])
+            d[x].append(r["acc"][str(x)])
     ids = _task_ids()
     print(f"\n{'genome':14s} | {'mean@100':>9} | {'mean@300':>9} | {'solved@300':>10}")
     print("-" * 52)
@@ -122,7 +122,7 @@ def report():
     for line in open("eval_all120_grid30.jsonl"):
         r = json.loads(line)
         if r["genome"] == "grid15-winner":
-            g15_300[r["task"]] = r["acc"][300]; g15_100[r["task"]] = r["acc"][100]
+            g15_300[r["task"]] = r["acc"]["300"]; g15_100[r["task"]] = r["acc"]["100"]
     for k, v in results.items():
         a300, a100 = v[300], v[100]
         worse300 = [(tid, g15_300[tid], a300[i]) for i, tid in
