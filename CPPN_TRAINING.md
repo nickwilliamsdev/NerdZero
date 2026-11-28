@@ -772,6 +772,46 @@ on the all-120 official set. Caveat: both runs now share the contended GB10,
 so BOTH run ~2x slower (pop16 at ~3.5 h/gen -> ~7 h/gen; pop32 is 2x the
 per-gen eval work of pop16 by construction). Memory is unaffected.
 
+### 2026-11-27: grid-30 pop16 run complete — ALL-120 verdict: new CHAMPION
+
+The pop16 run finished all 30 gens. Trajectory: 0.96 → **0.9968 (gen 22,
+peak)** → 0.9915 (gen 30, saved winner). Both genomes were scored on the
+full 120-task official set at grid 30 (`eval_g30_pop16_all120.py`, two
+PARALLEL scoring passes — one process per genome, shared JSONL + report
+pass — halving wall-time vs a single sequential process):
+
+| genome | mean@100 | mean@300 | solved@300 |
+|---|---|---|---|
+| **g30-bestseen** (gen-22 ckpt) | **0.9722** | 0.9985 | 118/120 |
+| g30-final (gen-30 winner) | 0.9705 | 0.9982 | 117/120 |
+| grid-15 transfer (the bar) | 0.9631 | **0.9992** | **119/120** |
+| random | 0.7731 | 0.9183 | 42/120 |
+
+Per-task (n=120): @100 g30 leads by >0.05 on 14–17 tasks and trails on 7
+(mean g15−g30 = −0.0074 to −0.0092 — real, ~3.5σ); @300 it's a tie (1 task
+each way). **Pre-committed decision rule fired: grid-30-native selection
+beats the transfer bar at @100 (the sample-efficiency axis, where the
+genome's value is largest); tie at @300 → g30-bestseen is the new default.**
+Bonus: best-seen checkpointing earned its keep — the gen-22 peak beats the
+gen-30 winner out-of-sample too.
+
+Failure list for the next iteration: 7 tasks @100 where both g30 genomes
+trail g15-transfer by >0.05 (e.g. 981571dc, 8b7bacbf, d8e07eb2); 2 tasks
+g15 solves @300 that g30 doesn't (per-task in
+`eval_g30_pop16_all120_final.jsonl`).
+
+**Efficiency/parallelization (requested):** benchmarked CPU-thread +
+per-thread-CUDA-stream parallelism of the per-task eval
+(`bench_parallel_eval2.py`): on the contended GB10 (vLLM + training runs
+co-resident) it yields only ~1.21× (913s → 756s over 12 episodes) with
+>1e-6 score variance vs sequential — concurrent cuBLAS scheduling on a
+shared GPU. Verdict: while the box is shared, the win comes from running
+multiple RUNS concurrently (pop16 + pop32 together; the two parallel
+scoring passes above) rather than threading inside one run. The threaded
+design is preserved in `bench_parallel_eval2.py` to re-test when the GPU
+is quiet. See `RESEARCH.md` (the standalone method doc) for the full
+record.
+
 ## File map
 
 | File | What |
@@ -796,6 +836,9 @@ per-gen eval work of pop16 by construction). Memory is unaffected.
 | `diag_selection_noise.py` / `.txt` | selection-noise floor: same genome, 4 independent episode draws, 12 grid-30 tasks @100 steps. Result: std 0.0258 across draws, but within-gen ranking is noise-free (shared episodes) → in-flight protocol sound (2026-11-25). |
 | `diag_official_budget_grid30.py` / `.txt` | OFFICIAL big-grid budget probe: grid-15 winner (transferred) + grid-30 native gen-13 ckpt + random on 12 official tasks (grid>15, grid-15 couldn't run them), single 300-step pass read at 10/20/50/100/300. Result: random@300 = 0.8607 on official (vs 0.9988 on train pool) → genome is LOAD-BEARING on the true test distribution; g30-native ≈ g15-transfer so far (2026-11-25). |
 | `eval_all120_grid30.py` / `.jsonl` | ALL-120 official baseline at grid 30: grid-15 winner + random, all 120 official tasks, single 300-step pass read @100 and @300, per-task streamed to JSONL. Gives full-set performance + per-task hard-task failure list. ~8 h on shared GB10 (2026-11-26). |
+| `eval_g30_pop16_all120.py` / `eval_g30_pop16_all120_final.jsonl` | ALL-120 verdict for the grid-30 pop16 winner + bestseen ckpt (one process per genome in parallel, `--genome NAME` / `--report`). Result: g30-bestseen 0.9722@100 / 0.9985@300 / 118 solved = CHAMPION (2026-11-27). |
+| `bench_parallel_eval2.py` / `bisect_mt_hang.py` | parallel-eval benchmark (CPU threads + per-thread CUDA streams over 12 grid-30 episodes @100 steps) + the thread-safety bisect. Result on contended GB10: ~1.21x, FP variance >1e-6 → verdict: concurrency across runs beats threading within a run while the GPU is shared (2026-11-26). |
+| `RESEARCH.md` | standalone method doc for the current CPPN line (idea, pipeline, protocol history, results, run instructions, file map). |
 | `eval_gateblend.py` | fixed-eval + 10-split for the damped gate-blend winner vs delta baseline vs dn24, with gate values. |
 | `check_gate_blend.py` | numerical unit check that `gate_task_scale` blends to the two endpoints. |
 | `cppn_arc_*.pkl` | saved winner genomes (one per run). |
