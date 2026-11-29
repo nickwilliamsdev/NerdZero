@@ -743,6 +743,25 @@ grid-15 winner vs random, all 120 official tasks, single 300-step pass read
   to justify the retraining — with 119/120 solved, the only room is the
   0.08 @300 gap to random and the one degraded task.
 
+### 2026-11-27: capacity A/B launched — CPPN hidden 48 -> 96
+
+Question: is the weight-generator capacity-limited? The h48 champion
+plateaued in-sample at ~0.99–0.997 late-run. Launched a controlled
+capacity A/B (`launch_grid30_adam_h96_pop16_e12_s0.sh`): identical recipe
+EXCEPT `--cppn-hidden 96` (genome: 97 nodes / 581 conns vs 54 / 300 at
+h48, verified) and `--cppn-lr 2.5e-3` (halved — same delta meta-loss now
+routes through ~2x CPPN params, so per-param gradient is smaller and the
+effective fan-in larger; halving the meta step keeps updates comparable).
+No other code changes needed: genome size is fully parameterized through
+the NEAT config, and everything downstream (param coords, encode,
+adapt) is size-agnostic. Smoke test (pop3/1gen, hidden 96) passed end-
+to-end before launch. Seed 0, pop16/e12, 30 gens, grid 30, Adam in-
+context lr 0.01, eval @100 — directly comparable to the champion.
+Checkpoint: `cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt`.
+Verdict when done: all-120 @100/@300 vs the champion bar (0.9722 @100 /
+0.9985 @300 / 118 solved). If h96 does NOT beat the bar, capacity was not
+the binding constraint and the failure list (7 tasks @100) is the target.
+
 ### 2026-11-26: memory footprint + population-size lever
 
 **VRAM is not the constraint.** The GB10 is a unified-memory system (no

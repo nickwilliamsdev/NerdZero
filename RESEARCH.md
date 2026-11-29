@@ -201,10 +201,17 @@ steps where random needs 300).
 
 - **grid-30 pop=32 run** — identical recipe to the pop16 run, only population
   16→32, same seed 0, so it is a controlled A/B on population size. (Gen
-  ~5/30 at writing, in-sample best 0.9924 at gen 5 — already at the pop16
+  ~6/30 at writing, in-sample best 0.9924 at gen 5 — already at the pop16
   run's final-gen level in one sixth of the generations, but in-sample
   fitness is not the final yardstick; all-120 is.) VRAM-neutral; costs 2×
   wall-time per gen.
+- **grid-30 hidden=96 run** — capacity A/B vs the champion: identical recipe
+  except `--cppn-hidden 48 → 96` (genome 97 nodes/581 conns vs 54/300) and
+  `--cppn-lr 5e-3 → 2.5e-3` (halved to match the ~2× CPPN fan-in of the
+  same delta meta-loss). Smoke-tested before launch. Question: is the
+  weight-generator capacity-limited, or is the champion's remaining error
+  (7 tasks @100, 2 tasks @300) an algorithmic/selection issue? Verdict:
+  all-120 vs the champion bar (0.9722 @100 / 0.9985 @300 / 118 solved).
 
 **Completed this session (2026-11-27):**
 
