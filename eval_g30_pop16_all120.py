@@ -36,10 +36,14 @@ READS = [100, 300]
 SOLVE_THR = 0.99
 OUT_JSONL = "eval_g30_pop16_all120_final.jsonl"
 
-GENOME_SPECS = [
-    ("g30-final",    "cppn_arc_grid30_adam100_pop16_e12_s0.pkl"),
-    ("g30-bestseen", "cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt"),
-]
+GENOME_SPECS = {
+    # label -> (path, cppn_num_hidden)
+    "g30-final":    ("cppn_arc_grid30_adam100_pop16_e12_s0.pkl", 48),
+    "g30-bestseen": ("cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt", 48),
+    "h96-final":    ("cppn_arc_grid30_adam100_pop16_h96_s0.pkl", 96),
+    "pop32-final":  ("cppn_arc_grid30_adam100_pop32_e12_s0.pkl", 48),
+    "pop32-bestseen": ("cppn_arc_grid30_adam100_pop32_e12_s0.pkl.ckpt", 48),
+}
 
 
 def _task_ids():
@@ -51,9 +55,10 @@ def score_one(label):
     tasks = load_all_official()
     print(f"[{label}] {len(tasks)} official tasks at grid {GRID}", flush=True)
 
+    path, hidden = GENOME_SPECS[label]
     cfg = T.Config(phenotype='gated', channels=8, attn_dim=48, attn_heads=4,
                    attn_layers=2, grid_size=GRID, pop_size=16, n_eval=12,
-                   seed=0, cppn_num_hidden=48, gated_branches=3,
+                   seed=0, cppn_num_hidden=hidden, gated_branches=3,
                    eval_sgd_steps=300, sgd_lr=0.1,
                    in_context_optimizer='adam', adam_lr=0.01)
     template = T.build_phenotype(cfg)
@@ -61,8 +66,6 @@ def score_one(label):
                               schema="layer")
     neat_cfg = T.build_neat_config(cfg)
     device = cfg.resolve_device()
-
-    path = dict(GENOME_SPECS)[label]
     g = pickle.load(open(path, "rb"))
     cppn = T.create_torch_cppn(genome=g, config=neat_cfg,
                                leaf_names=[f"c{i}" for i in range(pc.dim)],
@@ -137,7 +140,7 @@ def report():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--genome", choices=[g for g, _ in GENOME_SPECS])
+    ap.add_argument("--genome", choices=list(GENOME_SPECS))
     ap.add_argument("--report", action="store_true")
     args = ap.parse_args()
     if args.report:

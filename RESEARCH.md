@@ -5,7 +5,7 @@
 > `train_cppn_arc.py`: a neuroevolved CPPN that generates a small few-shot ARC
 > solver, meta-trained so its initial weights need little in-context
 > adaptation. This document describes that method, the current results, and
-> how to run it. Last updated: 2026-11-27.
+> how to run it. Last updated: 2026-12-02.
 
 ---
 
@@ -197,7 +197,32 @@ steps where random needs 300).
 
 ---
 
-## 7. What is in flight (2026-11-27)
+## 7. What is in flight (2026-12-02)
+
+- **All-120 verdicts for the two completed A/B runs** — the h96 (capacity)
+  and pop32 (population) 30-gen runs both finished; three genomes are
+  being scored on all 120 official tasks @100/@300 in parallel
+  (`eval_g30_pop16_all120.py --genome h96-final / pop32-final /
+  pop32-bestseen`, appended to the shared JSONL, then `--report`).
+- **In-sample picture so far** (not the verdict — selection optimism on
+  12 rotating tasks): h96-final reached **1.0000 at gen 30** (best-seen =
+  final; peak trajectory 0.9974→0.9985→1.0000), clearly above h48-pop16's
+  in-sample final 0.9915/peak 0.9968. pop32 peaked at **0.9996 (gen 28)**;
+  its saved final is 0.9958, so the gen-28 best-seen is the one to watch.
+- **The bar** (from the previous all-120): h48 pop16 bestseen
+  **0.9722 @100 / 0.9985 @300 / 118 solved** (current champion); grid-15
+  transfer **0.9631 @100 / 0.9992 @300 / 119 solved**; random 0.7731 /
+  0.9183 / 42.
+- **Decision rule when the verdicts land:** h96-final > champion on @100
+  or @300 → capacity was binding, re-point the champion at h96 (and the
+  next iter goes even wider or moves to algorithmic fixes on the failure
+  list). h96 ≤ champion → capacity was NOT the constraint; the 7-task @100
+  failure list + the `8e5c0c38` overfit are the targets, and hidden 96
+  costs 2× genome encoding for no gain. pop32 ≥ pop16 → bigger population
+  pays; pop32 < pop16 on equal genomes → selection noise dominated, keep
+  pop16 (cheaper wall-time).
+
+### In flight at last update (2026-11-27, superseded above)
 
 - **grid-30 pop=32 run** — identical recipe to the pop16 run, only population
   16→32, same seed 0, so it is a controlled A/B on population size. (Gen
@@ -267,8 +292,9 @@ is in `bench_parallel_eval2.py`).
 grid-15 genome and just run it at grid 30 — already scores 119/120 @300
 (0.9992) and 0.9631 @100. A grid-30-native genome must beat that to justify
 the retraining. **pop16 CLEARED IT at @100** (0.9722 bestseen > 0.9631,
-and it leads >0.05 on more tasks than it trails); @300 is a tie. pop32
-still in flight — same bar.
+and it leads >0.05 on more tasks than it trails); @300 is a tie. pop32 and
+h96 in-sample results landed (see §7); their all-120 verdicts are the open
+question — same bar.
 
 ---
 
@@ -317,8 +343,12 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 | `diag_selection_noise.py` | Selection-noise floor (episode-draw variance). |
 | `diag_official_budget_grid30.py` | Official big-grid budget probe (load-bearing test). |
 | `launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run (complete). |
-| `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (in flight). |
-| `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict for the pop16 winner + bestseen (parallel passes + report). |
+| `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (complete). |
+| `launch_grid30_adam_h96_pop16_e12_s0.sh` | The capacity A/B — CPPN hidden 48→96 (complete). |
+| `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict harness (parallel per-genome passes + report); now scores pop16/h96/pop32 genomes via a `GENOME_SPECS` dict. |
 | `bench_parallel_eval.py` / `bench_parallel_eval2.py` / `bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
 | `cppn_arc_*.pkl` | Saved winner genomes (one per run). |
 | `cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt` | **Current champion** (grid-30 pop16 bestseen, gen-22). |
+| `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | h96 capacity run winner (gen-30, best-seen = final). |
+| `cppn_arc_grid30_adam100_pop32_e12_s0.pkl` / `.pkl.ckpt` | pop32 run final (gen-30) / best-seen (gen-28, distinct). |
+| `latest.md` | Plain-English write-up of the current setup: data shapes, episode construction, loop nesting, meta-loss + fitness, in-context optimizer, NEAT settings, architectural decisions. |

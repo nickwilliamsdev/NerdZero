@@ -743,7 +743,7 @@ grid-15 winner vs random, all 120 official tasks, single 300-step pass read
   to justify the retraining — with 119/120 solved, the only room is the
   0.08 @300 gap to random and the one degraded task.
 
-### 2026-11-27: capacity A/B launched — CPPN hidden 48 -> 96
+### 2026-11-27: capacity A/B launched — CPPN hidden 48 → 96
 
 Question: is the weight-generator capacity-limited? The h48 champion
 plateaued in-sample at ~0.99–0.997 late-run. Launched a controlled
@@ -761,6 +761,35 @@ Checkpoint: `cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt`.
 Verdict when done: all-120 @100/@300 vs the champion bar (0.9722 @100 /
 0.9985 @300 / 118 solved). If h96 does NOT beat the bar, capacity was not
 the binding constraint and the failure list (7 tasks @100) is the target.
+
+### 2026-12-02: h96 run COMPLETE + pop32 run COMPLETE — in-sample results, all-120 verdict in flight
+
+Both 30-gen runs finished (seed 0, grid-30 Adam, same eval protocol).
+
+**h96 (hidden 96, pop16, cppn_lr 2.5e-3):** in-sample trajectory
+0.84 → 0.97 (gen 4) → **0.9974 (gen 19) → 0.9985 (gen 22) →
+1.0000 (gen 30, saved winner)**; population mean ~0.82–0.92. The
+best-seen .ckpt is identical to the final .pkl (gen-30 winner IS the
+best seen) — unlike h48-pop16, where gen-22 beat gen-30. In-sample the
+h96 line clearly outperforms h48-pop16 (0.9915 final / 0.9968 peak):
+it hits 1.0000 at the end and its late-run bests (0.9974–1.0000)
+exceed h48's (0.9901–0.9968). Out-of-sample (all 120) verdict in
+flight — that is the only number that matters (see latest.md §9).
+Note: in-sample 1.0000 on 12 rotating tasks is selection optimism,
+not a claim about the official set.
+
+**pop32 (hidden 48, pop32):** in-sample **best 0.9996 (gen 28)**,
+gen-30 saved winner 0.9958, mean ~0.85–0.91 (population mean a touch
+higher than pop16's, as a 2× population should). Best-seen .ckpt is
+DISTINCT from the final .pkl (best-seen = gen-28 0.9996 ≠ gen-30
+0.9958) — so both checkpoints are being scored on all 120.
+
+**In flight:** all-120 scoring of h96-final, pop32-final, and
+pop32-bestseen (3 parallel arms, `eval_g30_pop16_all120.py` — harness
+extended with a `GENOME_SPECS` dict so cppn_num_hidden follows each
+genome). Bar: h48 pop16 bestseen 0.9722@100 / 0.9985@300 / 118 solved;
+grid-15 transfer 0.9631@100 / 0.9992@300 / 119 solved; random
+0.9731 / 0.9183 / 42.
 
 ### 2026-11-26: memory footprint + population-size lever
 
