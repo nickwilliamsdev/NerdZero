@@ -384,3 +384,4 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 | `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | **Current champion** (h96 capacity run, gen-30 = best-seen; 0.9840@100 / 0.9999@300 / 119 solved). |
 | `cppn_arc_grid30_adam100_pop32_e12_s0.pkl` / `.pkl.ckpt` | pop32 run final (gen-30) / best-seen (gen-28, distinct). |
 | `latest.md` | Plain-English write-up of the current setup: data shapes, episode construction, loop nesting, meta-loss + fitness, in-context optimizer, NEAT settings, architectural decisions. |
+| `RETROSPECTIVE.md` | Sit-down with the effort to date: what it cost, the algorithm, the score journey, what worked / didn't, caveats, current state. |
