@@ -1,0 +1,20 @@
+[pop32-bestseen] 120 official tasks at grid 30
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [pop32-bestseen] task 0/120 (mean@300 so far 1.000)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [pop32-bestseen] task 10/120 (mean@300 so far 1.000)
+  [pop32-bestseen] task 20/120 (mean@300 so far 1.000)
+  [pop32-bestseen] task 30/120 (mean@300 so far 1.000)
+  [pop32-bestseen] task 40/120 (mean@300 so far 0.999)
+  [pop32-bestseen] task 50/120 (mean@300 so far 0.992)
+  [pop32-bestseen] task 60/120 (mean@300 so far 0.993)
+  [pop32-bestseen] task 70/120 (mean@300 so far 0.994)
+  [pop32-bestseen] task 80/120 (mean@300 so far 0.991)
+  [pop32-bestseen] task 90/120 (mean@300 so far 0.992)
+  [pop32-bestseen] task 100/120 (mean@300 so far 0.990)
+  [pop32-bestseen] task 110/120 (mean@300 so far 0.988)
+
+[pop32-bestseen] mean@100=0.9567  mean@300=0.9883  solved@300=112/120
+[pop32-bestseen] grid-15 bar: 0.9631@100 / 0.9992@300 / 119 solved; random: 0.7731@100 / 0.9183@300 / 42 solved

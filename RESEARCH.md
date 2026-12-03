@@ -25,14 +25,15 @@ produces a solver that reaches high accuracy after few adaptation steps wins.
 NEAT does the outer selection; the CPPN is the thing being optimized.
 
 The payoff, verified on the official ARC test set: the best genome
-**solves 118–119 of 120 official tasks** at 300 in-context steps (0.9985–
-0.9992 mean) and beats a random init by **+0.190 at just 100 steps**
-(sample efficiency) and **+0.081 at 300** (real accuracy). The CPPN's
-encoded init is *load-bearing* — it solves 33 "hard" tasks that
+**solves 119 of 120 official tasks** at 300 in-context steps (0.9999 mean
+for the hidden-96 champion) and beats a random init by **+0.190 at just
+100 steps** (sample efficiency) and **+0.081 at 300** (real accuracy). The
+CPPN's encoded init is *load-bearing* — it solves 33 "hard" tasks that
 Adam-from-random cannot, even with 300 steps. The current champion is the
-**grid-30 pop16 best-seen** genome (gen-22 checkpoint): 0.9722 @100 /
-0.9985 @300 / 118 solved — it beats the cheaper grid-15-transfer option at
-@100 and ties at @300.
+**hidden-96 genome** (`cppn_arc_grid30_adam100_pop16_h96_s0.pkl`):
+0.9840 @100 / 0.9999 @300 / 119 solved — it beats the cheaper grid-15
+transfer option at @100 by +0.021 and the old hidden-48 champion by
++0.012.
 
 ---
 
@@ -148,8 +149,9 @@ Condensed from `CPPN_TRAINING.md`. The axes that mattered, in order of impact:
 | **Substrate** | flat / layer / kqv, dynamic vs fixed | layer-aware + dynamic (radius 0.25) best for gated. |
 | **Meta-loss** | delta vs MAML (FOMAML) | delta wins at every budget. |
 | **Grid size** | 15 vs 30 | 30 unlocks the full test+train sets; the genome transfers (a grid-15 genome at grid-30 still solves 119/120). |
-| **Population size** | 8 vs 16 | pop 8→16 gained +0.031 in-sample; the pop16 genome became the champion. |
-| In-context lr, sgd steps, cppn hidden (14/48/96) | small or null moves | |
+| **Population size** | 8 vs 16 vs 32 | 8→16 gained +0.031 (pre-rotating-eval era). **16→32 HURT out-of-sample** (0.9722 → 0.9567 @100, in-sample fitness went UP while OOS went DOWN = selection noise). pop16 is the ceiling under the rotating-12 protocol. |
+| **CPPN hidden** | 14/48/96 | **48→96 was a BIG move (+0.0118 @100, the biggest single-axis gain of the grid-30 era) and made h96 the new champion** (0.9840 @100 / 0.9999 @300 / 119 solved). Capacity was binding — the weight generator was under-sized. Next: 96→144/192. |
+| In-context lr, sgd steps | small or null moves | |
 
 **The decisive Adam-vs-SGD A/B** (unseen 16-task set, 300 in-context steps):
 
@@ -171,17 +173,24 @@ steps where random needs 300).
 |---|---|---|
 | 16-task unseen train holdout (set-13), Adam-300 | grid-15 Adam winner | **1.0000** (16/16) |
 | 9 official-test tasks fitting 15×15, Adam-300 | grid-15 Adam winner | **1.0000** (9/9) |
-| All 120 official, grid 30, Adam-100 | **grid-30 pop16 bestseen (CHAMPION)** | **0.9722** |
+| All 120 official, grid 30, Adam-100 | **h96-final (CHAMPION)** | **0.9840** |
+| All 120 official, grid 30, Adam-100 | grid-30 pop16 h48 bestseen (former champion) | 0.9722 |
 | All 120 official, grid 30, Adam-100 | grid-30 pop16 gen-30 winner | 0.9705 |
 | All 120 official, grid 30, Adam-100 | grid-15 winner, transferred | 0.9631 |
-| **All 120 official test tasks, grid 30, Adam-300** | **grid-15 winner, transferred** | **119/120 (mean 0.9992)** |
-| All 120 official, grid 30, Adam-300 | grid-30 pop16 bestseen | 118/120 (0.9985) |
+| **All 120 official test tasks, grid 30, Adam-300** | **h96-final** | **119/120 (mean 0.9999)** |
+| All 120 official, grid 30, Adam-300 | grid-15 winner, transferred | 119/120 (0.9992) |
+| All 120 official, grid 30, Adam-300 | grid-30 pop16 h48 bestseen | 118/120 (0.9985) |
+| All 120 official, grid 30, Adam-300 | pop32 final / bestseen | 109 / 112 (0.9888 / 0.9883) |
 | All 120 official, grid 30, Adam-300 | random init | 42/120 (mean 0.9183) |
 
-- **Champion: grid-30 pop16 bestseen** (gen-22 checkpoint) — beats the
-  grid-15 transfer at @100 by +0.009 (leads >0.05 on 14 tasks vs 7), ties
-  at @300 (0.9985 vs 0.9992, within noise). Grid-30-native selection
-  earned its retraining cost on the sample-efficiency axis.
+- **Champion: h96-final** (CPPN hidden 96, gen-30 saved winner = best-seen)
+  — 0.9840 @100 / 0.9999 @300 / 119 solved. Biggest single-axis gain of the
+  grid-30 era: capacity (genome 54→97 nodes) was binding. Fixes 5 of the
+  old champion's 7-task @100 failure list; remaining failure list:
+  da515329, 981571dc, db0c5428.
+- **pop32 confirmed harmful:** 0.9567 / 0.9456 @100 — worst of every
+  grid-30 genome. Bigger population + 12 rotating eval tasks = selection
+  noise, not signal. pop16 stays the default.
 - The **single miss** for the transfer genome is task `8e5c0c38` (0.911 @300;
   it *degrades* from 0.994 @100 — an overfit task, and random is actually
   higher there).
@@ -197,30 +206,48 @@ steps where random needs 300).
 
 ---
 
-## 7. What is in flight (2026-12-02)
+## 7. Verdicts (2026-12-02) — both A/B runs scored on all 120
 
-- **All-120 verdicts for the two completed A/B runs** — the h96 (capacity)
-  and pop32 (population) 30-gen runs both finished; three genomes are
-  being scored on all 120 official tasks @100/@300 in parallel
-  (`eval_g30_pop16_all120.py --genome h96-final / pop32-final /
-  pop32-bestseen`, appended to the shared JSONL, then `--report`).
-- **In-sample picture so far** (not the verdict — selection optimism on
-  12 rotating tasks): h96-final reached **1.0000 at gen 30** (best-seen =
-  final; peak trajectory 0.9974→0.9985→1.0000), clearly above h48-pop16's
-  in-sample final 0.9915/peak 0.9968. pop32 peaked at **0.9996 (gen 28)**;
-  its saved final is 0.9958, so the gen-28 best-seen is the one to watch.
-- **The bar** (from the previous all-120): h48 pop16 bestseen
-  **0.9722 @100 / 0.9985 @300 / 118 solved** (current champion); grid-15
-  transfer **0.9631 @100 / 0.9992 @300 / 119 solved**; random 0.7731 /
-  0.9183 / 42.
-- **Decision rule when the verdicts land:** h96-final > champion on @100
-  or @300 → capacity was binding, re-point the champion at h96 (and the
-  next iter goes even wider or moves to algorithmic fixes on the failure
-  list). h96 ≤ champion → capacity was NOT the constraint; the 7-task @100
-  failure list + the `8e5c0c38` overfit are the targets, and hidden 96
-  costs 2× genome encoding for no gain. pop32 ≥ pop16 → bigger population
-  pays; pop32 < pop16 on equal genomes → selection noise dominated, keep
-  pop16 (cheaper wall-time).
+| genome | @100 | @300 | solved@300 |
+|---|---|---|---|
+| **h96-final — NEW CHAMPION** | **0.9840** | **0.9999** | **119/120** |
+| h48 pop16 bestseen (old champion) | 0.9722 | 0.9985 | 118/120 |
+| grid-15 transfer (the bar) | 0.9631 | 0.9992 | 119/120 |
+| pop32-bestseen (gen-28) | 0.9567 | 0.9883 | 112/120 |
+| pop32-final (gen-30) | 0.9456 | 0.9888 | 109/120 |
+| random | 0.7731 | 0.9183 | 42/120 |
+
+**Capacity hypothesis CONFIRMED.** Hidden 48→96 (genome 54→97 nodes) is the
+biggest single-axis gain of the grid-30 era: +0.0118 @100 over the old
+champion (the sample-efficiency axis, where genome value is largest),
++0.0014 @300, and it matches the transfer bar's 119/120. The new champion
+is `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` (gen-30 saved winner; here
+best-seen = final, so no distinct ckpt). Per-task: h96 wins >0.05 @100 on
+13 tasks, loses on only 2 (981571dc 0.92→0.70, db0c5428 0.91→0.85), and
+fixes 5 of the old champion's 7-task @100 failure list (136b0064,
+b10624e5, b99e7126, e8686506, edb79dae). The known overfit task
+`8e5c0c38` is stable in h96 (1.000/1.000). It still trails the transfer
+bar by >0.05 on exactly ONE task @100: `da515329` (0.914 vs 0.980) — the
+remaining failure list is now da515329 + 981571dc + db0c5428.
+
+**Population hypothesis REJECTED.** pop 16→32 (same h48 genomes) made
+things WORSE out-of-sample: pop32-bestseen 0.9567 @100 (vs pop16's
+0.9722) and pop32-final 0.9456 — the worst of every grid-30 genome,
+trailing the transfer bar by 12–14 tasks @100. In-sample fitness went UP
+(0.9996 vs 0.9915) while out-of-sample went down: the signature of
+selection noise — a bigger population on 12 rotating tasks lets NEAT
+select for the sampled 12, not the true distribution. Population scaling
+is a spent lever; pop16 stays the default (cheaper wall-time, better
+out-of-sample). Note the earlier 8→16 gain (+0.031) predates the rotating
+eval; under the current protocol population size hurts.
+
+**Next iteration (capacity is now confirmed to pay):**
+1. Go WIDER — hidden 96→144 (or 192), same recipe; the +0.0118 for 2×
+   hidden suggests the curve has not saturated.
+2. Attack the 3-task failure list (da515329, 981571dc, db0c5428) with
+   algorithmic fixes (the overfit/budget axis, not architecture).
+3. Optionally re-test hidden 96 with a damped gate task-signal
+   (`gate_meta=task`) — untested in the h96 line.
 
 ### In flight at last update (2026-11-27, superseded above)
 
@@ -348,7 +375,7 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 | `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict harness (parallel per-genome passes + report); now scores pop16/h96/pop32 genomes via a `GENOME_SPECS` dict. |
 | `bench_parallel_eval.py` / `bench_parallel_eval2.py` / `bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
 | `cppn_arc_*.pkl` | Saved winner genomes (one per run). |
-| `cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt` | **Current champion** (grid-30 pop16 bestseen, gen-22). |
-| `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | h96 capacity run winner (gen-30, best-seen = final). |
+| `cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt` | Former champion (grid-30 pop16 h48 bestseen, gen-22; 0.9722@100 / 0.9985@300 / 118 solved) — superseded by h96. |
+| `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | **Current champion** (h96 capacity run, gen-30 = best-seen; 0.9840@100 / 0.9999@300 / 119 solved). |
 | `cppn_arc_grid30_adam100_pop32_e12_s0.pkl` / `.pkl.ckpt` | pop32 run final (gen-30) / best-seen (gen-28, distinct). |
 | `latest.md` | Plain-English write-up of the current setup: data shapes, episode construction, loop nesting, meta-loss + fitness, in-context optimizer, NEAT settings, architectural decisions. |

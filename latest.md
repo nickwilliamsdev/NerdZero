@@ -243,12 +243,12 @@ The genome is evolved by NEAT with these settings (from
   - biases: mutate 0.70 (power 0.5), replace 0.10, range [−5, 5]
   - activation: mutate 0.10 over {tanh, sigmoid, identity}
   - enabled (toggle): 0.01
-- `cppn_num_hidden` is the **target** number of hidden nodes (48 for the
-  champion, 96 in the in-flight capacity A/B) — NEAT grows toward it.
+- `cppn_num_hidden` is the **target** number of hidden nodes (96 for the
+  current champion, 48 for the former) — NEAT grows toward it.
 
 **Meta-optimizer:** the CPPN is stepped with **SGD at `cppn_lr = 5e-3`**
-(the 96-hidden run halves this to `2.5e-3` to compensate for the ~2× CPPN
-fan-in of the same delta loss).
+(the hidden-96 champion uses `2.5e-3` — halved to compensate for the ~2×
+CPPN fan-in of the same delta meta-loss).
 
 ---
 
@@ -296,8 +296,8 @@ fan-in of the same delta loss).
 | `max_demos` | 3 |
 | `channels` / `out_channels` | 8 / 10 colours |
 | `attn_dim` / `attn_heads` / `attn_layers` | 48 / 4 / 2 |
-| `pop_size` | 16 (champion, h48) · 32 (pop A/B) |
-| `cppn_hidden` | 48 (champion) · 96 (capacity A/B) |
+| `pop_size` | 16 (champion) · 32 (pop A/B, rejected) |
+| `cppn_hidden` | **96 (champion)** · 48 (former) |
 | `n_eval` | 12 (rotating) |
 | `generations` | 30 |
 | `cppn_iters` / `sgd_steps` | 6 / 12 (meta inner loop) |
@@ -307,7 +307,10 @@ fan-in of the same delta loss).
 | `seed` | 0 |
 
 **Reference results** (all 120 official test tasks, grid 30):
-the grid-30 pop16 best-seen genome (gen-22) scores **0.9722 @100 / 0.9985
-@300 / 118 solved** — the current champion; a random init scores 0.7731 /
-0.9183 / 42, so the genome is load-bearing (it solves the hard tasks that
-Adam-from-random cannot).
+the hidden-96 genome (`cppn_arc_grid30_adam100_pop16_h96_s0.pkl`) scores
+**0.9840 @100 / 0.9999 @300 / 119 solved** — the current champion (capacity
+A/B confirmed: hidden 48→96 gained +0.012 @100 over the old h48 champion).
+A random init scores 0.7731 / 0.9183 / 42, so the genome is load-bearing
+(it solves the hard tasks that Adam-from-random cannot). The population
+A/B (16→32) went the other way: 0.9567 @100 — bigger populations hurt
+under the rotating-12 eval (selection noise).

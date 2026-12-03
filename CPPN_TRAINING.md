@@ -762,9 +762,39 @@ Verdict when done: all-120 @100/@300 vs the champion bar (0.9722 @100 /
 0.9985 @300 / 118 solved). If h96 does NOT beat the bar, capacity was not
 the binding constraint and the failure list (7 tasks @100) is the target.
 
-### 2026-12-02: h96 run COMPLETE + pop32 run COMPLETE — in-sample results, all-120 verdict in flight
+### 2026-12-02: h96 run COMPLETE + pop32 run COMPLETE + ALL-120 VERDICT IN
 
-Both 30-gen runs finished (seed 0, grid-30 Adam, same eval protocol).
+**VERDICT (all 120 official, grid 30, @100/@300, solved@300):**
+
+| genome | @100 | @300 | solved@300 |
+|---|---|---|---|
+| **h96-final — NEW CHAMPION** | **0.9840** | **0.9999** | **119/120** |
+| h48 pop16 bestseen (old champion) | 0.9722 | 0.9985 | 118/120 |
+| grid-15 transfer (the bar) | 0.9631 | 0.9992 | 119/120 |
+| pop32-bestseen (gen-28) | 0.9567 | 0.9883 | 112/120 |
+| pop32-final (gen-30) | 0.9456 | 0.9888 | 109/120 |
+| random | 0.7731 | 0.9183 | 42/120 |
+
+**Capacity hypothesis CONFIRMED.** h96 is the biggest single-axis gain of
+the grid-30 era: +0.0118 @100 over the old champion, +0.0014 @300,
+matches the bar's 119/120. Per-task vs old champion: wins >0.05 on 13
+tasks @100, loses on only 2 (981571dc 0.92→0.70, db0c5428 0.91→0.85);
+fixes 5 of the old 7-task failure list (136b0064 0.91→1.00, b10624e5
+0.92→0.99, b99e7126 0.87→1.00, e8686506 0.84→1.00, edb79dae 0.85→0.99).
+Overfit task 8e5c0c38 is stable (1.000/1.000). Remaining failure list vs
+the transfer bar: da515329 (0.914 vs 0.980 @100) + the two h96 losses.
+New champion = `cppn_arc_grid30_adam100_pop16_h96_s0.pkl`.
+
+**Population hypothesis REJECTED.** pop32 in-sample fitness went UP
+(0.9996 vs 0.9915) but OOS went DOWN (0.9567/0.9456 @100 vs 0.9722/
+0.9705) — the signature of selection noise under rotating-12 eval. Bigger
+population is a spent lever; pop16 stays the default.
+
+**Next iteration:** (1) hidden 96→144/192 (capacity confirmed to pay);
+(2) algorithmic fixes on da515329 / 981571dc / db0c5428; (3) optional
+damped gate task-signal in the h96 line.
+
+In-sample detail:
 
 **h96 (hidden 96, pop16, cppn_lr 2.5e-3):** in-sample trajectory
 0.84 → 0.97 (gen 4) → **0.9974 (gen 19) → 0.9985 (gen 22) →
