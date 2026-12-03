@@ -794,6 +794,22 @@ population is a spent lever; pop16 stays the default.
 (2) algorithmic fixes on da515329 / 981571dc / db0c5428; (3) optional
 damped gate task-signal in the h96 line.
 
+### 2026-12-02: h144 capacity A/B step 2 launched (hidden 96 → 144)
+
+Decision rule from the h96 verdict fired (capacity confirmed to pay) →
+went wider. `launch_grid30_adam_h144_pop16_e12_s0.sh`: identical recipe
+to the h96 champion run EXCEPT `--cppn-hidden 144` (genome ~97 nodes at
+h96 → ~140+ at h144). `--cppn-lr` held at the h96 champion's 2.5e-3
+(deliberately NOT re-tuned, so the comparison isolates the capacity
+axis; if the meta-LR is wrong for the bigger genome it will show in the
+trajectory). Seed 0, pop16/e12, 30 gens, grid 30, Adam in-context lr
+0.01, eval @100, per-gen checkpoint
+(`cppn_arc_grid30_adam100_pop16_h144_s0.pkl.ckpt`). Smoke-tested
+(pop3/1gen, hidden 144) end-to-end clean before launch. Verdict when
+done: all-120 @100/@300 vs the h96 champion bar (0.9840 @100 / 0.9999
+@300 / 119 solved). If h144 ≤ h96 → capacity saturated near 96, pivot
+to the 3-task algorithmic failure list.
+
 In-sample detail:
 
 **h96 (hidden 96, pop16, cppn_lr 2.5e-3):** in-sample trajectory

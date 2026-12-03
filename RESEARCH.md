@@ -242,8 +242,12 @@ out-of-sample). Note the earlier 8→16 gain (+0.031) predates the rotating
 eval; under the current protocol population size hurts.
 
 **Next iteration (capacity is now confirmed to pay):**
-1. Go WIDER — hidden 96→144 (or 192), same recipe; the +0.0118 for 2×
-   hidden suggests the curve has not saturated.
+1. **IN FLIGHT: hidden 96→144** (`launch_grid30_adam_h144_pop16_e12_s0.sh`,
+   `cppn_arc_grid30_adam100_pop16_h144_s0.pkl`) — same recipe, cppn_lr held
+   at 2.5e-3 (isolating the capacity axis), seed 0, pop16/e12/30 gens.
+   Smoke-tested (pop3/1gen, hidden 144) clean before launch. Bar: h96
+   champion 0.9840 @100 / 0.9999 @300 / 119 solved. If h144 ≤ h96 →
+   capacity saturated near 96; pivot to (2).
 2. Attack the 3-task failure list (da515329, 981571dc, db0c5428) with
    algorithmic fixes (the overfit/budget axis, not architecture).
 3. Optionally re-test hidden 96 with a damped gate task-signal
@@ -371,7 +375,8 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 | `diag_official_budget_grid30.py` | Official big-grid budget probe (load-bearing test). |
 | `launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run (complete). |
 | `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (complete). |
-| `launch_grid30_adam_h96_pop16_e12_s0.sh` | The capacity A/B — CPPN hidden 48→96 (complete). |
+| `launch_grid30_adam_h96_pop16_e12_s0.sh` | The capacity A/B — CPPN hidden 48→96 (complete; winner is the champion). |
+| `launch_grid30_adam_h144_pop16_e12_s0.sh` | Capacity A/B step 2 — hidden 96→144 (in flight). |
 | `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict harness (parallel per-genome passes + report); now scores pop16/h96/pop32 genomes via a `GENOME_SPECS` dict. |
 | `bench_parallel_eval.py` / `bench_parallel_eval2.py` / `bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
 | `cppn_arc_*.pkl` | Saved winner genomes (one per run). |
