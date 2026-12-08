@@ -41,6 +41,7 @@ import argparse
 import math
 import os
 import random
+import re
 import sys
 import textwrap
 import tempfile
@@ -80,11 +81,17 @@ class Config:
     out_channels: int = 10       # one-hot of the 10 ARC colours
 
     # Phenotype (the network the CPPN encodes) -- keep it small
-    phenotype: str = "attn"       # "conv" | "attn" | "deltanet" | "pure_attn"
+    phenotype: str = "attn"       # "conv" | "attn" | "deltanet" | "pure_attn" | "cmm"
     channels: int = 8            # hidden channels of the conv phenotype
     attn_dim: int = 48           # sequence-model hidden dim
     attn_heads: int = 4          # attention heads
-    attn_layers: int = 2         # attention layers
+    attn_layers: int = 4         # attention layers
+
+    # CMM phenotype ('cmm'): recurrent memory core (see ArcCMMPhenotype)
+    cmm_dim: int = 32            # memory width D (must be divisible by cmm_heads)
+    cmm_mem: int = 8             # STM shift-register slots M
+    cmm_ltm: int = 4             # persistent long-term memory slots L
+    cmm_heads: int = 4           # heads in the memory-updater attention
 
     # Meta-training (weight-delta) hyperparameters
     cppn_iters: int = 6          # inner CPPN update iterations on the SGD task
@@ -95,6 +102,14 @@ class Config:
     # Evaluation / fitness
     n_eval: int = 6              # number of eval tasks (5-10 as requested)
     eval_sgd_steps: int = 6      # little adaptation before scoring on eval tasks
+    fitness: str = "mean"        # aggregate of per-task eval accuracies:
+                                 #   "mean"    -- mean cell accuracy (established protocol)
+                                 #   "trimmed" -- mean of the middle n_eval-2 tasks.
+                                 #     Offline analysis (experiments/_fitness_analysis.py):
+                                 #     under 12-task draws from the scored 120, the two
+                                 #     best genomes swap NEAT ranking in 12.3% of draws
+                                 #     with mean, only 4.5% with trimmed -- the single
+                                 #     worst eval task dominates selection otherwise.
 
     # NEAT outer loop
     pop_size: int = 12           # small population (intensive fitness fn)
@@ -114,8 +129,22 @@ class Config:
     meta_loss_weight: str = "mean"           # "mean" (per-coordinate mean) or "per_param" (equal weight per parameter tensor)
     gate_meta: str = "delta"                 # meta-signal for tiny selector tensors (gates): "delta" (default) or "task" (post-adaptation task-loss gradient)
     gate_task_scale: float = 0.5             # with gate_meta="task", blend factor s in (1-s)*delta + s*task for the gate. 1.0=full task signal (over-commits), 0.0=delta; damp to ~0.25-0.5 to keep branch choice from overfitting
-    in_context_optimizer: str = "sgd"        # optimizer for in-context (SGD-task + eval) adaptation: "sgd" (clipped, default, established protocol) or "adam" (unclipped)
+    in_context_optimizer: str = "sgd"        # optimizer for in-context (inner SGD task + eval) adaptation: "sgd" (clipped, default, established protocol) or "adam" (unclipped)
     adam_lr: float = 1e-2                    # used when in_context_optimizer="adam"; measured best on set-13 (SGD 0.8544 -> Adam lr0.01 0.9837 for the pop16-e12-s0 genome; Adam lr0.001 is worse, 0.7604)
+
+    # Per-layer residual mixing (pure_attn line, 2026-12-08).  When enabled,
+    # each PureAttnBlock gains two scalar parameters `res_attn` / `res_ffn`
+    # (one per sublayer, norm-first pre-add skips scaled by them) that the
+    # CPPN encodes like any other weight -- residuals are no longer hardwired
+    # to 1.0.  The encoded tanh output is mapped to [0, res_mix_range] via
+    # 2*sigmoid, NOT raw tanh: a raw tanh residual can sit near 0 or flip
+    # sign at arbitrary substrate points (the near-constant-init conditioning
+    # trap), and evolution needs a sane range to start from.  Residual scalars
+    # are tiny selector tensors (2 per layer): expect the gate's tiny-selector
+    # gradient-starvation if they stay near init across tasks -- the same
+    # exclude-from-delta / task-gradient fallback applies if so.
+    attn_residual_mix: bool = False
+    res_mix_range: float = 2.0               # residual = range * sigmoid(encoded)
 
     seed: int = 0
     device: str = "auto"
@@ -270,6 +299,8 @@ def build_phenotype(cfg: Config) -> nn.Module:
         return ArcGatedPhenotype(cfg).to(cfg.resolve_device())
     if cfg.phenotype == "pure_attn":
         return ArcPureAttnPhenotype(cfg).to(cfg.resolve_device())
+    if cfg.phenotype == "cmm":
+        return ArcCMMPhenotype(cfg).to(cfg.resolve_device())
     raise ValueError(f"unknown phenotype: {cfg.phenotype!r}")
 
 
@@ -414,8 +445,18 @@ class PureAttnBlock(nn.Module):
 
     The FFN part and head biases still come from CPPN output channel 3
     ("rest"), so exactly three CPPN outputs carry the k/q/v weight matrices.
+
+    With ``residual_mix=True`` (attn_residual_mix), each of the two norm-first
+    pre-add skips gets a CPPN-encoded scalar gate:
+        x = x + res_attn * out_proj(a)
+        x = x + res_ffn  * ff2(gelu(ff1(ln2(x))))
+    The scalars are raw encoded values here; `encode()` maps them to
+    [0, res_mix_range] via res_mix_range * sigmoid (never raw tanh -- see the
+    Config comment).  res_mix_names() returns exactly the parameter names that
+    carry that mapping so the substrate/encode dispatch can own them.
     """
-    def __init__(self, d: int, H: int):
+    def __init__(self, d: int, H: int, residual_mix: bool = False,
+                 res_mix_range: float = 2.0):
         super().__init__()
         assert d % H == 0
         self.d = d
@@ -429,6 +470,22 @@ class PureAttnBlock(nn.Module):
         self.ff2 = nn.Linear(4 * d, d)
         self.ln1 = nn.LayerNorm(d)
         self.ln2 = nn.LayerNorm(d)
+        self.residual_mix = residual_mix
+        self.res_mix_range = res_mix_range
+        if residual_mix:
+            # init 0 -> sigmoid(0)=0.5 -> effective residual = range/2 = 1.0,
+            # i.e. identity-equivalent to the fixed residual-1.0 block at init.
+            self.res_attn = nn.Parameter(torch.zeros(1))
+            self.res_ffn = nn.Parameter(torch.zeros(1))
+
+    def res_mix_names(self):
+        """Names of this block's residual-scalar params (empty if disabled)."""
+        if not self.residual_mix:
+            return ()
+        return ("res_attn", "res_ffn")
+
+    def _mix(self, raw: torch.Tensor) -> torch.Tensor:
+        return self.res_mix_range * torch.sigmoid(raw)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # x: [1, L, d]
@@ -439,8 +496,12 @@ class PureAttnBlock(nn.Module):
         v = self.v_proj(self.ln1(x)).view(b, l, H, hd).transpose(1, 2)
         a = F.scaled_dot_product_attention(q, k, v)
         a = a.transpose(1, 2).reshape(b, l, d)
-        x = x + self.out_proj(a)
-        x = x + self.ff2(F.gelu(self.ff1(self.ln2(x))))
+        if self.residual_mix:
+            x = x + self._mix(self.res_attn) * self.out_proj(a)
+            x = x + self._mix(self.res_ffn) * self.ff2(F.gelu(self.ff1(self.ln2(x))))
+        else:
+            x = x + self.out_proj(a)
+            x = x + self.ff2(F.gelu(self.ff1(self.ln2(x))))
         return x
 
 
@@ -460,7 +521,10 @@ class ArcPureAttnPhenotype(nn.Module):
         super().__init__()
         d, H, L = cfg.attn_dim, cfg.attn_heads, cfg.attn_layers
         self.embed = CellEmbedder(cfg)
-        self.blocks = nn.ModuleList([PureAttnBlock(d, H) for _ in range(L)])
+        self.blocks = nn.ModuleList([
+            PureAttnBlock(d, H, residual_mix=cfg.attn_residual_mix,
+                          res_mix_range=cfg.res_mix_range)
+            for _ in range(L)])
         self.head = nn.Linear(d, cfg.out_channels)
         self.out_channels = cfg.out_channels
         self.grid_size = cfg.grid_size
@@ -475,6 +539,169 @@ class ArcPureAttnPhenotype(nn.Module):
             x = blk(x)
         q = x[0, seq.query_start:seq.query_start + seq.n_query]   # [Q,d]
         logits = self.head(q)                                    # [Q, out]
+        return logits.reshape(1, self.out_channels, s, s)
+
+
+# ---------------------------------------------------------------------------
+# CMM phenotype -- port of the Continuous Memory Machine (SakanaAI,
+# arXiv 2610.07907) from dgx-trader/scripts/cmm_fast.py, adapted from a
+# continuous-feature daily scorer to the ARC few-shot solver.
+#
+# Same four-part core as the trading version:
+#   SynapseMLP     -- per-step input model (token embedding + previous
+#                     neuron-level state z) -> a new memory "write" vector
+#   shift register -- M-slot short-term memory (STM), newest write at the end
+#   MemoryUpdater  -- one norm-first Transformer block run over
+#                     [sink | LTM | STM]; updates the L persistent long-term
+#                     memory slots and returns refreshed STM states
+#   NLM            -- neuron-level model: per-STM-slot GLU gates over the
+#                     refreshed window -> state vector z
+#   Synchronizer   -- exponentially-decayed pair-product statistics of z,
+#                     RMS-normalised -> summary
+# The trading version scores day t with a scalar head; here the summary feeds
+# a 10-way colour head so every sequence position predicts a cell colour and
+# the query-position logits form the answer grid, exactly like the other
+# sequence phenotypes (attn / pure_attn / deltanet).  The model is still
+# recurrent -- each step's prediction sees only info through that step --
+# which is the property CMM adds over the (stateless per-window) baselines.
+#
+# Being a plain nn.Module, the CPPN encodes all of its weights through the
+# existing flat-parameter machinery, like every other phenotype.
+# ---------------------------------------------------------------------------
+class CmmSynapseMLP(nn.Module):
+    def __init__(self, d_in: int, d_model: int):
+        super().__init__()
+        self.l1 = nn.Linear(d_in, d_model, bias=True)
+        self.l2 = nn.Linear(d_model, d_model, bias=True)
+        self.ln = nn.LayerNorm(d_model)
+
+    def forward(self, x):
+        return self.ln(self.l2(torch.tanh(self.l1(x))))
+
+
+class CmmMemBlock(nn.Module):
+    """Norm-first multi-head attention + SwiGLU-style FFN over memory slots."""
+    def __init__(self, D: int, H: int):
+        super().__init__()
+        self.H, self.d_h, self.scale = H, D // H, (D // H) ** -0.5
+        self.attn_norm = nn.LayerNorm(D)
+        self.ffn_norm = nn.LayerNorm(D)
+        self.q = nn.Linear(D, D, bias=False)
+        self.k = nn.Linear(D, D, bias=False)
+        self.v = nn.Linear(D, D, bias=False)
+        self.out = nn.Linear(D, D, bias=False)
+        self.f1 = nn.Linear(D, D, bias=False)
+        self.f2 = nn.Linear(D, D, bias=False)
+
+    def forward(self, x, pe):
+        B, S, D = x.shape
+        normed = self.attn_norm(x)
+        npe = normed + pe
+        q = self.q(npe).view(B, S, self.H, self.d_h).transpose(1, 2)
+        k = self.k(npe).view(B, S, self.H, self.d_h).transpose(1, 2)
+        v = self.v(normed).view(B, S, self.H, self.d_h).transpose(1, 2)
+        v[:, :, 0, :] = 0            # sink token contributes nothing as a value
+        attn = (q @ k.transpose(-2, -1) * self.scale).softmax(-1)
+        x = x + self.out((attn @ v).transpose(1, 2).reshape(B, S, D))
+        return x + self.f2(F.silu(self.f1(self.ffn_norm(x))))
+
+
+class CmmMemoryUpdater(nn.Module):
+    def __init__(self, D: int, L: int, M: int, H: int):
+        super().__init__()
+        self.L = L
+        self.sink = nn.Parameter(torch.zeros(1, 1, D))
+        self.pos = nn.Parameter(torch.zeros(1, 1 + L + M, D))
+        self.block = CmmMemBlock(D, H)
+        self.ltm_norm = nn.LayerNorm(D)
+
+    def forward(self, stm_t, ltm):
+        B = stm_t.shape[0]
+        x = torch.cat([self.sink.expand(B, -1, -1), ltm, stm_t], 1)
+        x = self.block(x, self.pos)
+        ltm = self.ltm_norm(x[:, 1:1 + self.L])
+        return x[:, 1 + self.L:], ltm
+
+
+class CmmNLM(nn.Module):
+    """SuperLinear + GLU + LayerNorm over the refreshed STM window."""
+    def __init__(self, M: int, D: int):
+        super().__init__()
+        self.w = nn.Parameter(torch.empty(M, 2, D))
+        self.glu = nn.GLU(-1)
+        self.ln = nn.LayerNorm(D)
+
+    def forward(self, stm):                      # (B, D, M) -> (B, D)
+        x = torch.einsum("BDM,MHD->BDH", stm, self.w)
+        return self.ln(self.glu(x).squeeze(-1))
+
+
+class CmmSynchronizer(nn.Module):
+    def __init__(self, D: int, seed: int = 0):
+        super().__init__()
+        idx = np.random.default_rng(seed).choice(D * D, size=D, replace=False)
+        idx.sort()
+        self.register_buffer("idxL", torch.tensor(idx // D, dtype=torch.long))
+        self.register_buffer("idxR", torch.tensor(idx % D, dtype=torch.long))
+        self.r_raw = nn.Parameter(torch.zeros(D))
+        self.rmsn = nn.RMSNorm(D)
+
+    def forward(self, z, alpha, beta):
+        zz = z[:, self.idxL] * z[:, self.idxR]
+        e = torch.exp(-15.0 * torch.sigmoid(self.r_raw))
+        alpha = e * alpha + zz
+        beta = e * beta + 1.0
+        return self.rmsn(alpha / (beta + 1e-8)), alpha, beta
+
+
+class ArcCMMPhenotype(nn.Module):
+    """Few-shot ARC solver: the recurrent CMM core over the cell-token sequence.
+
+    Each step embeds the current cell token (CellEmbedder, shared input model
+    with the sequence baselines), concatenates the previous neuron-level
+    state z, and runs one CMM update.  The Synchronizer summary of the
+    running state is mapped to the 10 colour logits at every position;
+    query-position logits form the answer grid.
+    """
+    def __init__(self, cfg: Config):
+        super().__init__()
+        d = cfg.attn_dim
+        D, M, L, H = cfg.cmm_dim, cfg.cmm_mem, cfg.cmm_ltm, cfg.cmm_heads
+        assert D % H == 0, "cmm_dim must be divisible by cmm_heads"
+        self.D, self.M, self.L = D, M, L
+        self.embed = CellEmbedder(cfg)
+        self.syn = CmmSynapseMLP(d + D, D)
+        self.upd = CmmMemoryUpdater(D, L, M, H)
+        self.ltm0 = nn.Parameter(torch.zeros(L, D))
+        self.nlm = CmmNLM(M, D)
+        self.sync = CmmSynchronizer(D, seed=cfg.seed)
+        self.head = nn.Linear(D, cfg.out_channels)
+        self.out_channels = cfg.out_channels
+        self.grid_size = cfg.grid_size
+
+    def forward(self, ep: Episode) -> torch.Tensor:
+        device = self.head.weight.device
+        seq = episode_to_sequence(ep, device)
+        s = seq.grid_size
+        seq_frac = (seq.seq_idx.float() / max(1, s * s - 1))
+        x = self.embed(seq.tokens, seq.row, seq.col, seq.role,
+                       seq_frac).unsqueeze(0)                 # [1,T,d]
+        B, T, _ = x.shape
+        D, M, L = self.D, self.M, self.L
+        z = torch.zeros(B, D, device=device)
+        stm = torch.zeros(B, D, M, device=device)
+        ltm = self.ltm0.unsqueeze(0).expand(B, -1, -1).contiguous()
+        alpha = torch.zeros(B, D, device=device)
+        beta = torch.zeros_like(alpha)
+        S = torch.empty(B, T, D, device=device)
+        for t in range(T):
+            pre = self.syn(torch.cat([x[:, t], z], -1))       # [B,D]
+            stm = torch.cat([stm[:, :, 1:], pre.unsqueeze(-1)], -1)
+            stm_t, ltm = self.upd(stm.transpose(1, 2), ltm)
+            z = self.nlm(stm_t.transpose(1, 2))
+            S[:, t], alpha, beta = self.sync(z, alpha, beta)
+        q = S[0, seq.query_start:seq.query_start + seq.n_query]  # [Q,D]
+        logits = self.head(q)                                     # [Q,out]
         return logits.reshape(1, self.out_channels, s, s)
 
 
@@ -763,6 +990,18 @@ class ParamCoords:
     dim: int                         # substrate coordinate dimensionality (D)
     coords: torch.Tensor             # [N, D]  fixed substrate (abstract hypercube)
     scale: torch.Tensor              # [N]  per-param Xavier init scale
+    # Per-coordinate CPPN output channel (multi-output encoding; None -> use
+    # the name-prefix dispatch, i.e. the legacy kqv behaviour).
+    channels: Optional[List[int]] = None
+    # True where the coordinate's value passes through the residual-mix
+    # sigmoid map (range * sigmoid(x)) instead of the raw tanh*scale.
+    resmix: Optional[List[bool]] = None
+    resmix_range: float = 2.0            # range for the sigmoid map above
+    # Per-axis 0/1 mask for the dynamic task shift.  Identity axes (role
+    # codes, depth) must NOT be shifted by task statistics: the shift radius
+    # (0.25) is larger than the spacing between adjacent head role codes
+    # (~0.06 at H=4), so a shifted role axis would silently merge heads.
+    shift_mask: Optional[torch.Tensor] = None   # [D] float 0/1, None -> all 1
 
 
 def _fan_in(shape, name: str) -> int:
@@ -860,6 +1099,28 @@ def build_param_coords(phen: nn.Module, dim: int, device,
       regions, so a 4-output CPPN (one channel per k/q/v plus "rest") can
       specialise the generator per projection.
 
+    * "heads" -- per-head / per-layer subdivision of the hypercube for the
+      pure_attn phenotype (2026-12-08), paired with a multi-channel CPPN
+      (one output channel per role).  Unlike "kqv", where a whole projection
+      matrix sits at ONE axis-0 code and every layer shares axes 2-4:
+        axis 0  (role, head) code: for q/k/v projections the code is
+                (proj*H + head) / (3H) with proj in {q,k,v} and `head` read
+                off the matrix ROW (row r belongs to head r // head_dim);
+                residual-mix scalars get their own code; all other params
+                share the "rest" code 1.0.
+        axis 1  BLOCK index (the depth axis -- "subdividing the cube" to get
+                deeper nets: layer 2's matrices occupy a different region
+                from layer 1's even at identical within-tensor positions).
+                Frozen from the task shift (see shift_axes) so the task can
+                never move a layer-2 coordinate onto layer 1's region.
+        axis 2  position within tensor dim 0 (row)
+        axis 3  position within tensor dim 1 (col)
+        axis 4  sub-role code inside "rest" (embed / out_proj / ff1 / ff2 /
+                norm / head / bias), 0 for projections.
+      Per-head separation is what makes per-head output channels carry
+      information: without axis 0 carrying the head, two heads' weights are
+      queried at IDENTICAL points and their channels are pure redundancy.
+
     Coordinates are normalised to [0, 1] per axis and built on the given device
     (CPU in practice, since the CPPN is kept on CPU).  The encoded vector is
     moved to the phenotype's device (differentiable) for the loss.  The CPPN is
@@ -875,6 +1136,8 @@ def build_param_coords(phen: nn.Module, dim: int, device,
 
     n = flat
     coords = torch.zeros(n, dim, dtype=torch.float32)
+    channels = None      # per-coordinate CPPN output channel (heads schema)
+    resmix = None        # per-coordinate residual-mix sigmoid flag (heads schema)
 
     if schema == "layer":
         if dim != 5:
@@ -935,11 +1198,120 @@ def build_param_coords(phen: nn.Module, dim: int, device,
                 for axis in range(2, dim):
                     if axis - 2 < len(fracs):
                         coords[r0 + i, axis] = fracs[axis - 2]
+    elif schema == "heads":
+        # Per-head / per-layer subdivision for pure_attn (see docstring).
+        # Discrete role codes are placed in [0.1, 0.9] (not [0, 1]) so the
+        # dynamic task shift (radius <= ~0.1) cannot clamp two adjacent head
+        # codes onto the same boundary value -- clamping at a shared boundary
+        # would silently collapse per-head separation, which is the whole
+        # point of this schema.
+        if dim != 5:
+            raise ValueError(f"heads substrate requires dim=5, got {dim}")
+        if not hasattr(phen, "blocks") or not len(phen.blocks):
+            raise ValueError("heads schema requires a phenotype with "
+                             ".blocks attention layers (pure_attn)")
+        blocks = list(phen.blocks)                       # type: ignore[attr-defined]
+        H_heads = int(blocks[0].H)                       # type: ignore[attr-defined]
+        head_dim = int(blocks[0].head_dim)               # type: ignore[attr-defined]
+        n_layers = len(blocks)
+        n_role = 3 * H_heads + 2          # q/k/v per head + res_attn + res_ffn
+        # (axis 0, channel) for each discrete role id j in [0, n_role+1)
+        #   j < 3H: (proj, head) with proj in {q,k,v}; j == 3H: res_attn;
+        #   j == 3H+1: res_ffn; j == 3H+2: rest.
+        def _role_code(j: int) -> float:
+            return 0.1 + 0.8 * j / max(1, n_role)      # last code -> 0.9
+        _SUBROLE_NAMES = ("embed", "out_proj", "ff1", "ff2", "norm",
+                          "head", "seq")
+        channels = [0] * n
+        resmix = [False] * n
+        for idx, (name, shape, r0) in enumerate(zip(names, shapes, offsets)):
+            low = name.lower()
+            m = re.match(r"blocks\.(\d+)\.", low)
+            blk = int(m.group(1)) if m else -1
+            numel = 1
+            for s in shape:
+                numel *= s
+            proj = ("q" if "q_proj" in low else
+                    "k" if "k_proj" in low else
+                    "v" if "v_proj" in low else None)
+            if proj is not None:
+                pidx = {"q": 0, "k": 1, "v": 2}[proj]
+                ax1 = 0.1 + 0.8 * (blk / max(1, n_layers - 1))
+                for i in range(numel):
+                    row = i // shape[-1] if len(shape) >= 2 else 0   # [out,in]: dim0 rows
+                    head = row // head_dim
+                    j = pidx * H_heads + head
+                    coords[r0 + i, 0] = _role_code(j)
+                    coords[r0 + i, 1] = ax1
+                    coords[r0 + i, 2] = 0.0 if shape[0] <= 1 else (row / max(1, shape[0] - 1))
+                    fracs = _element_positions(shape, i)
+                    coords[r0 + i, 3] = fracs[1] if len(fracs) > 1 else 0.0
+                    coords[r0 + i, 4] = 0.0
+                    channels[r0 + i] = j
+                    resmix[r0 + i] = False
+            elif "res_attn" in low or "res_ffn" in low:
+                j = n_role - 2 + (1 if "res_ffn" in low else 0)
+                ax1 = 0.1 + 0.8 * (blk / max(1, n_layers - 1))
+                for i in range(numel):
+                    coords[r0 + i, 0] = _role_code(j)
+                    coords[r0 + i, 1] = ax1
+                    coords[r0 + i, 2] = 0.5
+                    coords[r0 + i, 3] = 0.5
+                    coords[r0 + i, 4] = 0.0
+                    channels[r0 + i] = j
+                    resmix[r0 + i] = True
+            else:
+                if "embed" in low or low.startswith("color") or "pos_row" in low \
+                        or "pos_col" in low or "role." in low:
+                    sub = 0
+                elif "out_proj" in low:
+                    sub = 1
+                elif "ff1" in low:
+                    sub = 2
+                elif "ff2" in low:
+                    sub = 3
+                elif "ln" in low or "norm" in low:
+                    sub = 4
+                elif low.startswith("head"):
+                    sub = 5
+                elif "seq" in low:
+                    sub = 6
+                elif "bias" in low:
+                    sub = 6                        # misc biases share seq's slot
+                else:
+                    sub = 0
+                for i in range(numel):
+                    fracs = _element_positions(shape, i)
+                    row = i // shape[-1] if len(shape) >= 2 else 0
+                    coords[r0 + i, 0] = _role_code(n_role)          # rest code
+                    coords[r0 + i, 1] = (0.1 + 0.8 * (blk / max(1, n_layers - 1))) \
+                        if blk >= 0 else 0.1
+                    coords[r0 + i, 2] = 0.0 if shape[0] <= 1 else (row / max(1, shape[0] - 1))
+                    coords[r0 + i, 3] = fracs[1] if len(fracs) > 1 else 0.0
+                    coords[r0 + i, 4] = 0.1 + 0.8 * sub / max(1, len(_SUBROLE_NAMES) - 1)
+                    channels[r0 + i] = n_role                      # rest channel
+                    resmix[r0 + i] = False
     else:
         raise ValueError(f"unknown coordinate schema: {schema!r}")
 
     scale = build_param_scales(phen, device)
-    return ParamCoords(names, shapes, offsets, flat, dim, coords, scale)
+    rmr = 2.0
+    shift_mask = None
+    if resmix is not None and any(resmix) and hasattr(phen, "blocks"):
+        for b in phen.blocks:
+            if getattr(b, "residual_mix", False):
+                rmr = float(b.res_mix_range)
+                break
+    if schema == "heads":
+        # Keep the role axis (0) and the depth axis (1) frozen under the
+        # dynamic task shift; only the within-tensor position axes (2-4)
+        # move.  See ParamCoords.shift_mask for why shifting identity axes
+        # would collapse the head separation.
+        shift_mask = torch.tensor([0.0, 0.0, 1.0, 1.0, 1.0],
+                                  dtype=torch.float32)
+    return ParamCoords(names, shapes, offsets, flat, dim, coords, scale,
+                       channels=channels, resmix=resmix, resmix_range=rmr,
+                       shift_mask=shift_mask)
 
 
 # ---------------------------------------------------------------------------
@@ -995,10 +1367,17 @@ def task_shift(ep: Episode, device, dim: int = 5) -> torch.Tensor:
 
 
 def dynamic_substrate(coords: torch.Tensor, shift: torch.Tensor,
-                      radius: float) -> torch.Tensor:
+                      radius: float,
+                      shift_mask: Optional[torch.Tensor] = None) -> torch.Tensor:
     """Shift the fixed substrate by `shift` (in CPPN-domain units), clamped to
     [0, 1]^D.  `coords` is [N, D], `shift` is [1, D].  Uses a non-in-place
-    clamp so the result stays differentiable if `shift` is trained."""
+    clamp so the result stays differentiable if `shift` is trained.
+
+    `shift_mask` (optional, [D] of 0/1) zeroes the shift on selected axes --
+    used by the heads schema to keep discrete role / depth codes frozen while
+    the within-tensor position axes still move with the task."""
+    if shift_mask is not None:
+        shift = shift * shift_mask
     return (coords + radius * shift).clamp(0.0, 1.0)
 
 
@@ -1022,19 +1401,28 @@ def encode(cppn: TorchCPPN, pc: ParamCoords, substrate: torch.Tensor) -> torch.T
         elif outs.dim() == 2:
             outs = outs.transpose(0, 1)                # -> [C, N]
         chunks = []
-        for name, shape, off in zip(pc.names, pc.shapes, pc.offsets):
-            numel = int(np.prod(shape))
-            low = name.lower()
-            if "k_proj" in low:
-                ch = 0
-            elif "q_proj" in low:
-                ch = 1
-            elif "v_proj" in low:
-                ch = 2
-            else:
-                ch = outs.shape[0] - 1
-            chunks.append(outs[ch, off:off + numel])
-        out = torch.cat(chunks, dim=0)
+        if pc.channels is not None:
+            # heads schema: build_param_coords assigned the owning channel
+            # PER COORDINATE (rows of one matrix span heads -> differ even
+            # within a parameter).  Vectorized gather: out[n] = outs[ch[n], n].
+            ch_idx = torch.as_tensor(pc.channels, dtype=torch.long,
+                                     device=outs.device)
+            out = outs[ch_idx, torch.arange(outs.shape[1], device=outs.device)]
+        else:
+            for name, shape, off in zip(pc.names, pc.shapes, pc.offsets):
+                numel = int(np.prod(shape))
+                # legacy kqv name-prefix dispatch (one channel per whole matrix)
+                low = name.lower()
+                if "k_proj" in low:
+                    ch = 0
+                elif "q_proj" in low:
+                    ch = 1
+                elif "v_proj" in low:
+                    ch = 2
+                else:
+                    ch = outs.shape[0] - 1
+                chunks.append(outs[ch, off:off + numel])
+            out = torch.cat(chunks, dim=0)
     else:
         kwargs = {
             f"c{i}": substrate[:, i] for i in range(pc.dim)
@@ -1044,6 +1432,15 @@ def encode(cppn: TorchCPPN, pc: ParamCoords, substrate: torch.Tensor) -> torch.T
         raise RuntimeError(
             f"CPPN encoded {out.shape[0]} values but phenotype has "
             f"{pc.flat_size} parameters.")
+    if pc.resmix is not None and any(pc.resmix):
+        # Residual scalars: map the CPPN's [-1,1] output to
+        # [0, res_mix_range] via range * sigmoid, then bypass the Xavier
+        # scale (a residual coefficient is a dimensionless multiplier, not a
+        # weight).  Non-residual coordinates keep tanh * scale.
+        mask = torch.tensor([1.0 if r else 0.0 for r in pc.resmix],
+                            dtype=out.dtype, device=out.device)
+        out = mask * (pc.resmix_range * torch.sigmoid(out)) \
+            + (1.0 - mask) * out
     return out * pc.scale
 
 
@@ -1334,7 +1731,8 @@ def _substrate_for(ep: Episode, pc: ParamCoords, cfg: Config) -> torch.Tensor:
     if not cfg.dynamic_substrate:
         return coords
     shift = task_shift(ep, coords.device, pc.dim)     # [1, D]
-    return dynamic_substrate(coords, shift, cfg.substrate_radius)
+    return dynamic_substrate(coords, shift, cfg.substrate_radius,
+                             shift_mask=pc.shift_mask)
 
 
 def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
@@ -1351,11 +1749,17 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
     """
     dim = pc.dim
     n_out = cfg.cppn_num_outputs
+    if n_out > 1 and pc.channels is not None:
+        # heads schema: one channel per (proj, head) role + 2 residual
+        # roles + rest.  Names are code-ordered to match pc.channels.
+        node_names = [f"r{j}" for j in range(n_out)]
+    else:
+        node_names = ["k", "q", "v", "rest"][:n_out]
     cppn = create_torch_cppn(
         genome=genome,
         config=neat_cfg,
         leaf_names=[f"c{i}" for i in range(dim)],
-        node_names=["k", "q", "v", "rest"][:n_out],
+        node_names=node_names,
         output_mode="tensor" if n_out > 1 else "auto",
     )  # CPU
     cppn_opt = torch.optim.SGD(cppn.parameters(), lr=cfg.cppn_lr)
@@ -1487,7 +1891,14 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
                   optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr)
         accs.append(episode_accuracy(phen_eval, ep, device))
 
-    return float(np.mean(accs)) if accs else 0.0
+    if not accs:
+        return 0.0
+    if cfg.fitness == "trimmed" and len(accs) >= 5:
+        s = sorted(accs)
+        return float(np.mean(s[1:-1]))
+    if cfg.fitness != "mean" and cfg.fitness != "trimmed":
+        raise ValueError(f"unknown fitness mode {cfg.fitness!r}")
+    return float(np.mean(accs))
 
 
 # ---------------------------------------------------------------------------
@@ -1505,9 +1916,10 @@ def make_evaluator(cfg: Config):
     if schema == "auto":
         # pure_attn: kqv-aware schema, so the key/query/value projection
         # matrices get their own substrate regions (matches the 4-output
-        # CPPN: one channel per k/q/v plus "rest").
+        # CPPN: one channel per k/q/v plus "rest").  With residual mixing
+        # ON, auto upgrades to the heads schema (per-head channels require it).
         if cfg.phenotype == "pure_attn":
-            schema = "kqv"
+            schema = "heads" if cfg.attn_residual_mix else "kqv"
         else:
             # A/B evidence (5 gens, seed 0, grid 10, dim 24): layer-aware clearly
             # wins for the mixed phenotype (4 types: .65 vs .43 winner) and
@@ -1516,7 +1928,23 @@ def make_evaluator(cfg: Config):
             # threshold is a heuristic calibrated on that single-seed comparison;
             # raise it (always-flat) if more seeds confirm the 3-type result.
             schema = "layer" if n_types >= 4 else "flat"
-    if cfg.phenotype == "pure_attn" and schema != "kqv":
+    if schema == "heads":
+        if cfg.phenotype != "pure_attn":
+            raise ValueError("the heads schema currently supports only the "
+                             f"pure_attn phenotype (got {cfg.phenotype!r})")
+        if not cfg.attn_residual_mix:
+            raise ValueError("the heads schema requires --attn-residual-mix "
+                             "(residual roles own channels 3H and 3H+1)")
+        expected_out = 3 * cfg.attn_heads + 3     # q/k/v per head + 2 res + rest
+        if cfg.cppn_num_outputs != expected_out:
+            raise ValueError(
+                f"heads schema needs cppn_num_outputs == 3*heads+3 == "
+                f"{expected_out} (got {cfg.cppn_num_outputs})")
+    if cfg.phenotype == "pure_attn" and schema not in ("kqv", "heads"):
+        if cfg.attn_residual_mix:
+            raise ValueError(
+                "attn_residual_mix requires the heads schema (residual "
+                "coordinates need their own channels)")
         raise ValueError(
             "pure_attn requires the kqv substrate schema "
             f"(got {schema!r})")
@@ -1665,13 +2093,15 @@ def main(argv: Optional[Sequence[str]] = None):
     ap.add_argument("--grid-size", type=int, default=15)
     ap.add_argument("--phenotype", type=str, default="mixed",
                     choices=["conv", "attn", "deltanet", "mixed", "gated",
-                             "pure_attn"],
+                             "pure_attn", "cmm"],
                     help="phenotype architecture the CPPN encodes; 'gated' = "
                          "parallel deltanet+attention+conv branches with a "
                          "CPPN-encoded per-task architecture gate; "
                          "'pure_attn' = plain attention stack with separate "
                          "k/q/v projections, encoded by a 4-output CPPN "
-                         "(one channel each for k, q, v, and the rest)")
+                         "(one channel each for k, q, v, and the rest); "
+                         "'cmm' = recurrent Continuous Memory Machine core "
+                         "(ported from dgx-trader scripts/cmm_fast.py)")
     ap.add_argument("--channels", type=int, default=8)
     ap.add_argument("--attn-dim", type=int, default=48)
     ap.add_argument("--attn-heads", type=int, default=4)
@@ -1681,6 +2111,8 @@ def main(argv: Optional[Sequence[str]] = None):
     ap.add_argument("--sgd-steps", type=int, default=12)
     ap.add_argument("--eval-sgd-steps", type=int, default=6)
     ap.add_argument("--n-eval", type=int, default=6)
+    ap.add_argument("--fitness", choices=("mean", "trimmed"), default="mean",
+                    help="aggregate of per-task eval accuracies for NEAT fitness")
     ap.add_argument("--dynamic-substrate", dest="dynamic_substrate",
                     action="store_true", default=None,
                     help="condition the CPPN query substrate on the task")
@@ -1692,10 +2124,12 @@ def main(argv: Optional[Sequence[str]] = None):
     ap.add_argument("--substrate-radius", type=float, default=0.25,
                     help="half-size of the per-task substrate shift window")
     ap.add_argument("--coord-schema", type=str, default="auto",
-                    choices=["auto", "layer", "flat", "kqv"],
-                    help="coordinate layout: auto (pure_attn -> kqv; layer-aware "
-                         "if >=4 layer types, else flat), layer, flat, or kqv "
-                         "(k/q/v projection regions for pure_attn)")
+                    choices=["auto", "layer", "flat", "kqv", "heads"],
+                    help="coordinate layout: auto (pure_attn -> kqv, or heads "
+                         "with --attn-residual-mix; layer-aware if >=4 layer "
+                         "types, else flat), layer, flat, kqv (k/q/v "
+                         "projection regions), or heads (per-head q/k/v + "
+                         "residual channels + frozen depth axis)")
     ap.add_argument("--sgd-lr", type=float, default=5e-2)
     ap.add_argument("--cppn-lr", type=float, default=5e-3)
     ap.add_argument("--seed", type=int, default=0)
@@ -1736,11 +2170,37 @@ def main(argv: Optional[Sequence[str]] = None):
                     help="gated phenotype: 3 = memory/attention/conv (default, "
                          "original); 4 adds a global whole-grid linear branch "
                          "(counting/global-statistics aimed)")
+    ap.add_argument("--cmm-dim", type=int, default=32,
+                    help="cmm phenotype: memory width D (divisible by --cmm-heads)")
+    ap.add_argument("--cmm-mem", type=int, default=8,
+                    help="cmm phenotype: STM shift-register slots M")
+    ap.add_argument("--cmm-ltm", type=int, default=4,
+                    help="cmm phenotype: persistent long-term memory slots L")
+    ap.add_argument("--cmm-heads", type=int, default=4,
+                    help="cmm phenotype: heads in the memory-updater attention")
+    ap.add_argument("--attn-residual-mix", dest="attn_residual_mix",
+                    action="store_true", default=False,
+                    help="pure_attn: give each block two CPPN-encoded residual "
+                         "scalars (attention + FFN pre-add skips) instead of "
+                         "the fixed 1.0; requires/implies the heads schema. "
+                         "Encoded as range*sigmoid so residuals stay in [0, "
+                         "res-mix-range] with init 1.0.")
+    ap.add_argument("--res-mix-range", type=float, default=2.0,
+                    help="upper bound of the encoded residual coefficient "
+                         "(residual = range * sigmoid(encoded)); init sits at "
+                         "range/2. Keep ~2 so a residual of 1.0 is reachable.")
     ap.add_argument("--device", type=str, default="auto")
     args = ap.parse_args(argv)
     dyn = Config().dynamic_substrate if args.dynamic_substrate is None else args.dynamic_substrate
+    if args.phenotype == "pure_attn" and (args.attn_residual_mix
+                                          or args.coord_schema == "heads"):
+        default_outputs = 3 * args.attn_heads + 3   # q/k/v per head + 2 res + rest
+    elif args.phenotype == "pure_attn":
+        default_outputs = 4
+    else:
+        default_outputs = 1
     cppn_outputs = (args.cppn_outputs if args.cppn_outputs > 0
-                    else (4 if args.phenotype == "pure_attn" else 1))
+                    else default_outputs)
 
     if args.smoke:
         cfg = Config(grid_size=args.grid_size, max_demos=args.max_demos,
@@ -1751,6 +2211,10 @@ def main(argv: Optional[Sequence[str]] = None):
                      substrate_radius=args.substrate_radius,
                      coord_schema=args.coord_schema,
                      gated_branches=args.gated_branches,
+                     cmm_dim=args.cmm_dim, cmm_mem=args.cmm_mem,
+                     cmm_ltm=args.cmm_ltm, cmm_heads=args.cmm_heads,
+                     attn_residual_mix=args.attn_residual_mix,
+                     res_mix_range=args.res_mix_range,
                      cppn_num_outputs=cppn_outputs,
                      save_name=args.save_name)
         smoke(cfg)
@@ -1761,9 +2225,12 @@ def main(argv: Optional[Sequence[str]] = None):
         phenotype=args.phenotype, channels=args.channels,
         attn_dim=args.attn_dim, attn_heads=args.attn_heads,
         attn_layers=args.attn_layers,
+        cmm_dim=args.cmm_dim, cmm_mem=args.cmm_mem,
+        cmm_ltm=args.cmm_ltm, cmm_heads=args.cmm_heads,
         cppn_iters=args.cppn_iters, sgd_steps=args.sgd_steps,
         sgd_lr=args.sgd_lr, cppn_lr=args.cppn_lr,
         n_eval=args.n_eval, eval_sgd_steps=args.eval_sgd_steps,
+        fitness=args.fitness,
         pop_size=args.pop_size, cppn_num_hidden=args.cppn_hidden,
         cppn_num_outputs=cppn_outputs,
         generations=args.generations, seed=args.seed, device=args.device,
@@ -1771,6 +2238,8 @@ def main(argv: Optional[Sequence[str]] = None):
         substrate_radius=args.substrate_radius,
         coord_schema=args.coord_schema,
         gated_branches=args.gated_branches,
+        attn_residual_mix=args.attn_residual_mix,
+        res_mix_range=args.res_mix_range,
         save_name=args.save_name,
         fixed_eval=args.fixed_eval,
         meta_loss=args.meta_loss,
