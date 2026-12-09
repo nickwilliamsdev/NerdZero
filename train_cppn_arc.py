@@ -146,6 +146,21 @@ class Config:
     attn_residual_mix: bool = False
     res_mix_range: float = 2.0               # residual = range * sigmoid(encoded)
 
+    # ES-HyperNEAT encoding of the FITNESS pass (2026-12-09, experiments/
+    # es_hyperneat_lib.es_encode).  When ON, the meta-training loop stays the
+    # cheap dense delta loop (proven inner loop), but fitness is measured on
+    # the phenotype encoded under response-variance subdivision: module
+    # regions the CPPN cannot vary are pruned to a verified constant (the
+    # module degenerates to a learned init), live regions keep per-point
+    # CPPN weights.  NEAT therefore selects on the objective that actually
+    # matters for the ES line: accuracy of the SUBDIVIDED phenotype.  This
+    # closes the "fitness-free inner loop" hook left in es_hyperneat_prototype
+    # pass C.  Requires the heads schema (pure_attn + attn_residual_mix).
+    es_encode: bool = False
+    es_max_depth: int = 4                    # subdivision depth cap
+    es_var_eps: float = 1e-4                 # sampled-variance screen for bias
+    es_prune_tol: float = 2e-3               # exhaustive max-dev tolerance for bias
+
     seed: int = 0
     device: str = "auto"
     log_every: int = 1
@@ -1720,6 +1735,11 @@ def episode_accuracy(phen: nn.Module, ep: Episode, device) -> float:
 # ---------------------------------------------------------------------------
 # Per-genome meta-training + fitness.
 # ---------------------------------------------------------------------------
+# ES-fitness instrumentation: last per-genome bias_frac + genome count,
+# logged per generation by the evaluator (None/0 until an ES run populates it).
+ES_FITNESS_STATS: dict = {}
+
+
 def _substrate_for(ep: Episode, pc: ParamCoords, cfg: Config) -> torch.Tensor:
     """Return the [N, D] CPPN query substrate for this episode.
 
@@ -1880,16 +1900,35 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
             cppn_opt.step()
 
     # --- evaluation on the shared eval task sample ---
+    # cfg.es_encode: score the SUBDIVIDED phenotype (ES-HyperNEAT real
+    # fitness).  Bias-pruned module regions contribute their verified
+    # constant, live regions the live CPPN response; a CPPN that flattens a
+    # region is scored on what the pruned architecture actually does.
     phen_eval = build_phenotype(cfg)
+    es_fn = None
+    if cfg.es_encode:
+        from experiments.es_hyperneat_lib import es_encode as es_fn  # noqa: F811
     accs = []
+    es_bias_frac = []
     for ep in eval_eps:
         substrate = _substrate_for(ep, pc, cfg)
         with torch.no_grad():
-            W_init = encode(cppn, pc, substrate).to(device)
+            if es_fn is not None:
+                W_init, st = es_fn(cppn, pc, substrate,
+                                   max_depth=cfg.es_max_depth,
+                                   var_eps=cfg.es_var_eps,
+                                   prune_tol=cfg.es_prune_tol)
+                es_bias_frac.append(st["bias_frac"])
+                W_init = W_init.to(device)
+            else:
+                W_init = encode(cppn, pc, substrate).to(device)
         load_param_vector(phen_eval, pc, W_init)
         sgd_adapt(phen_eval, ep, cfg.eval_sgd_steps, cfg.sgd_lr, device,
                   optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr)
         accs.append(episode_accuracy(phen_eval, ep, device))
+    if es_bias_frac:
+        ES_FITNESS_STATS.setdefault("bias_fracs", []).append(
+            float(np.mean(es_bias_frac)))
 
     if not accs:
         return 0.0
@@ -1948,6 +1987,11 @@ def make_evaluator(cfg: Config):
         raise ValueError(
             "pure_attn requires the kqv substrate schema "
             f"(got {schema!r})")
+    if cfg.es_encode and schema != "heads":
+        raise ValueError(
+            "--es-encode requires the heads schema (per-coordinate CPPN "
+            f"channels); got schema={schema!r}, phenotype={cfg.phenotype!r}. "
+            "Use --phenotype pure_attn --attn-residual-mix.")
     pc = build_param_coords(template, cfg.substrate_dim, torch.device("cpu"),
                             schema=schema)
 
@@ -1984,6 +2028,7 @@ def make_evaluator(cfg: Config):
     def eval_genomes(genomes, config):
         state["gen"] += 1
         gen = state["gen"]
+        ES_FITNESS_STATS.pop("bias_fracs", None)
         rng = random.Random(cfg.seed + gen * 7919)
         if fixed_eval is not None:
             sgd_ep = sample_sgd_task(store, cfg, rng, fixed_eval_ids)
@@ -2007,6 +2052,11 @@ def make_evaluator(cfg: Config):
         if gen % cfg.log_every == 0 and best > 0:
             print(f"    tasks solved (acc>0.99): "
                   f"{sum(1 for a in fits if a > 0.99)}/{len(fits)}")
+        if ES_FITNESS_STATS.get("bias_fracs"):
+            bfs = ES_FITNESS_STATS["bias_fracs"]
+            print(f"    ES encode: bias_frac mean {np.mean(bfs):.3f} "
+                  f"min {np.min(bfs):.3f} max {np.max(bfs):.3f} "
+                  f"(n={len(bfs)} genomes)")
 
     population = neat.Population(neat_cfg)
     return population, eval_genomes, neat_cfg
@@ -2189,6 +2239,24 @@ def main(argv: Optional[Sequence[str]] = None):
                     help="upper bound of the encoded residual coefficient "
                          "(residual = range * sigmoid(encoded)); init sits at "
                          "range/2. Keep ~2 so a residual of 1.0 is reachable.")
+    ap.add_argument("--es-encode", dest="es_encode", action="store_true",
+                    default=False,
+                    help="fitness pass encodes under ES-HyperNEAT response-"
+                         "variance subdivision (experiments/es_hyperneat_lib."
+                         "es_encode): module regions the CPPN cannot vary are "
+                         "pruned to a verified constant, live regions keep "
+                         "per-point weights. NEAT selects on the SUBDIVIDED "
+                         "phenotype's accuracy — the real fitness of the ES "
+                         "strategy. Requires the heads schema (pure_attn + "
+                         "--attn-residual-mix). The meta-training loop is "
+                         "unchanged (dense delta).")
+    ap.add_argument("--es-max-depth", type=int, default=4,
+                    help="ES subdivision depth cap (fitness pass)")
+    ap.add_argument("--es-var-eps", type=float, default=1e-4,
+                    help="sampled-variance threshold for the bias screen")
+    ap.add_argument("--es-prune-tol", type=float, default=2e-3,
+                    help="exhaustive max-deviation tolerance a region must "
+                         "meet to be pruned to its mean")
     ap.add_argument("--device", type=str, default="auto")
     args = ap.parse_args(argv)
     dyn = Config().dynamic_substrate if args.dynamic_substrate is None else args.dynamic_substrate
@@ -2215,6 +2283,10 @@ def main(argv: Optional[Sequence[str]] = None):
                      cmm_ltm=args.cmm_ltm, cmm_heads=args.cmm_heads,
                      attn_residual_mix=args.attn_residual_mix,
                      res_mix_range=args.res_mix_range,
+                     es_encode=args.es_encode,
+                     es_max_depth=args.es_max_depth,
+                     es_var_eps=args.es_var_eps,
+                     es_prune_tol=args.es_prune_tol,
                      cppn_num_outputs=cppn_outputs,
                      save_name=args.save_name)
         smoke(cfg)
@@ -2240,6 +2312,10 @@ def main(argv: Optional[Sequence[str]] = None):
         gated_branches=args.gated_branches,
         attn_residual_mix=args.attn_residual_mix,
         res_mix_range=args.res_mix_range,
+        es_encode=args.es_encode,
+        es_max_depth=args.es_max_depth,
+        es_var_eps=args.es_var_eps,
+        es_prune_tol=args.es_prune_tol,
         save_name=args.save_name,
         fixed_eval=args.fixed_eval,
         meta_loss=args.meta_loss,

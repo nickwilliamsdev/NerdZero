@@ -30,7 +30,7 @@ for the hidden-96 champion) and beats a random init by **+0.190 at just
 100 steps** (sample efficiency) and **+0.081 at 300** (real accuracy). The
 CPPN's encoded init is *load-bearing* — it solves 33 "hard" tasks that
 Adam-from-random cannot, even with 300 steps. The current champion is the
-**hidden-96 genome** (`cppn_arc_grid30_adam100_pop16_h96_s0.pkl`):
+**hidden-96 genome** (`genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl`):
 0.9840 @100 / 0.9999 @300 / 119 solved — it beats the cheaper grid-15
 transfer option at @100 by +0.021 and the old hidden-48 champion by
 +0.012.
@@ -206,7 +206,59 @@ steps where random needs 300).
 
 ---
 
-## 7. Verdicts (2026-12-02) — both A/B runs scored on all 120
+## 7. Verdicts — all-120 scores for every A/B run
+
+### 2026-12-06: data audit + fitness-function analysis (`experiments/_audit_data.py`, `experiments/_fitness_analysis.py`)
+
+Data audit (offline, against the real arckit load): train/test IDs are
+disjoint (0 overlap); no ARC grid exceeds 30x30, so the grid-30 filter drops
+**zero** train tasks (1000/1000 eligible — the ~599 figure was the grid-15
+era); all 120 official test tasks fit at grid 30. Pair counts: 158/1000
+train tasks have only 2 pairs, so 15.8% of episodes carry a single real demo
+(the rest zero-pad the 3-slot tensor; mean 0.94 empty slots). No leakage
+found; the split is sound.
+
+Fitness-function study (bootstrap on the existing per-task @100 jsonl, no
+GPU): under 12-task resampled eval sets, the two best genomes swap their
+NEAT ranking in **12.3%** of draws with the current mean-cell-accuracy
+fitness. A **trimmed mean** (drop the single best and worst of the 12) cuts
+ranking inversions to **4.5%** — clearly the best of the candidates
+(background-corrected 12.8%, solved-fraction 13.1%, mean+solved blend
+15.6%). Background gaming is real but small: mean worst-case background
+fraction of a target grid is 0.463 (so an all-background prediction averages
+~0.46, never near 1). Conclusion: the pop32 selection-noise result (§7) has
+a concrete mechanism — one outlier eval task per generation can flip
+selection — and trimming directly addresses it without changing what is
+measured. Wired as `--fitness {mean,trimmed}` (default `mean`, protocol
+unchanged); A/B prepared in
+`launches/launch_grid30_adam_h96_trimfit_pop16_e12_s0.sh` (identical to the
+h96 champion recipe except `--fitness trimmed`; hold until the h144 eval
+finishes and RAM has headroom — host was at 4 GiB free + swap on 2026-12-06).
+
+### h144 capacity run — CLOSED (2026-12-07): capacity saturated near 96
+
+30 gens, finished at the gen-29 fitness threshold. In-sample best 0.99865
+(gen 9), final winner fitness 0.98920; genome (145 nodes, 812 conns).
+Genomes in `genomes/cppn_arc_grid30_adam100_pop16_h144_s0.pkl` (+ `.ckpt`
+best-seen). All-120 verdict (2026-12-07, `h144-bestseen`,
+`results/eval_g30_pop16_all120_final.jsonl`):
+
+| genome | @100 | @300 | solved@300 |
+|---|---|---|---|
+| **h96-final (champion)** | **0.9840** | **0.9999** | **119/120** |
+| h144-bestseen | 0.9443 | 0.9821 | 86/120 |
+
+h144 is WORSE than h96 on every axis (-0.040 @100, -0.018 @300, 33 fewer
+solved) despite the best in-sample fitness of any run (0.99865) — the
+second instance of the in-sample-up/out-of-sample-down signature (after
+pop32). Hidden 96→144 is REJECTED: capacity saturated near 96 nodes.
+`h144-final` was not scored (best-seen, the run's best-ever genome, already
+fails the bar decisively; scoring it is optional). Both h144 pickles are
+kept as the evidence for this verdict, same policy as pop32.
+Pivot: the trimmed-fitness A/B and the 3-task failure list (da515329,
+981571dc, db0c5428).
+
+### 2026-12-02: h96 capacity + pop32 A/B verdicts
 
 | genome | @100 | @300 | solved@300 |
 |---|---|---|---|
@@ -221,7 +273,7 @@ steps where random needs 300).
 biggest single-axis gain of the grid-30 era: +0.0118 @100 over the old
 champion (the sample-efficiency axis, where genome value is largest),
 +0.0014 @300, and it matches the transfer bar's 119/120. The new champion
-is `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` (gen-30 saved winner; here
+is `genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl` (gen-30 saved winner; here
 best-seen = final, so no distinct ckpt). Per-task: h96 wins >0.05 @100 on
 13 tasks, loses on only 2 (981571dc 0.92→0.70, db0c5428 0.91→0.85), and
 fixes 5 of the old champion's 7-task @100 failure list (136b0064,
@@ -242,15 +294,29 @@ out-of-sample). Note the earlier 8→16 gain (+0.031) predates the rotating
 eval; under the current protocol population size hurts.
 
 **Next iteration (capacity is now confirmed to pay):**
-1. **IN FLIGHT: hidden 96→144** (`launch_grid30_adam_h144_pop16_e12_s0.sh`,
-   `cppn_arc_grid30_adam100_pop16_h144_s0.pkl`) — same recipe, cppn_lr held
-   at 2.5e-3 (isolating the capacity axis), seed 0, pop16/e12/30 gens.
-   Smoke-tested (pop3/1gen, hidden 144) clean before launch. Bar: h96
-   champion 0.9840 @100 / 0.9999 @300 / 119 solved. If h144 ≤ h96 →
-   capacity saturated near 96; pivot to (2).
-2. Attack the 3-task failure list (da515329, 981571dc, db0c5428) with
+1. **DONE 2026-12-07: hidden 96→144 REJECTED** — see the closed h144
+   section above; capacity saturated near 96, h96 stays the champion recipe.
+2. Trimmed-fitness A/B (`launches/launch_grid30_adam_h96_trimfit_pop16_e12_s0.sh`)
+   — launch when RAM has headroom (host at ~4 GiB free + swap on 2026-12-07),
+   or run on the 8-GiB-GPU/16-GiB-RAM machine (fits comfortably).
+3. Attack the 3-task failure list (da515329, 981571dc, db0c5428) with
    algorithmic fixes (the overfit/budget axis, not architecture).
-3. Optionally re-test hidden 96 with a damped gate task-signal
+4. **New phenotype available: `--phenotype cmm`** (2026-12-07) — the
+   Continuous Memory Machine (SakanaAI, arXiv 2610.07907) recurrent memory
+   core ported from `dgx-trader/scripts/cmm_fast.py`, adapted to ARC:
+   SynapseMLP write model + M-slot STM shift register + one Transformer
+   memory-updater over [sink | LTM | STM] + NLM/GLU neuron model +
+   Synchronizer pair-product readout, then the shared 10-way colour head.
+   Every sequence position predicts causally from info through that step.
+   Fully encodable by the CPPN through the existing flat-parameter
+   machinery (plain nn.Module, ~15.2k params at cmm_dim 32/mem 8/ltm 4,
+   attn_dim 48, grid 30 — far smaller than the gated champion's 69k, so the
+   same CPPN encodes it with less dilution). Smoke-tested clean
+   (`--smoke --phenotype cmm`); pytest 4/4. Untried on ARC — the trading
+   line scored it a trained-null on next-day IC, so treat as exploratory:
+   a cheap smoke-scale comparison vs the same-budget attention baseline
+   before any 30-gen run.
+5. Optionally re-test hidden 96 with a damped gate task-signal
    (`gate_meta=task`) — untested in the h96 line.
 
 ### In flight at last update (2026-11-27, superseded above)
@@ -274,7 +340,7 @@ eval; under the current protocol population size hurts.
 - **grid-30 pop=16 run** (30 gens) + **all-120 verdict**. Trajectory climbed
   0.96 → **0.9968 (gen 22, the peak) → 0.9915 (gen 30, saved winner)**.
   Both genomes scored on the full 120-task official set
-  (`eval_g30_pop16_all120.py`, two parallel scoring passes, shared JSONL +
+  (`experiments/eval_g30_pop16_all120.py`, two parallel scoring passes, shared JSONL +
   report pass):
 
   | genome | mean@100 | mean@300 | solved@300 |
@@ -297,19 +363,19 @@ eval; under the current protocol population size hurts.
   best-seen-checkpointing earns its keep: the gen-22 peak (in-sample 0.9968)
   outperforms the gen-30 winner (0.9915) out-of-sample. Remaining gap to
   120/120: 2 tasks g15-transfer solves but g30 doesn't at @300 (per-task
-  lists in `eval_g30_pop16_all120_final.jsonl` + report pass); both genomes
+  lists in `results/eval_g30_pop16_all120_final.jsonl` + report pass); both genomes
   lose by >0.05 on 7 tasks @100 (e.g. 981571dc, 8b7bacbf) — the current
   failure list for the next iteration.
 
 **Efficiency work — result (2026-11-26):** the eval loop IS the bottleneck
 (~69k-param phenotype adapted 100–300 steps per task per genome, all
 sequential). Tested CPU-thread + per-thread-CUDA-stream parallelization of
-the per-task eval (`bench_parallel_eval2.py`, 12 grid-30 episodes, 100 Adam
+the per-task eval (`experiments/bench_parallel_eval2.py`, 12 grid-30 episodes, 100 Adam
 steps): on the **contended** GB10 (vLLM engine + 2 training runs co-resident)
 it yields only **~1.2x** (sequential 913s → 2 threads 756s), and the
 threaded scores differ from the sequential reference by >1e-6 (concurrent
 cuBLAS kernel scheduling on a shared GPU adds low-order FP variance). The
-bisect (`bisect_mt_hang.py`) confirmed threads + streams + CPPN encode are
+bisect (`experiments/bisect_mt_hang.py`) confirmed threads + streams + CPPN encode are
 all safe (no deadlocks at small scale; the first bench's stall was the
 bench's own per-thread full-list bug, not a torch issue). **Verdict: not
 worth a protocol change while the GPU is shared** — the parallel win on this
@@ -317,7 +383,7 @@ box comes from running multiple runs concurrently (the pop16 + pop32 runs
 are exactly that) rather than from threads inside one run. Re-test the
 threaded path when the GPU is less contended; if it then shows a clean 2x+
 with identical results, wire it into `evaluate_genome`'s eval loop (design
-is in `bench_parallel_eval2.py`).
+is in `experiments/bench_parallel_eval2.py`).
 
 **The bar the grid-30 runs must clear:** the *cheap* option — transfer the
 grid-15 genome and just run it at grid 30 — already scores 119/120 @300
@@ -354,10 +420,17 @@ Key flags:
 - `--grid-size` — 15 or 30 (30 = full train+test pools).
 - `--pop-size`, `--n-eval`, `--generations`, `--seed` — outer NEAT knobs.
 - `--smoke` — a tiny 1-gen end-to-end check.
+- `--es-encode` (+ `--es-max-depth/--es-var-eps/--es-prune-tol`) — score
+  fitness on the ES-HyperNEAT SUBDIVIDED phenotype (`es_hyperneat_lib.
+  es_encode`): module regions the CPPN cannot vary are pruned to a verified
+  constant, live regions keep per-point weights; the meta loop stays dense
+  delta. Requires the heads schema. Exploration run in
+  `launches/launch_grid30_esfit_trim_pop8_e8_s0.sh` (pop8/e8/50-step eval/
+  100 gens, trimmed fitness, queued behind the heads ladder).
 
-Judging a saved genome (no training): `eval_all120_grid30.py` (all 120
-official tasks, read at 100 and 300 steps), `eval_official_test.py`
-(grid-15 subset), and `eval_set13_adam.py` (the 16-task train holdout).
+Judging a saved genome (no training): `experiments/eval_all120_grid30.py` (all 120
+official tasks, read at 100 and 300 steps), `experiments/eval_official_test.py`
+(grid-15 subset), and `experiments/eval_set13_adam.py` (the 16-task train holdout).
 
 ---
 
@@ -367,21 +440,27 @@ official tasks, read at 100 and 300 steps), `eval_official_test.py`
 |---|---|
 | `train_cppn_arc.py` | The whole pipeline (config, phenotypes, substrate, encode/adapt/accuracy, meta-loss, NEAT loop, CLI, per-gen checkpointing). |
 | `CPPN_TRAINING.md` | Full running research log (every experiment, result, and decision). |
-| `eval_all120_grid30.py` / `.jsonl` | All-120 official baseline at grid 30 (genome vs random, @100 and @300, per-task). |
-| `eval_official_test.py` | Grid-15 subset of the official test set (9 tasks), SGD vs Adam. |
-| `eval_set13_adam.py` | 16-task unseen train holdout (the set-13 yardstick). |
-| `diag_adam_budget_grid30.py` | Eval-budget probe at grid 30 (10/20/50/100/300). |
-| `diag_selection_noise.py` | Selection-noise floor (episode-draw variance). |
-| `diag_official_budget_grid30.py` | Official big-grid budget probe (load-bearing test). |
-| `launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run (complete). |
-| `launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (complete). |
-| `launch_grid30_adam_h96_pop16_e12_s0.sh` | The capacity A/B — CPPN hidden 48→96 (complete; winner is the champion). |
-| `launch_grid30_adam_h144_pop16_e12_s0.sh` | Capacity A/B step 2 — hidden 96→144 (in flight). |
-| `eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict harness (parallel per-genome passes + report); now scores pop16/h96/pop32 genomes via a `GENOME_SPECS` dict. |
-| `bench_parallel_eval.py` / `bench_parallel_eval2.py` / `bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
+| `experiments/eval_all120_grid30.py` / `.jsonl` | All-120 official baseline at grid 30 (genome vs random, @100 and @300, per-task). |
+| `experiments/eval_official_test.py` | Grid-15 subset of the official test set (9 tasks), SGD vs Adam. |
+| `experiments/eval_set13_adam.py` | 16-task unseen train holdout (the set-13 yardstick). |
+| `experiments/diag_adam_budget_grid30.py` | Eval-budget probe at grid 30 (10/20/50/100/300). |
+| `experiments/diag_selection_noise.py` | Selection-noise floor (episode-draw variance). |
+| `experiments/diag_official_budget_grid30.py` | Official big-grid budget probe (load-bearing test). |
+| `launches/launch_grid30_adam_pop16_e12_s0.sh` | The grid-30 pop16 run (complete). |
+| `launches/launch_grid30_adam_pop32_e12_s0.sh` | The grid-30 pop32 A/B (complete). |
+| `launches/launch_grid30_adam_h96_pop16_e12_s0.sh` | The capacity A/B — CPPN hidden 48→96 (complete; winner is the champion). |
+| `launches/launch_grid30_adam_h144_pop16_e12_s0.sh` | Capacity A/B step 2 — hidden 96→144 (in flight). |
+| `experiments/eval_g30_pop16_all120.py` / `_final.jsonl` | All-120 verdict harness (parallel per-genome passes + report); now scores pop16/h96/pop32 genomes via a `GENOME_SPECS` dict. |
+| `experiments/bench_parallel_eval.py` / `experiments/bench_parallel_eval2.py` / `experiments/bisect_mt_hang.py` | Parallel-eval speedup benchmark + thread/safety bisect. |
 | `cppn_arc_*.pkl` | Saved winner genomes (one per run). |
 | `cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt` | Former champion (grid-30 pop16 h48 bestseen, gen-22; 0.9722@100 / 0.9985@300 / 118 solved) — superseded by h96. |
-| `cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | **Current champion** (h96 capacity run, gen-30 = best-seen; 0.9840@100 / 0.9999@300 / 119 solved). |
-| `cppn_arc_grid30_adam100_pop32_e12_s0.pkl` / `.pkl.ckpt` | pop32 run final (gen-30) / best-seen (gen-28, distinct). |
+| `genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl` | **Current champion** (h96 capacity run, gen-30 = best-seen; 0.9840@100 / 0.9999@300 / 119 solved). |
+| `genomes/cppn_arc_grid30_adam100_pop32_e12_s0.pkl` / `.pkl.ckpt` | pop32 run final (gen-30) / best-seen (gen-28, distinct). |
 | `latest.md` | Plain-English write-up of the current setup: data shapes, episode construction, loop nesting, meta-loss + fitness, in-context optimizer, NEAT settings, architectural decisions. |
+| `docs/SHAPES.md` | Reference tables: data sources and splits, episode tensor shapes, flattened sequence format, CPPN weight generation shapes, per-stage inputs/outputs, main hyperparameters (with `train_cppn_arc.py` line cites). |
+| `experiments/_audit_data.py` | Data audit: train/test overlap, grid-size distribution vs grid 30, eligibility, demo-pair counts. |
+| `experiments/_fitness_analysis.py` | Fitness-function study: background-gaming exposure + bootstrap ranking-noise of candidate fitness aggregates on the scored per-task jsonl (no GPU). |
+| `experiments/es_hyperneat_lib.py` / `experiments/check_es_encode.py` | ES-HyperNEAT subdivision machinery + `es_encode` (the REAL-fitness encode behind `--es-encode`); verification (dense-equivalence with pruning off, exact bias values, grad flow). |
+| `launches/launch_grid30_esfit_trim_pop8_e8_s0.sh` / `launches/queued_launch_esfit.sh` | ES-fitness exploration run (heads + `--es-encode` + trimmed; pop8, e8, 50-step eval, 100 gens) + queued waiter behind the cmm→trimfit→heads→heads-L3 ladder. |
+| `launches/launch_grid30_adam_h96_trimfit_pop16_e12_s0.sh` | Trimmed-mean fitness A/B vs the h96 champion recipe (prepared; launch when RAM has headroom). |
 | `RETROSPECTIVE.md` | Sit-down with the effort to date: what it cost, the algorithm, the score journey, what worked / didn't, caveats, current state. |

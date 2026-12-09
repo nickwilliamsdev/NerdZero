@@ -906,6 +906,49 @@ design is preserved in `bench_parallel_eval2.py` to re-test when the GPU
 is quiet. See `RESEARCH.md` (the standalone method doc) for the full
 record.
 
+### 2026-12-09: ES-HyperNEAT REAL FITNESS wired + ES exploration run queued
+
+Closed the "fitness-free inner loop" hook left by the ES prototype
+(commit 85fbe1d, pass C ran a toy compressibility objective). New
+`experiments/es_hyperneat_lib.es_encode(cppn, pc, substrate, ...)`:
+module-region (channel x param-tensor) response-variance subdivision whose
+plan is MATERIALISED as the flat weight vector — bias-pruned leaves
+contribute their verified constant (dead branch, no gradient), detail
+leaves query the live CPPN (gradient flows). Post-map is identical to
+`train_cppn_arc.encode()` (channels dispatch, resmix sigmoid, Xavier
+scale), and bias means are taken on the RAW response before the map so a
+single-member region reproduces the dense encoding exactly.
+
+Wired into `evaluate_genome` behind `--es-encode` (+ `--es-max-depth/-var-eps/
+-prune-tol`): the meta-training loop stays the cheap dense delta loop;
+only the FITNESS pass encodes under subdivision. NEAT now selects on the
+accuracy of the SUBDIVIDED phenotype — architecture discovery (which
+modules survive pruning) is scored by the real ARC objective. Requires the
+heads schema. Plans are re-estimated every call (no cache: the CPPN changes
+every meta iteration; the heads pass measured ~0.8 s CPU vs minutes of eval).
+
+Verified (`experiments/check_es_encode.py`, 3/3 PASS): (1) pruning off =>
+bit-exact vs dense `encode()` (err 0.0, 292 leaves); (2) flat CPPN prunes
+292/292 leaves to bias with values inside prune_tol*scale; (3) meta-grad
+into the CPPN through detail leaves (norm 2.7e2); live-CPPN bias_frac at
+defaults 0.30. End-to-end smoke (`--smoke --es-encode --fitness trimmed`)
+completes and logs per-gen `ES encode: bias_frac mean ... (n genomes)`.
+
+Strategy chosen for the run: **heads schema + ES fitness + trimmed** —
+heads is the only encoding where ES module regions are meaningful
+(channel x tensor = module) and the direct fix for the pure_attn
+expressiveness ceiling; trimmed is the 4.5%-inversion aggregate (a small
+pop needs noise control). Small pop + tight inner loop (exploration
+screen, not the verdict protocol): pop 8, n_eval 8, eval budget 50 (gap
+saturates at 50 per diag_adam_budget_grid30), cppn_iters 6 x sgd 8, h96 @
+2.5e-3, **100 generations** with per-gen best-seen checkpointing.
+`launches/launch_grid30_esfit_trim_pop8_e8_s0.sh`; queued behind the
+cmm -> trimfit -> heads L2 -> heads L3 ladder by
+`launches/queued_launch_esfit.sh` (idle box + no predecessor waiter +
+>=15 GiB RAM). Bar: in-sample trajectory vs the L2 heads run at matched
+gens; a promising winner goes to `eval_g30_pop16_all120.py` for the real
+verdict.
+
 ## File map
 
 | File | What |
@@ -923,7 +966,9 @@ record.
 | `eval_set13_adam.py` | Adam-300-step cross-eval on the unseen set-13 (successor yardstick to eval_set13_300steps.py); scores the Adam-run winner vs old best vs random (2026-11-23). |
 | `eval_official_test.py` / `.txt` | cross-eval on the OFFICIAL ARC test split (the 9 of 120 tasks fitting 15×15), SGD vs Adam 300-step; old best 0.7967→0.9917 under Adam — first proof the line generalizes off the train split (2026-11-23). |
 | `eval_ckpt_set13.py` / `eval_ckpt_gen26_set13.txt` | early-read harness: scores the in-flight `.ckpt` vs the old best on set-13 Adam-300, so the run can be judged before it ends. Gen-26 result: **1.0000** (first 16/16 on set-13) vs old best 0.9837 (2026-11-24). |
-| `launch_adam300_pop16_e12_s0.sh` | launch for the grid-15 Adam meta-selection run (pop16/e12/lr0.1/30 gens, `--in-context-optimizer adam --adam-lr 0.01 --eval-sgd-steps 100`). |
+| `launches/launch_adam300_pop16_e12_s0.sh` | launch for the grid-15 Adam meta-selection run (pop16/e12/lr0.1/30 gens, `--in-context-optimizer adam --adam-lr 0.01 --eval-sgd-steps 100`). |
+| `experiments/es_hyperneat_lib.py` (`es_encode`) + `experiments/check_es_encode.py` | ES-HyperNEAT real fitness: subdivision-materialised encode wired into `evaluate_genome` behind `--es-encode`; verification (dense-equivalence, exact bias values, grad flow). |
+| `launches/launch_grid30_esfit_trim_pop8_e8_s0.sh` / `launches/queued_launch_esfit.sh` | ES-fitness exploration run (heads + ES encode + trimmed; pop8/e8, 50-step eval, 100 gens) + its queued waiter behind the cmm→trimfit→heads→heads-L3 ladder. |
 | `launch_grid30_adam_pop16_e12_s0.sh` | grid-30 Adam meta-selection launch (pop16/e12, rotating 12-task eval from the full 1000-task pool — fixes the fixed-eval saturation). |
 | `launch_grid30_adam_pop32_e12_s0.sh` | pop=32 version of the grid-30 run — controlled same-seed A/B on population size vs the pop16 run (VRAM-neutral; costs 2x wall-time per gen). |
 | `diag_adam_budget_grid30.py` / `.txt` | grid-30 eval-budget probe (10/20/50/100/300 read off one 300-step pass, grid-15 winner vs random, 16 grid-30 tasks). Result: 100-step selection validated; random-300 hits 0.9988 (2026-11-25). |

@@ -22,10 +22,14 @@ CPPN cannot vary at all are pruned to bias => the module contributes a
 learned-constant (init-like) mapping instead of a full random-ish projection,
 and the *surviving set of modules is the architecture*.  NEAT evolves the
 CPPN; the substrate search/queries decide which architecture that CPPN
-instantiates.  This is the fitness-free inner loop; the outer selection
-signal can be either the existing delta/task loss (evolutionary) or CMA-ES
-over CPPN weights (neuroevolution-of-CPPN) — both hooks are provided here,
-but the deliverable this round is the subdivision machinery + measurement.
+instantiates.  REAL FITNESS (2026-12-09): ``es_encode`` below is wired into
+``train_cppn_arc.evaluate_genome`` behind ``--es-encode`` — the fitness pass
+scores the SUBDIVIDED phenotype (bias leaves const, detail leaves live),
+so NEAT's mean/trimmed eval-accuracy fitness selects on the objective the
+ES strategy actually ships.  Verified in experiments/check_es_encode.py
+(dense-equivalence with pruning off, exact bias values, gradient flow).
+The prototype's pass C (toy compressibility objective) remains as the
+cheap no-ARC smoke of the subdivision machinery itself.
 
 CPU-only, no ARC data, no GPU: works on any torchcppn built from
 train_cppn_arc.create_torch_cppn plus a ParamCoords-style region table.
@@ -201,6 +205,103 @@ def es_subdivide(cppn, coords: torch.Tensor, region_rows: torch.Tensor,
         "variances": [r.variance for r, _ in plan],
     }
     return plan, stats
+
+
+def es_encode(cppn, pc, substrate: torch.Tensor, max_depth: int = 4,
+              var_eps: float = 1e-4, prune_tol: float = 2e-3,
+              axis_mask: torch.Tensor | None = None,
+              rng: torch.Generator | None = None):
+    """ES-HyperNEAT-encoded flat weight vector — the REAL-fitness encode.
+
+    Drop-in alternative to ``train_cppn_arc.encode()`` for the heads schema:
+    every module region (channel x parameter tensor) is response-variance
+    subdivided; bias-pruned leaves contribute their verified constant
+    (no gradient — the module is a dead branch), detail leaves are queried
+    live from the CPPN (gradient flows).  A CPPN that collapses a region to
+    a constant therefore loses meta-gradient there but costs nothing at
+    eval: the surviving set of live regions IS the architecture the CPPN
+    instantiates, and NEAT's real ARC fitness (mean/trimmed eval accuracy
+    after in-context adaptation) selects on it.
+
+    ``pc`` is a ``train_cppn_arc.ParamCoords`` (duck-typed: needs
+    ``channels``, ``resmix``, ``resmix_range``, ``scale``, ``names``,
+    ``shapes``, ``offsets``, ``flat_size``).  ``substrate`` [N, D] are the
+    ACTUAL query points (fixed or task-shifted) — the ES estimate and the
+    materialised weights must use the same points as ``encode()``.
+
+    Differentiable in the CPPN through detail leaves (``encode()`` is
+    differentiable through everything).  Residual-mix coords get the same
+    ``range * sigmoid`` map as ``encode()``; bias means are taken on the RAW
+    CPPN response before the map, so a single-member region reproduces the
+    dense encoding exactly.
+
+    ``plan`` decisions are re-estimated on every call (no cache): the CPPN's
+    weights change every meta iteration, so a cached plan would silently
+    encode a stale architecture.  A full heads-schema pass measured ~0.8 s
+    on CPU — negligible next to the 100-step per-task eval.
+    """
+    if pc.channels is None:
+        raise ValueError("es_encode requires the heads schema "
+                         "(per-coordinate CPPN channels)")
+    D = substrate.shape[1]
+    if axis_mask is None:
+        # Only in-tensor position axes may split (axes 2-3 of the heads
+        # schema).  Axis 0 (role/head), 1 (block) and 4 (sub-role) are
+        # identity axes: merging across them under one bias would silently
+        # share a constant between distinct modules.
+        axis_mask = torch.zeros(D, dtype=torch.bool)
+        if D >= 4:
+            axis_mask[2:4] = True
+
+    out = torch.zeros(pc.flat_size)
+    # --- group substrate rows into module regions: (channel, param) pairs.
+    # Heads schema assigns channels PER COORDINATE (rows of one matrix span
+    # heads), so a region is the rows of one parameter tensor owned by one
+    # channel.
+    regions: dict[tuple[int, int], list[int]] = {}
+    for j, (shape, off) in enumerate(zip(pc.shapes, pc.offsets)):
+        numel = 1
+        for s in shape:
+            numel *= int(s)
+        for i in range(numel):
+            regions.setdefault((pc.channels[off + i], j), []).append(off + i)
+
+    n_bias_leaves = n_leaves = 0
+    for (ch, j), rows in regions.items():
+        rows_t = torch.tensor(rows, dtype=torch.long)
+        plan, st = es_subdivide(cppn, substrate, rows_t, ch,
+                                max_depth=max_depth, var_eps=var_eps,
+                                prune_tol=prune_tol, axis_mask=axis_mask,
+                                rng=rng)
+        n_leaves += st["leaves"]
+        n_bias_leaves += st["bias_leaves"]
+        # Materialise: detail leaves queried live (grad), bias leaves const.
+        vals = torch.zeros(rows_t.numel())
+        for leaf, kind in plan:
+            local = torch.tensor(leaf.members, dtype=torch.long)
+            if kind == "bias":
+                vals[local] = leaf.bias
+            else:
+                pts = substrate[rows_t[local]]
+                kwargs = {f"c{i}": pts[:, i] for i in range(pts.shape[1])}
+                o = cppn(**kwargs)
+                if isinstance(o, (list, tuple)):
+                    o = o[ch]
+                elif o.dim() == 2 and o.shape[1] > ch:
+                    o = o[:, ch]
+                vals[local] = o.reshape(-1)
+        out[rows_t] = vals
+
+    # --- identical post-map to train_cppn_arc.encode() ---------------------
+    if pc.resmix is not None and any(pc.resmix):
+        mask = torch.tensor([1.0 if r else 0.0 for r in pc.resmix],
+                            dtype=out.dtype, device=out.device)
+        out = mask * (pc.resmix_range * torch.sigmoid(out)) \
+            + (1.0 - mask) * out
+    out = out * pc.scale
+    stats = {"leaves": n_leaves, "bias_leaves": n_bias_leaves,
+             "bias_frac": n_bias_leaves / max(1, n_leaves)}
+    return out, stats
 
 
 @torch.no_grad()
