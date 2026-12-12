@@ -104,6 +104,14 @@ class Arm:
         c.cppn_iters = self.cppn_iters
         c.n_eval = self.n_eval
         c.eval_sgd_steps = self.eval_steps
+        # The established inner-loop protocol (every launch_*.sh in this
+        # line): Adam at lr 0.01, eval budget 100, inner sgd-lr 0.10.  The
+        # Config defaults (sgd, 5e-2) DIVERGE on a random-init phenotype,
+        # which trips the finite guard and silently freezes the CPPN at its
+        # seed — every arm then scores identically (caught 2026-12-09).
+        c.in_context_optimizer = "adam"
+        c.adam_lr = 0.01
+        c.sgd_lr = 0.10
         for k, v in self.extra.items():
             setattr(c, k, v)
         return c
@@ -172,6 +180,7 @@ def score_arm(arm: Arm, base_cfg: T.Config, eps, device, seed: int) -> float:
     sgd_ep = eps[0]
     opt = torch.optim.SGD(cppn.parameters(), lr=cfg.cppn_lr)
     phen = T.build_phenotype(cfg)
+    n_diverged = 0
     for _ in range(cfg.cppn_iters):
         sub = T._substrate_for(sgd_ep, pc, cfg)
         W_init = T.encode(cppn, pc, sub).to(device)   # grad -> cppn
@@ -181,12 +190,25 @@ def score_arm(arm: Arm, base_cfg: T.Config, eps, device, seed: int) -> float:
         W_after = T.param_vector(phen, pc)
         delta = W_after - W_init
         if not torch.isfinite(delta).all():
+            n_diverged += 1
             opt.zero_grad()
             continue
         loss = (delta * delta).mean()
         opt.zero_grad()
         loss.backward()
         opt.step()
+    # A meta-loop that diverges every iteration never trains the CPPN: every
+    # arm then returns its seed genome and scores identically.  Surface it
+    # loudly instead of letting it masquerade as a clean (flat) result.
+    if n_diverged >= cfg.cppn_iters:
+        print(f"    WARNING: inner loop diverged in ALL {cfg.cppn_iters} "
+              f"meta iterations (sgd_lr={cfg.sgd_lr}, "
+              f"optimizer={cfg.in_context_optimizer}) — CPPN untrained; "
+              f"scores below are seed artifacts, NOT architecture signal.",
+              flush=True)
+    elif n_diverged:
+        print(f"    (note: inner loop diverged in {n_diverged}/"
+              f"{cfg.cppn_iters} meta iterations)", flush=True)
 
     # fitness: ES-encoded (or dense) accuracy on the shared sample
     accs = []
