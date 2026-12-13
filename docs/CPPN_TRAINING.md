@@ -949,6 +949,63 @@ cmm -> trimfit -> heads L2 -> heads L3 ladder by
 gens; a promising winner goes to `eval_g30_pop16_all120.py` for the real
 verdict.
 
+### 2026-12-12: Monte-Carlo module ablation + architecture-knob meta-controller (harness bug found & fixed)
+
+Two offline probes of the ES strategy's value hypothesis, plus a
+successive-halving bandit over the architecture knobs — all CPU, no
+training, scored through the established inner loop.
+
+`experiments/mc_module_ablation.py` (real ARC tasks, 12 grid-30 tasks,
+50-step Adam selection budget, random-probe genome, 20 ES module
+families = per-(proj,head) q/k/v + res_attn/res_ffn + per-sub-role
+rest):
+* Probe A — ES-plan prune verdicts on 4 task substrates: the plan's
+  detail/bias split is structured, not noise. q_head0-3 and v_head0-3
+  are NEVER pruned (0/8 — all load-bearing); k heads partially
+  (0-4/8); res_attn, res_ffn and the norm sub-role are FULLY pruned
+  (8/8, 32/32). The ES search concentrates resolution on the attention
+  core and kills the residual-mix/norm branches that are dead at random
+  init — the right shape.
+* Probe C — collapse-every-module control: collapsing all modules to
+  their region constants drops accuracy 0.3517 -> 0.1259 (delta
+  +0.2257). Per-module resolution definitively pays; a fully coarse
+  encoding loses two-thirds of the signal. The ES direction is
+  validated at the coarse level.
+* Probe B — per-family MC ablation ranking (8 independent draws x 20
+  families x 50 steps): still running (CPU-bound, ~4.5 h and on its
+  first family). Cross-check against Probe A pending.
+
+`experiments/mc_meta_controller.py` — successive-halving bandit over
+the architecture knob grid (depth x dim x heads, 12 arms + a 4-arm
+quick grid), each arm scored through the established inner loop (delta
+meta-loss from param_vector + finite guard, one fixed sgd task per arm
+excluded from eval, ES/dense fitness encode, trimmed aggregation), with
+per-knob marginal means and an explicit "is a learned controller worth
+building" verdict line.
+
+BUG FOUND & FIXED (commit 2f04405): the first quick run scored all 4
+arms IDENTICALLY (0.6138) and the verdict claimed "knobs are noise" —
+a harness bug, not a finding. `score_arm` ran with Config defaults
+(`in_context_optimizer="sgd"`, `sgd_lr=5e-2`); at those settings the
+inner loop diverges on a random-init phenotype, the finite guard fires
+every meta iteration, the CPPN never trains, and every arm returns its
+seed genome. `experiments/diag_meta_controller_flat.py` confirmed the
+mechanism independently: arms produce wildly different weight vectors
+(L2 23-35) yet scored identically, while a fresh task draw on one arm
+showed per-episode accuracy spread 0.889 (real signal exists). Fix:
+`Arm.config` pins the established protocol (Adam lr 0.01, sgd-lr 0.10,
+eval 100 — exactly what every launch_*.sh uses) and `score_arm` prints
+a loud WARNING when the meta-loop diverges in ALL iterations. The
+corrected quick run now DIFFERENTIATES arms (L2_d48_h4 0.5706 vs
+L3_d48_h4 0.6138, spread 0.043 where the broken run gave 0.0000). The
+"knobs are noise" verdict from the first run is VOID.
+
+Status: the meta-controller harness is correct and validated; the full
+12-arm grid is a GPU job for when the box frees (CPU ~23 min/arm). GPU
+is saturated by the vLLM server (75.9 GB) and RAM is at 4 GB available,
+so probe B and the corrected quick run are both CPU-grinding. The esfit
+100-gen run remains correctly queued behind the ladder.
+
 ## File map
 
 | File | What |
@@ -968,6 +1025,9 @@ verdict.
 | `eval_ckpt_set13.py` / `eval_ckpt_gen26_set13.txt` | early-read harness: scores the in-flight `.ckpt` vs the old best on set-13 Adam-300, so the run can be judged before it ends. Gen-26 result: **1.0000** (first 16/16 on set-13) vs old best 0.9837 (2026-11-24). |
 | `launches/launch_adam300_pop16_e12_s0.sh` | launch for the grid-15 Adam meta-selection run (pop16/e12/lr0.1/30 gens, `--in-context-optimizer adam --adam-lr 0.01 --eval-sgd-steps 100`). |
 | `experiments/es_hyperneat_lib.py` (`es_encode`) + `experiments/check_es_encode.py` | ES-HyperNEAT real fitness: subdivision-materialised encode wired into `evaluate_genome` behind `--es-encode`; verification (dense-equivalence, exact bias values, grad flow). |
+| `experiments/mc_module_ablation.py` | Monte-Carlo module-importance probes of the ES-encoded heads phenotype on real ARC tasks (no training): Probe A = ES-plan prune verdicts per (proj,head)/sub-role family (q/v heads never pruned, res/norm fully pruned); Probe C = collapse-every-module control (0.3517→0.1259, +0.2257); Probe B = per-family MC ablation ranking (8 draws x 20 families x 50 steps, CPU-bound). |
+| `experiments/mc_meta_controller.py` | Successive-halving Monte-Carlo bandit over the architecture knob grid (depth x dim x heads), each arm scored through the established inner loop (Adam protocol, delta meta-loss + finite guard, one fixed sgd task per arm, ES/dense fitness, trimmed aggregation); per-knob marginal means + a "is a learned controller worth building" verdict line. Harness bug fixed in commit 2f04405 (defaults diverged the inner loop → seed-frozen CPPN → identical scores). |
+| `experiments/diag_meta_controller_flat.py` / `.log` | Diagnostic for the flat-score harness bug: pairwise encoded-weight-vector distances across arms (L2 23-35 — arms DO differ) + per-episode accuracy spread (0.889 — real signal exists), confirming the identical 0.6138 scores were a seed-frozen-CPPN artifact. |
 | `launches/launch_grid30_esfit_trim_pop8_e8_s0.sh` / `launches/queued_launch_esfit.sh` | ES-fitness exploration run (heads + ES encode + trimmed; pop8/e8, 50-step eval, 100 gens) + its queued waiter behind the cmm→trimfit→heads→heads-L3 ladder. |
 | `launch_grid30_adam_pop16_e12_s0.sh` | grid-30 Adam meta-selection launch (pop16/e12, rotating 12-task eval from the full 1000-task pool — fixes the fixed-eval saturation). |
 | `launch_grid30_adam_pop32_e12_s0.sh` | pop=32 version of the grid-30 run — controlled same-seed A/B on population size vs the pop16 run (VRAM-neutral; costs 2x wall-time per gen). |
