@@ -1000,6 +1000,22 @@ corrected quick run now DIFFERENTIATES arms (L2_d48_h4 0.5706 vs
 L3_d48_h4 0.6138, spread 0.043 where the broken run gave 0.0000). The
 "knobs are noise" verdict from the first run is VOID.
 
+Corrected quick run (4 arms x 4 tasks, Adam protocol) — final:
+L3_d48_h4 0.6138, L2_d96_h4 0.6138, L2_d48_h4_noES 0.6128,
+L2_d48_h4 0.5706. Per-knob spreads: layers 0.0147, dim 0.0147,
+heads 0.0000, residual_mix 0.0000, es_encode 0.0134 (False 0.6128 >
+True 0.5994). Verdict: ALL spreads < 0.02 at n=4 tasks — within the
+task-draw noise band. This is now a SAMPLE-SIZE statement, not a
+"knobs don't matter" statement: the ladder design (more tasks per
+round) is what resolves the knobs, and the full grid is a GPU job.
+Notable: es_encode=False slightly beats True at this budget — the
+current ES thresholds over-prune relative to what a 50-step budget can
+reward (consistent with Probe C's +0.2257 collapse cost, but the
+pruning side is too aggressive for the short budget). Probe B is at
+~5 h and still on its first family: at 50-step budgets the per-family
+deltas are buried in task-draw noise, so the MC mean needs many more
+than 8 draws to resolve — itself a finding about the selection budget.
+
 Status: the meta-controller harness is correct and validated; the full
 12-arm grid is a GPU job for when the box frees (CPU ~23 min/arm). GPU
 is saturated by the vLLM server (75.9 GB) and RAM is at 4 GB available,
