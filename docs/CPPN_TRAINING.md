@@ -972,8 +972,21 @@ rest):
   encoding loses two-thirds of the signal. The ES direction is
   validated at the coarse level.
 * Probe B — per-family MC ablation ranking (8 independent draws x 20
-  families x 50 steps): still running (CPU-bound, ~4.5 h and on its
-  first family). Cross-check against Probe A pending.
+  families x 50 steps): COMPLETE (results/mc_module_ablation.log).
+  Two results:
+  (1) STRONG CONSISTENCY with Probe A: collapsing res_attn and res_ffn
+      changes accuracy by EXACTLY 0.0000 (std 0.0000, all draws) — the
+      ES plan prunes them 8/8 AND the ablation proves they are function
+      dead. The ES prune verdicts are not just structured, they are
+      correct on the dead branches.
+  (2) The attention-core families (q/k/v heads) show mean drops of
+      only +0.003..+0.015 against per-draw std ~0.05 and single-draw
+      max drops up to +0.15: the FAMILY-LEVEL ranking is buried in
+      task-draw noise at 8 draws x 50 steps. Per-family drops spread:
+      mean +0.0015, std 0.0109. Conclusion: per-family resolution
+      cannot be ranked at this budget — the binding constraint is
+      selection noise (same verdict as the meta-controller quick run),
+      not the ES hypothesis.
 
 `experiments/mc_meta_controller.py` — successive-halving bandit over
 the architecture knob grid (depth x dim x heads, 12 arms + a 4-arm
