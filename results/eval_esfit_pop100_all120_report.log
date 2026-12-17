@@ -1,0 +1,10 @@
+
+label                  |   n |  mean@100 |  mean@300 | solved@300
+--------------------------------------------------------------
+esfit-bestseen-es      | 120 |    0.7904 |    0.9236 |   37/120
+esfit-bestseen-raw     | 120 |    0.7914 |    0.9071 |   35/120
+esfit-final-es         | 120 |    0.8058 |    0.9063 |   34/120
+esfit-final-raw        | 120 |    0.7952 |    0.8950 |   34/120
+
+bars  grid-15-transfer: 0.9631 @100 / 0.9992 @300 / 119/120 solved
+      random baseline:   0.7731 @100 / 0.9183 @300 /  42/120 solved

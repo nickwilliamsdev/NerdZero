@@ -1035,6 +1035,56 @@ is saturated by the vLLM server (75.9 GB) and RAM is at 4 GB available,
 so probe B and the corrected quick run are both CPU-grinding. The esfit
 100-gen run remains correctly queued behind the ladder.
 
+### 2026-12-17: esfit pop-100 run COMPLETE — ALL-120 VERDICT: NEGATIVE (in-sample fitness did not transfer)
+
+The parallel-evaluator run (pop 100, 10 workers, 25 gens, ES-encoded
+heads schema, trimmed fitness, 8 eval tasks x 50 Adam steps) finished
+exit 0: 25/25 gens, 5.39 h, mean 776 s/gen, best-of-run 0.8558 @ gen
+16 (113 nodes / 1929 connections), final 0.7255.
+
+Checkpoint integrity resolved first: the `.ckpt` fitness label (0.7089)
+is STALE, not the run-best. `run()` stores a live reference in
+`best_seen["genome"]` and dumps unconditionally every generation, so
+the gen-16 champion's `.fitness` was overwritten when its genome was
+re-evaluated in a later generation; the weights/topology are the
+champion's (refit on gen-16's exact task: 0.7772; gen 0.8558 was never
+reproduced by refit — ES variance-sampling noise). Both pickles
+(gen-16 champion `.ckpt`, gen-25 winner `.pkl`) went to all-120.
+
+ALL-120 verdict (`experiments/eval_esfit_pop100_all120.py`, faithful
+training-time scoring per task: ES re-encode with prune_tol 2e-3 ->
+Adam lr 0.01 adaptation, reads @100/@300, 120/120 tasks per arm):
+
+| arm | mean@100 | mean@300 | solved@300 |
+|---|---|---|---|
+| esfit-bestseen-es | 0.7904 | 0.9236 | 37/120 |
+| esfit-bestseen-raw | 0.7914 | 0.9071 | 35/120 |
+| esfit-final-es | 0.8058 | 0.9063 | 34/120 |
+| esfit-final-raw | 0.7952 | 0.8950 | 34/120 |
+| random baseline | 0.7731 | 0.9183 | 42/120 |
+| grid-15-transfer bar | 0.9631 | 0.9992 | 119/120 |
+
+Verdicts:
+1. BELOW the random baseline on solved count (37 vs 42) despite
+   0.8558 in-sample fitness. The in-sample protocol (training-pool
+   tasks, 3 demos, 50-step Adam) is a poor selection signal at this
+   operating point: pop-100 optimized it hard (0.69 -> 0.86) and gained
+   nothing out-of-sample — overfitting the fitness protocol, not
+   learning ARC-generalizing structure. Scaling the population made the
+   in-sample curve prettier and the verdict worse.
+2. ES encoding adds ~nothing out-of-sample (es vs raw: +0.017@300 on
+   the champion, ~0 on the winner). The prune-bias machinery that
+   dominated in-sample numbers has no out-of-sample edge.
+3. gen-16 champion > gen-25 winner (0.9236 vs 0.9063 @300) — 0.8558
+   was the genuine peak; confirms the checkpoint diagnosis.
+4. The gated/layer line remains the reference: h96-final 0.9999@300 /
+   119/120, g30-bestseen 0.9985@300 / 118/120 (all-120 table in
+   `results/eval_g30_pop16_all120_final.jsonl`).
+
+Lesson (pinned): validate candidates on all-120 BEFORE scaling
+population; in-sample ES fitness != transfer. Do not scale the
+ES/heads configuration further until the transfer gap is understood.
+
 ## File map
 
 | File | What |
@@ -1064,7 +1114,8 @@ so probe B and the corrected quick run are both CPU-grinding. The esfit
 | `diag_selection_noise.py` / `.txt` | selection-noise floor: same genome, 4 independent episode draws, 12 grid-30 tasks @100 steps. Result: std 0.0258 across draws, but within-gen ranking is noise-free (shared episodes) → in-flight protocol sound (2026-11-25). |
 | `diag_official_budget_grid30.py` / `.txt` | OFFICIAL big-grid budget probe: grid-15 winner (transferred) + grid-30 native gen-13 ckpt + random on 12 official tasks (grid>15, grid-15 couldn't run them), single 300-step pass read at 10/20/50/100/300. Result: random@300 = 0.8607 on official (vs 0.9988 on train pool) → genome is LOAD-BEARING on the true test distribution; g30-native ≈ g15-transfer so far (2026-11-25). |
 | `eval_all120_grid30.py` / `.jsonl` | ALL-120 official baseline at grid 30: grid-15 winner + random, all 120 official tasks, single 300-step pass read @100 and @300, per-task streamed to JSONL. Gives full-set performance + per-task hard-task failure list. ~8 h on shared GB10 (2026-11-26). |
-| `eval_g30_pop16_all120.py` / `eval_g30_pop16_all120_final.jsonl` | ALL-120 verdict for the grid-30 pop16 winner + bestseen ckpt (one process per genome in parallel, `--genome NAME` / `--report`). Result: g30-bestseen 0.9722@100 / 0.9985@300 / 118 solved = CHAMPION (2026-11-27). |
+| `eval_g30_pop16_all120.py` / `eval_g30_pop16_all120_final.jsonl` | ALL-120 verdict for the grid-30 pop16 winner + bestseen ckpt (one process per genome in parallel, `--genome NAME` / `--report`). Result: g30-bestseen 0.9722@100 / 0.9985@300 / 118 solved = CHAMPION (2026-11-27). NOTE: obsolete — gates the raw gated/layer schema; the esfit/heads genomes are scored by `eval_esfit_pop100_all120.py` instead. |
+| `eval_esfit_pop100_all120.py` / `.jsonl` / `_report.log` | ALL-120 verdict for the esfit pop-100 pair (bestseen-ckpt / final-winner x es/raw arms, 480 task-scores), faithful training-time scoring (ES re-encode -> 50-step Adam -> reads @100/@300), checkpoint-resumable shared JSONL, `--report` prints the verdict table. Result 2026-12-17: NEGATIVE — best arm 0.9236@300 / 37 solved vs random baseline 0.9183 / 42 (2026-12-17). |
 | `bench_parallel_eval2.py` / `bisect_mt_hang.py` | parallel-eval benchmark (CPU threads + per-thread CUDA streams over 12 grid-30 episodes @100 steps) + the thread-safety bisect. Result on contended GB10: ~1.21x, FP variance >1e-6 → verdict: concurrency across runs beats threading within a run while the GPU is shared (2026-11-26). |
 | `RESEARCH.md` | standalone method doc for the current CPPN line (idea, pipeline, protocol history, results, run instructions, file map). |
 | `eval_gateblend.py` | fixed-eval + 10-split for the damped gate-blend winner vs delta baseline vs dn24, with gate values. |

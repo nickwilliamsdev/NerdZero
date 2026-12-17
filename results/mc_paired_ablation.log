@@ -1,0 +1,43 @@
+paired ablation: substrate dim=5 params=60350 families=20  draws=8 x tasks=12 x steps=50  device=cuda
+  draw 1/8: dense 0.4948  es 0.5397
+  draw 2/8: dense 0.6206  es 0.6332
+  draw 3/8: dense 0.5141  es 0.5126
+  draw 4/8: dense 0.5672  es 0.5489
+  draw 5/8: dense 0.5650  es 0.5775
+  draw 6/8: dense 0.6261  es 0.6309
+  draw 7/8: dense 0.6115  es 0.6212
+  draw 8/8: dense 0.6112  es 0.6102
+    k_head0        mean -0.0091  std 0.0333  t -0.78  wins 4/8
+    k_head1        mean +0.0075  std 0.0423  t +0.50  wins 5/8
+    k_head2        mean +0.0247  std 0.0358  t +1.95  wins 6/8
+    k_head3        mean +0.0124  std 0.0346  t +1.02  wins 5/8
+    q_head0        mean -0.0040  std 0.0323  t -0.35  wins 5/8
+    q_head1        mean +0.0219  std 0.0379  t +1.64  wins 7/8
+    q_head2        mean -0.0036  std 0.0433  t -0.23  wins 5/8
+    q_head3        mean +0.0052  std 0.0306  t +0.48  wins 6/8
+    res_attn       mean -0.0017  std 0.0037  t -1.26  wins 4/8
+    res_ffn        mean -0.0023  std 0.0038  t -1.74  wins 2/8
+    rest@0.10      mean +0.0232  std 0.0290  t +2.26  wins 5/8
+    rest@0.23      mean +0.0266  std 0.0503  t +1.49  wins 6/8
+    rest@0.37      mean +0.0103  std 0.0160  t +1.82  wins 6/8
+    rest@0.50      mean -0.0077  std 0.0341  t -0.64  wins 3/8
+    rest@0.63      mean -0.0135  std 0.0237  t -1.61  wins 3/8
+    rest@0.77      mean -0.0049  std 0.0167  t -0.83  wins 4/8
+    v_head0        mean +0.0064  std 0.0329  t +0.55  wins 5/8
+    v_head1        mean -0.0133  std 0.0358  t -1.05  wins 3/8
+    v_head2        mean +0.0502  std 0.0398  t +3.57  wins 8/8
+    v_head3        mean +0.0270  std 0.0681  t +1.12  wins 5/8
+  (family scoring: 795s)
+
+D. dense vs ES-encoded (same draws): mean +0.0080  std 0.0180  t +1.25  wins 5/8
+
+Top-5 families by |paired mean drop|:
+    v_head2        mean +0.0502  std 0.0398  t +3.57  wins 8/8
+    v_head3        mean +0.0270  std 0.0681  t +1.12  wins 5/8
+    rest@0.23      mean +0.0266  std 0.0503  t +1.49  wins 6/8
+    k_head2        mean +0.0247  std 0.0358  t +1.95  wins 6/8
+    rest@0.10      mean +0.0232  std 0.0290  t +2.26  wins 5/8
+
+paired-delta std: mean 0.0322  max 0.0681   (Probe B unpaired std was ~0.05)
+families with |mean| > 2*SE (t>2, n=8): 2/20
+VERDICT: paired design resolves at least some families — rank above is usable; feed as resolution prior into ES fitness (prune confirmed-dead, concentrate on top).

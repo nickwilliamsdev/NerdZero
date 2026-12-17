@@ -37,6 +37,18 @@ Usage:
 
 from __future__ import annotations
 
+import os
+
+# Fork-safety: cap BLAS/OpenMP threads BEFORE importing torch.  torch reads
+# these at import and spawns thread pools; a parent with live OpenMP thread
+# pools can deadlock forked children.  With parallel_workers > 1 each worker
+# runs its own small computation, so 1 thread per process is correct.  Serial
+# mode is unaffected in practice (single genome at a time; torch ops on small
+# tensors are latency-bound, not thread-bound).
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import argparse
 import math
 import os
@@ -66,7 +78,28 @@ if _PYTORCH_NEAT_DIR not in sys.path:
 import neat  # type: ignore
 from pytorch_neat.cppn import create_torch_cppn, TorchCPPN  # type: ignore
 
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+def _cuda_is_available() -> bool:
+    """Lazily probe CUDA availability.
+
+    `torch.cuda.is_available()` initializes the CUDA runtime.  When the
+    pool workers fork AFTER the parent has touched CUDA, they inherit a
+    half-initialized context and deadlock ("Cannot re-initialize CUDA in
+    forked subprocess").  The parent must stay CUDA-free until the workers
+    fork, so this probe is deferred to first use (i.e. inside workers, or
+    in the serial path where it is legal).
+    """
+    return torch.cuda.is_available()
+
+
+# Resolved lazily on first resolve_device() call; never at import time.
+_DEVICE: Optional[torch.device] = None
+
+
+def _get_device() -> torch.device:
+    global _DEVICE
+    if _DEVICE is None:
+        _DEVICE = torch.device("cuda" if _cuda_is_available() else "cpu")
+    return _DEVICE
 
 
 # ---------------------------------------------------------------------------
@@ -113,6 +146,15 @@ class Config:
 
     # NEAT outer loop
     pop_size: int = 12           # small population (intensive fitness fn)
+    parallel_workers: int = 1    # genomes evaluated concurrently per generation
+                                 #   (neat.ParallelEvaluator, multiprocessing).
+                                 #   1 = sequential (established protocol; bit-exact
+                                 #   against prior runs).  >1 changes nothing about
+                                 #   selection dynamics -- per-generation task/eval
+                                 #   sampling stays in the parent -- but each worker
+                                 #   holds its own phenotype + episodes in RAM and
+                                 #   they contend for the GPU; keep workers <= pop_size
+                                 #   and respect the run's RAM gate.
     cppn_num_hidden: int = 14    # small CPPN
     cppn_num_outputs: int = 1    # CPPN output channels; 4 for pure_attn (k, q, v, rest)
     generations: int = 20
@@ -167,7 +209,7 @@ class Config:
 
     def resolve_device(self) -> torch.device:
         if self.device == "auto":
-            return DEVICE
+            return _get_device()
         return torch.device(self.device)
 
 
@@ -1756,8 +1798,14 @@ def _substrate_for(ep: Episode, pc: ParamCoords, cfg: Config) -> torch.Tensor:
 
 
 def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
-                    eval_eps: List[Episode], cfg: Config, device) -> float:
+                    eval_eps: List[Episode], cfg: Config, device,
+                    return_bias_frac: bool = False):
     """Run the full per-genome pipeline and return fitness (mean eval accuracy).
+
+    With return_bias_frac=True, returns (fitness, mean_bias_frac) so that
+    parallel workers (separate processes) can hand ES stats back to the parent
+    instead of mutating the parent's ES_FITNESS_STATS global (which the worker
+    process cannot see through fork).
 
     The CPPN stays on CPU (TorchCPPN nodes carry a plain `children` list that
     would break `nn.Module.to()`).  The encoded vector is moved to `device` for
@@ -1926,18 +1974,106 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
         sgd_adapt(phen_eval, ep, cfg.eval_sgd_steps, cfg.sgd_lr, device,
                   optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr)
         accs.append(episode_accuracy(phen_eval, ep, device))
-    if es_bias_frac:
-        ES_FITNESS_STATS.setdefault("bias_fracs", []).append(
-            float(np.mean(es_bias_frac)))
+    mean_bf = float(np.mean(es_bias_frac)) if es_bias_frac else None
+    if es_bias_frac and not return_bias_frac:
+        ES_FITNESS_STATS.setdefault("bias_fracs", []).append(mean_bf)
 
     if not accs:
-        return 0.0
+        return (0.0, mean_bf) if return_bias_frac else 0.0
     if cfg.fitness == "trimmed" and len(accs) >= 5:
-        s = sorted(accs)
-        return float(np.mean(s[1:-1]))
-    if cfg.fitness != "mean" and cfg.fitness != "trimmed":
+        fit = float(np.mean(sorted(accs)[1:-1]))
+    elif cfg.fitness != "mean":
         raise ValueError(f"unknown fitness mode {cfg.fitness!r}")
-    return float(np.mean(accs))
+    else:
+        fit = float(np.mean(accs))
+    return (fit, mean_bf) if return_bias_frac else fit
+
+
+# ---------------------------------------------------------------------------
+# Parallel per-generation evaluation (neat.ParallelEvaluator-style pool).
+# ---------------------------------------------------------------------------
+def _parallel_eval_one(args):
+    """Worker entry point: full per-genome pipeline for one genome.
+
+    Runs in a Pool worker process (fork start method on Linux, so the parent's
+    imported modules are inherited).  The device is resolved INSIDE the worker
+    (cfg.device_str is None in the parent; resolve_device() is lazy and cached
+    per-process, so the first call in the worker initializes CUDA legally).
+    evaluate_genome is a pure function of (genome, ctx), so order-independence
+    holds; ES bias-fraction stats are returned alongside the fitness and merged
+    back by the parent (worker processes cannot mutate the parent's globals).
+    """
+    genome, ctx = args
+    # Lazy device resolution inside the worker (see device_str comment).
+    if ctx.get("device_str") is None:
+        ctx["device_str"] = str(ctx["cfg"].resolve_device())
+    fit, bias_frac = evaluate_genome(
+        genome, ctx["neat_cfg"], ctx["pc"], ctx["sgd_ep"],
+        ctx["eval_eps"], ctx["cfg"], torch.device(ctx["device_str"]),
+        return_bias_frac=True,
+    )
+    return fit, bias_frac
+
+
+def _parallel_evaluate(genomes, neat_cfg, pc, sgd_ep, eval_eps, cfg, gen) -> None:
+    """Evaluate all genomes concurrently via a multiprocessing.Pool.
+
+    neat-python 2.x ships neat.ParallelEvaluator, but its Pool is created
+    per evaluate() call and its eval_function signature cannot carry the
+    per-generation task context without module-global mutation.  Instead we
+    use the same primitive directly (multiprocessing.Pool.apply_async, one
+    job per genome) with a reusable pool:
+
+      * per-generation task sampling stays in the PARENT (fair comparison:
+        every genome sees the same SGD task + eval set),
+      * each worker gets (genome, ctx) explicitly -- no fork-inheritance
+        assumptions about mutable state,
+      * fitness is written back in genome order, identical to the sequential
+        loop; the only difference is wall-clock,
+      * workers run with OMP_NUM_THREADS=1 (set at import) so N workers do
+        not oversubscribe CPU threads; phenotype adaptation is GPU-bound
+        anyway (one process per worker, serialized by the driver).
+
+    maxtasksperchild bounds worker memory drift over 100+ generations.
+    """
+    import multiprocessing as mp
+
+    def _init_worker():
+        # Cap per-worker BLAS/OpenMP threads: N parallel workers each grabbing
+        # all cores would oversubscribe and SLOW the run (phenotype adaptation
+        # is GPU-bound; CPU work here is CPPN forward + ES encode, single-op).
+        import os
+        for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+            os.environ.setdefault(v, "1")
+
+    ctx = {
+        "neat_cfg": neat_cfg, "pc": pc, "sgd_ep": sgd_ep,
+        "eval_eps": eval_eps, "cfg": cfg,
+        # Pass the config's device STRING, resolved inside the worker:
+        # calling cfg.resolve_device() here would initialize CUDA in the
+        # parent before fork (hang).  resolve_device() is lazy and cached
+        # per-process, so workers pick up the same "auto" decision safely.
+        "device_str": None,
+    }
+    pool = globals().get("_PARALLEL_POOL")
+    if pool is None:
+        pool = mp.Pool(processes=min(cfg.parallel_workers, len(genomes)),
+                       maxtasksperchild=20, initializer=_init_worker)
+        globals()["_PARALLEL_POOL"] = pool
+    jobs = [pool.apply_async(_parallel_eval_one, ((genome, ctx),))
+            for _gid, genome in genomes]
+    bias_fracs = []
+    for job, (_gid, genome) in zip(jobs, genomes):
+        try:
+            fit, bf = job.get(timeout=7200)  # 2 h cap per genome
+        except Exception as e:  # keep the population alive, as sequential does
+            fit, bf = 0.0, None
+            print(f"  [gen {gen}] genome {_gid} parallel failed: {e}")
+        genome.fitness = fit
+        if bf is not None:
+            bias_fracs.append(bf)
+    if bias_fracs:
+        ES_FITNESS_STATS.setdefault("bias_fracs", []).extend(bias_fracs)
 
 
 # ---------------------------------------------------------------------------
@@ -1945,11 +2081,30 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
 # ---------------------------------------------------------------------------
 def make_evaluator(cfg: Config):
     neat_cfg = build_neat_config(cfg)
-    device = cfg.resolve_device()
+    # NOTE: do NOT call cfg.resolve_device() here.  In parallel mode the
+    # parent must stay CUDA-free until the pool forks (line 2064 used to
+    # touch CUDA via resolve_device(), causing the fork hang).  The device
+    # is resolved lazily inside each worker (line 2036 device_str is computed
+    # at ctx build time, which happens INSIDE the worker process for the
+    # parallel path).  For the serial path, resolve_device() is called
+    # directly in evaluate_genome().
+    device = None  # resolved per-worker or per-call, not here
 
     # The CPPN lives on CPU, so its substrate is built on CPU too.
     # The encoded vector is moved to `device` (differentiable) for the loss.
-    template = build_phenotype(cfg)
+    # Build the template phenotype on CPU.  The parent must NOT initialize
+    # CUDA before the pool forks: forked workers inherit the parent's memory
+    # image and cannot re-initialize a CUDA context ("Cannot re-initialize
+    # CUDA in forked subprocess"), which deadlocks the run.  The template is
+    # only used here for parameter names/shapes (n_types, build_param_coords),
+    # all device-agnostic; the per-genome phenotype is built inside the
+    # workers, where CUDA init is legal.
+    _dev_backup = cfg.device
+    try:
+        cfg.device = "cpu"
+        template = build_phenotype(cfg)
+    finally:
+        cfg.device = _dev_backup
     n_types = len({_layer_type(n) for n, _ in template.named_parameters()})
     schema = cfg.coord_schema
     if schema == "auto":
@@ -2009,7 +2164,7 @@ def make_evaluator(cfg: Config):
           f"mode={'dynamic (task stats)' if cfg.dynamic_substrate else 'fixed'}  "
           f"radius={cfg.substrate_radius}")
     print(f"Eligible ARC tasks: {len(store.eligible)}  |  pop={cfg.pop_size}  "
-          f"cppn_hidden={cfg.cppn_num_hidden}  device={device}")
+          f"cppn_hidden={cfg.cppn_num_hidden}  device={cfg.device}")
 
     state = {"gen": 0}
 
@@ -2035,16 +2190,24 @@ def make_evaluator(cfg: Config):
             eval_eps = fixed_eval
         else:
             sgd_ep, eval_eps = sample_tasks(store, cfg, gen, rng)
-        t0 = time.time()
-        for genome_id, genome in genomes:
-            try:
-                fit = evaluate_genome(genome, neat_cfg, pc, sgd_ep,
-                                      eval_eps, cfg, device)
-            except Exception as e:  # keep the population alive on any genome error
-                fit = 0.0
-                print(f"  [gen {gen}] genome {genome_id} failed: {e}")
-            genome.fitness = fit
-        dt = time.time() - t0
+        # Per-generation task sampling happens HERE (parent), so every genome
+        # sees the same SGD task + eval set -- fair comparison preserved even
+        # under parallel_workers > 1.
+        if cfg.parallel_workers > 1:
+            _t0 = time.time()
+            _parallel_evaluate(genomes, neat_cfg, pc, sgd_ep, eval_eps, cfg, gen)
+            dt = time.time() - _t0
+        else:
+            t0 = time.time()
+            for genome_id, genome in genomes:
+                try:
+                    fit = evaluate_genome(genome, neat_cfg, pc, sgd_ep,
+                                          eval_eps, cfg, cfg.resolve_device())
+                except Exception as e:  # keep the population alive on any genome error
+                    fit = 0.0
+                    print(f"  [gen {gen}] genome {genome_id} failed: {e}")
+                genome.fitness = fit
+            dt = time.time() - t0
         fits = [g.fitness for _, g in genomes]
         best = max(fits) if fits else 0.0
         print(f"[gen {gen}] sgd_task={sgd_ep.task_id} eval={[e.task_id for e in eval_eps]} "
@@ -2066,8 +2229,14 @@ def run(cfg: Config):
     torch.manual_seed(cfg.seed)
     np.random.seed(cfg.seed)
     random.seed(cfg.seed)
-    device = cfg.resolve_device()
-    print(f"Using device: {device}")
+    # Parallel mode: the parent must stay CUDA-free (forking a
+    # CUDA-initialized parent deadlocks the workers), so the device is
+    # resolved INSIDE each pool worker instead.  Serial mode has no fork,
+    # so resolving here is safe.
+    if cfg.parallel_workers > 1:
+        print(f"Using device: {cfg.device} (resolved inside pool workers)")
+    else:
+        print(f"Using device: {cfg.resolve_device()}")
 
     population, eval_genomes, neat_cfg = make_evaluator(cfg)
 
@@ -2121,7 +2290,7 @@ def smoke(cfg: Config):
         cfg,
         cppn_iters=2, sgd_steps=6,
         n_eval=2, eval_sgd_steps=4,
-        pop_size=3, cppn_num_hidden=6, generations=1,
+        pop_size=min(3, cfg.pop_size), cppn_num_hidden=6, generations=1,
         log_every=1,
     )
     print("Smoke test config:", cfg2)
@@ -2136,6 +2305,11 @@ def main(argv: Optional[Sequence[str]] = None):
     ap.add_argument("--smoke", action="store_true", help="tiny 1-gen smoke test")
     ap.add_argument("--generations", type=int, default=0, help="outer generations (0 = smoke default)")
     ap.add_argument("--pop-size", type=int, default=12)
+    ap.add_argument("--parallel-workers", type=int, default=1,
+                    help="evaluate this many genomes concurrently per generation "
+                         "(neat.ParallelEvaluator-style multiprocessing pool; "
+                         "1 = sequential). Task sampling stays parent-side, so "
+                         "fitness semantics are unchanged -- wall-clock only.")
     ap.add_argument("--cppn-hidden", type=int, default=14)
     ap.add_argument("--cppn-outputs", type=int, default=0,
                     help="CPPN output channels (0 = auto: 4 for pure_attn "
@@ -2288,6 +2462,7 @@ def main(argv: Optional[Sequence[str]] = None):
                      es_var_eps=args.es_var_eps,
                      es_prune_tol=args.es_prune_tol,
                      cppn_num_outputs=cppn_outputs,
+                     parallel_workers=args.parallel_workers,
                      save_name=args.save_name)
         smoke(cfg)
         return
@@ -2304,6 +2479,7 @@ def main(argv: Optional[Sequence[str]] = None):
         n_eval=args.n_eval, eval_sgd_steps=args.eval_sgd_steps,
         fitness=args.fitness,
         pop_size=args.pop_size, cppn_num_hidden=args.cppn_hidden,
+        parallel_workers=args.parallel_workers,
         cppn_num_outputs=cppn_outputs,
         generations=args.generations, seed=args.seed, device=args.device,
         dynamic_substrate=dyn, substrate_dim=args.substrate_dim,
@@ -2329,4 +2505,12 @@ def main(argv: Optional[Sequence[str]] = None):
 
 
 if __name__ == "__main__":
+    # Fork start method: pool workers inherit the parent's imported torch
+    # state without re-executing this module's main(); spawn would re-import
+    # and need CUDA re-init per worker (slower, more fragile).
+    import multiprocessing as mp
+    try:
+        mp.set_start_method("fork")
+    except RuntimeError:
+        pass  # already set
     main()
