@@ -27,6 +27,13 @@ import random
 import numpy as np
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 from diag_adam_budget_grid30 import adapt_curve
 from eval_all120_grid30 import load_all_official
@@ -34,15 +41,20 @@ from eval_all120_grid30 import load_all_official
 GRID = 30
 READS = [100, 300]
 SOLVE_THR = 0.99
-OUT_JSONL = "eval_g30_pop16_all120_final.jsonl"
+OUT_JSONL = "results/eval_g30_pop16_all120_final.jsonl"
 
 GENOME_SPECS = {
     # label -> (path, cppn_num_hidden)
-    "g30-final":    ("cppn_arc_grid30_adam100_pop16_e12_s0.pkl", 48),
-    "g30-bestseen": ("cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt", 48),
-    "h96-final":    ("cppn_arc_grid30_adam100_pop16_h96_s0.pkl", 96),
-    "pop32-final":  ("cppn_arc_grid30_adam100_pop32_e12_s0.pkl", 48),
-    "pop32-bestseen": ("cppn_arc_grid30_adam100_pop32_e12_s0.pkl.ckpt", 48),
+    "g30-final":    ("genomes/cppn_arc_grid30_adam100_pop16_e12_s0.pkl", 48),
+    "g30-bestseen": ("genomes/cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt", 48),
+    "h96-final":    ("genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl", 96),
+    "pop32-final":  ("genomes/cppn_arc_grid30_adam100_pop32_e12_s0.pkl", 48),
+    "pop32-bestseen": ("genomes/cppn_arc_grid30_adam100_pop32_e12_s0.pkl.ckpt", 48),
+    "h144-final":   ("genomes/cppn_arc_grid30_adam100_pop16_h144_s0.pkl", 144),
+    "h144-bestseen": ("genomes/cppn_arc_grid30_adam100_pop16_h144_s0.pkl.ckpt", 144),
+    # MuZero-style MCTS winner (warm-started from h96, 12 rounds x 16 sims,
+    # in-protocol best 0.9997; cppn_arc_mcts_h96_s0.pkl at repo root).
+    "mcts-h96":     ("cppn_arc_mcts_h96_s0.pkl", 96),
 }
 
 
@@ -122,7 +134,7 @@ def report():
     print("random baseline:         0.7731 @100 / 0.9183 @300 / 42/120 solved")
 
     g15_300, g15_100 = {}, {}
-    for line in open("eval_all120_grid30.jsonl"):
+    for line in open("results/eval_all120_grid30.jsonl"):
         r = json.loads(line)
         if r["genome"] == "grid15-winner":
             g15_300[r["task"]] = r["acc"]["300"]; g15_100[r["task"]] = r["acc"]["100"]

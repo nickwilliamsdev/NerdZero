@@ -1,0 +1,86 @@
+[mcts] warm start: genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt  fitness=1.0000  nodes=103 links=598
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts] substrate dim=5 schema=layer  eligible=1000  device=auto (workers resolve)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts] round 1: root REPLACED via perturb (0.9870 > 0.9821)
+[mcts] round 1/12 best=0.9886 root=0.9870 actions={'add_node': 4, 'add_conn': 3, 'del_node': 3, 'perturb': 3, 'crossover': 3} (9440s elapsed)
+[mcts] round 2: root REPLACED via del_node (0.9979 > 0.9915)
+[mcts] round 2/12 best=0.9997 root=0.9979 actions={'add_node': 9, 'add_conn': 7, 'del_node': 6, 'perturb': 5, 'crossover': 5} (18552s elapsed)
+[mcts] round 3: root REPLACED via crossover (0.9905 > 0.9757)
+[mcts] round 3/12 best=0.9997 root=0.9905 actions={'add_node': 14, 'add_conn': 11, 'del_node': 9, 'perturb': 7, 'crossover': 7} (28011s elapsed)
+[mcts] round 4: root REPLACED via crossover (0.9914 > 0.9904)
+[mcts] round 4/12 best=0.9997 root=0.9914 actions={'add_node': 19, 'add_conn': 15, 'del_node': 12, 'perturb': 9, 'crossover': 9} (34693s elapsed)
+[mcts] round 5: root REPLACED via perturb (0.9984 > 0.9971)
+[mcts] round 5/12 best=0.9997 root=0.9984 actions={'add_node': 24, 'add_conn': 19, 'del_node': 15, 'perturb': 11, 'crossover': 11} (43135s elapsed)
+[mcts] round 6: root REPLACED via crossover (0.9899 > 0.9888)
+[mcts] round 6/12 best=0.9997 root=0.9899 actions={'add_node': 30, 'add_conn': 22, 'del_node': 18, 'perturb': 13, 'crossover': 13} (52634s elapsed)
+[mcts] round 7: root REPLACED via perturb (0.9927 > 0.9891)
+[mcts] round 7/12 best=0.9997 root=0.9927 actions={'add_node': 34, 'add_conn': 26, 'del_node': 21, 'perturb': 16, 'crossover': 15} (62531s elapsed)
+[mcts] round 8: root REPLACED via crossover (0.9833 > 0.9814)
+[mcts] round 8/12 best=0.9997 root=0.9833 actions={'add_node': 40, 'add_conn': 29, 'del_node': 24, 'perturb': 18, 'crossover': 17} (72776s elapsed)
+[mcts] round 9: root kept (value 0.9979, best child 0.9969 via add_conn)
+[mcts] round 9/12 best=0.9997 root=0.9979 actions={'add_node': 45, 'add_conn': 32, 'del_node': 27, 'perturb': 21, 'crossover': 19} (80417s elapsed)
+[mcts] round 10: root REPLACED via add_conn (0.9969 > 0.9771)
+[mcts] round 10/12 best=0.9997 root=0.9969 actions={'add_node': 53, 'add_conn': 38, 'del_node': 28, 'perturb': 21, 'crossover': 20} (89233s elapsed)
+[mcts] round 11: root REPLACED via crossover (0.9984 > 0.9957)
+[mcts] round 11/12 best=0.9997 root=0.9984 actions={'add_node': 58, 'add_conn': 42, 'del_node': 31, 'perturb': 23, 'crossover': 22} (98220s elapsed)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts] round 12: root REPLACED via del_node (0.9945 > 0.9879)
+[mcts] round 12/12 best=0.9997 root=0.9945 actions={'add_node': 63, 'add_conn': 46, 'del_node': 34, 'perturb': 26, 'crossover': 23} (106451s elapsed)
+[mcts] DONE best=0.9997 over 12 rounds x 16 sims
+Saved best genome -> /home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/cppn_arc_mcts_h96_s0.pkl  (fitness 0.9997)
