@@ -172,6 +172,7 @@ class Config:
     gate_meta: str = "delta"                 # meta-signal for tiny selector tensors (gates): "delta" (default) or "task" (post-adaptation task-loss gradient)
     gate_task_scale: float = 0.5             # with gate_meta="task", blend factor s in (1-s)*delta + s*task for the gate. 1.0=full task signal (over-commits), 0.0=delta; damp to ~0.25-0.5 to keep branch choice from overfitting
     in_context_optimizer: str = "sgd"        # optimizer for in-context (inner SGD task + eval) adaptation: "sgd" (clipped, default, established protocol) or "adam" (unclipped)
+    adapt_sched: str = "none"                # lr schedule over the adaptation steps: "none" (constant, established protocol), "cosine", or "linear" (both decay to 5% of peak). Added 2026-12-21 for the h144/few-step experiment.
     adam_lr: float = 1e-2                    # used when in_context_optimizer="adam"; measured best on set-13 (SGD 0.8544 -> Adam lr0.01 0.9837 for the pop16-e12-s0 genome; Adam lr0.001 is worse, 0.7604)
 
     # Per-layer residual mixing (pure_attn line, 2026-12-08).  When enabled,
@@ -1663,7 +1664,8 @@ def _ep_on_device(ep: Episode, device) -> Episode:
 
 
 def sgd_adapt(phen: nn.Module, ep: Episode, steps: int, lr: float,
-              device, optimizer: str = "sgd", adam_lr: Optional[float] = None) -> float:
+              device, optimizer: str = "sgd", adam_lr: Optional[float] = None,
+              sched: str = "none") -> float:
     """Train the phenotype on one episode. Returns final task loss.
 
     optimizer="sgd" (default, established protocol): plain SGD, grad-norm
@@ -1671,19 +1673,35 @@ def sgd_adapt(phen: nn.Module, ep: Episode, steps: int, lr: float,
     unseen set-13, Adam(lr 0.01) lifts the pop16-e12-s0 genome from 0.8544 to
     0.9837 at 300 steps (plain SGD underfits the hard tasks; the phenotype
     itself is not the bottleneck).
+
+    sched: learning-rate schedule over the adaptation steps — "none"
+    (constant lr, the established protocol), "cosine" (peak lr, annealed to
+    5% of it by the last step, cosine shape — a generic decay that lets the
+    inner loop take big early steps and refine late), or "linear" (linear
+    decay to 5%).  Added 2026-12-21 for the h144/few-step experiment.
     """
     phen.train()
+    sched_fn = None
+    if sched == "cosine":
+        sched_fn = (lambda t: 0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * t)))
+    elif sched == "linear":
+        sched_fn = (lambda t: 0.05 + 0.95 * (1.0 - t))
+    base = adam_lr if adam_lr is not None else lr
     if optimizer == "adam":
-        opt = torch.optim.Adam(phen.parameters(), lr=adam_lr if adam_lr is not None else 1e-2)
+        opt = torch.optim.Adam(phen.parameters(), lr=base)
         clip = None
     else:
-        opt = torch.optim.SGD(phen.parameters(), lr=lr)
+        opt = torch.optim.SGD(phen.parameters(), lr=base)
         clip = 10.0
     epd = _ep_on_device(ep, device)
     # Cross-entropy needs integer colour classes in [0, 9], shape [1, S, S].
     target = (epd.target.squeeze(0) * 9.0).round().long().unsqueeze(0)   # [1, S, S]
     last_loss = 0.0
-    for _ in range(steps):
+    for i in range(steps):
+        if sched_fn is not None:
+            t = i / max(1, steps - 1)
+            for pg in opt.param_groups:
+                pg["lr"] = base * sched_fn(t)
         opt.zero_grad()
         pred = phen(epd)                             # [1, out_channels, S, S]
         loss = F.cross_entropy(pred, target)
@@ -1883,7 +1901,8 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
             W_init = encode(cppn, pc, substrate).to(device)   # [N], grad -> cppn (CPU)
             load_param_vector(phen, pc, W_init)
             sgd_adapt(phen, sgd_ep, cfg.sgd_steps, cfg.sgd_lr, device,
-                      optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr)
+                      optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr,
+                      sched=cfg.adapt_sched)
             if cfg.meta_loss_weight == "per_param":
                 # per-tensor squared delta, equal weight per tensor
                 wa_parts = [p.detach().reshape(-1) for p in phen.parameters()]
@@ -1972,7 +1991,8 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
                 W_init = encode(cppn, pc, substrate).to(device)
         load_param_vector(phen_eval, pc, W_init)
         sgd_adapt(phen_eval, ep, cfg.eval_sgd_steps, cfg.sgd_lr, device,
-                  optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr)
+                  optimizer=cfg.in_context_optimizer, adam_lr=cfg.adam_lr,
+                  sched=cfg.adapt_sched)
         accs.append(episode_accuracy(phen_eval, ep, device))
     mean_bf = float(np.mean(es_bias_frac)) if es_bias_frac else None
     if es_bias_frac and not return_bias_frac:
@@ -2334,6 +2354,11 @@ def main(argv: Optional[Sequence[str]] = None):
     ap.add_argument("--cppn-iters", type=int, default=6)
     ap.add_argument("--sgd-steps", type=int, default=12)
     ap.add_argument("--eval-sgd-steps", type=int, default=6)
+    ap.add_argument("--adapt-sched", type=str, default="none",
+                    choices=["none", "cosine", "linear"],
+                    help="lr schedule over the adaptation steps: none (constant, "
+                         "established protocol), cosine, or linear (both decay to "
+                         "5%% of peak by the last step)")
     ap.add_argument("--n-eval", type=int, default=6)
     ap.add_argument("--fitness", choices=("mean", "trimmed"), default="mean",
                     help="aggregate of per-task eval accuracies for NEAT fitness")
@@ -2476,6 +2501,7 @@ def main(argv: Optional[Sequence[str]] = None):
         cmm_ltm=args.cmm_ltm, cmm_heads=args.cmm_heads,
         cppn_iters=args.cppn_iters, sgd_steps=args.sgd_steps,
         sgd_lr=args.sgd_lr, cppn_lr=args.cppn_lr,
+        adapt_sched=args.adapt_sched,
         n_eval=args.n_eval, eval_sgd_steps=args.eval_sgd_steps,
         fitness=args.fitness,
         pop_size=args.pop_size, cppn_num_hidden=args.cppn_hidden,
