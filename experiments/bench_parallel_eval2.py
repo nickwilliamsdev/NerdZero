@@ -10,12 +10,19 @@ import threading
 import numpy as np
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 GRID = 30
 N_TASKS = 12
 STEPS = 100
-GENOME = "cppn_arc_adam100_pop16_e12_s0.pkl"
+GENOME = "genomes/cppn_arc_adam100_pop16_e12_s0.pkl"
 
 _local = threading.local()
 

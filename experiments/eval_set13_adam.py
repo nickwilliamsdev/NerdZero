@@ -18,15 +18,23 @@ import random
 
 import numpy as np
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 import eval_set13_300steps as E
 
-ADAM_LR = 1e-2
+ADAM_LR = 1e-3
 SGD_STEPS = 300
 
+# saved runs tuples: (label, pickle file)
 RUNS = [
-    ("adam100 pop16 e12 s0", "cppn_arc_adam100_pop16_e12_s0.pkl"),
-    ("old best pop16 e12 s0", "sweep_lr10_e12_pop16_s0.pkl"),
+    ("adam100 pop16 e12 s0", "genomes/cppn_arc_adam100_pop16_e12_s0.pkl"),
+    ("old best pop16 e12 s0", "genomes/sweep_lr10_e12_pop16_s0.pkl"),
     ("random", None),
 ]
 
@@ -72,7 +80,7 @@ def main():
     ids, eps = E.sample_unseen(store, template_cfg, E.N_TASKS, seed=E.SEED)
     print(f"Common unseen {E.N_TASKS}-task set (seed {E.SEED}, Adam lr={ADAM_LR} "
           f"{SGD_STEPS}-step in-context): {ids}")
-    print()
+    print("-----")
 
     pop = T.neat.Population(neat_cfg)
     random_g = list(pop.population.values())[0]

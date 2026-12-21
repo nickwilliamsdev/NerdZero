@@ -24,7 +24,7 @@
 # Final verdict when it lands: score the winner on ALL 120 official test
 # tasks at grid-30 (eval_official_test.py generalized to grid 30).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 exec .venv/bin/python train_cppn_arc.py \
   --phenotype gated --attn-dim 48 --attn-heads 4 --attn-layers 2 \
   --grid-size 30 --channels 8 \
@@ -33,4 +33,4 @@ exec .venv/bin/python train_cppn_arc.py \
   --in-context-optimizer adam --adam-lr 0.01 \
   --cppn-hidden 48 \
   --seed 0 \
-  --save-name cppn_arc_grid30_adam100_pop16_e12_s0.pkl
+  --save-name genomes/cppn_arc_grid30_adam100_pop16_e12_s0.pkl

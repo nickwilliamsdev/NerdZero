@@ -20,6 +20,13 @@ import random
 import numpy as np
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 from diag_adam_budget_grid30 import adapt_curve
 
@@ -67,10 +74,10 @@ def main():
     device = cfg.resolve_device()
     pop = T.neat.Population(neat_cfg)
     random_g = list(pop.population.values())[0]
-    g15 = pickle.load(open("cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
+    g15 = pickle.load(open("genomes/cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
 
     genomes = [("grid15-winner", g15), ("random", random_g)]
-    out_path = "eval_all120_grid30.jsonl"
+    out_path = "results/eval_all120_grid30.jsonl"
     out = open(out_path, "w")
 
     def score(genome, label):

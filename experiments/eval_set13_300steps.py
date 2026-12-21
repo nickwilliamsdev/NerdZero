@@ -19,6 +19,13 @@ import random
 
 import numpy as np
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 GRID = 15
@@ -35,8 +42,8 @@ E12_S1 = {'3618c87e', '642248e4', 'aaef0977', 'a5f85a15', 'b7256dcd', '1c02dbbe'
 
 RUNS = [
     # (label, pkl, native sgd_lr)
-    ("ctrl e6 s0 (base)", "sweep_ctrl_delta48_e6.pkl", 0.05),
-    ("gated96 pop4 e300 s0", "cppn_arc_gated96_pop4_e300.pkl", 0.05),
+    ("ctrl e6 s0 (base)", "genomes/sweep_ctrl_delta48_e6.pkl", 0.05),
+    ("gated96 pop4 e300 s0", "genomes/cppn_arc_gated96_pop4_e300.pkl", 0.05),
 ]
 
 

@@ -24,6 +24,13 @@ import random
 import numpy as np
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 from diag_adam_budget_grid30 import adapt_curve
 
@@ -72,9 +79,9 @@ def main():
     device = cfg.resolve_device()
     pop = T.neat.Population(neat_cfg)
     random_g = list(pop.population.values())[0]
-    g15 = pickle.load(open("cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
+    g15 = pickle.load(open("genomes/cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
     import glob
-    g30_ckpt = sorted(glob.glob("ckpt_grid30_gen*.pkl"))[-1]
+    g30_ckpt = sorted(glob.glob("genomes/ckpt_grid30_gen*.pkl"))[-1]
     g30 = pickle.load(open(g30_ckpt, "rb"))
     print(f"grid-30 native checkpoint: {g30_ckpt}")
 

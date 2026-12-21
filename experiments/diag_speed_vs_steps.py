@@ -29,6 +29,13 @@ import random
 
 import numpy as np
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 import eval_set13_300steps as E  # reuse store/pc/episode plumbing
 
@@ -85,9 +92,9 @@ def main():
     print(f"tasks: {ids}")
     print()
 
-    with open("sweep_ctrl_delta48_e6.pkl", "rb") as f:
+    with open("genomes/sweep_ctrl_delta48_e6.pkl", "rb") as f:
         base = pickle.load(f)
-    with open("cppn_arc_gated96_pop4_e300.pkl", "rb") as f:
+    with open("genomes/cppn_arc_gated96_pop4_e300.pkl", "rb") as f:
         g96 = pickle.load(f)
     rgen = make_random_genome(neat_cfg, seed=123)
 

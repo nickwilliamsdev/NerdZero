@@ -12,6 +12,13 @@ At grid15 (225 tokens) the reference run was ~3200 s/gen at pop16/n_eval12.
 import dataclasses
 import time
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 

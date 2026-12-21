@@ -1,0 +1,117 @@
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x kaggle2025] pool=120 already_done=1 device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x kaggle2025] 10/119 done, 1756s elapsed
+[mcts-h96 x kaggle2025] 20/119 done, 3342s elapsed
+[mcts-h96 x kaggle2025] 30/119 done, 5286s elapsed
+[mcts-h96 x kaggle2025] 40/119 done, 6786s elapsed
+[mcts-h96 x kaggle2025] 50/119 done, 8218s elapsed
+[mcts-h96 x kaggle2025] 60/119 done, 9500s elapsed
+[mcts-h96 x kaggle2025] 70/119 done, 11123s elapsed
+[mcts-h96 x kaggle2025] 80/119 done, 13181s elapsed
+[mcts-h96 x kaggle2025] 90/119 done, 15099s elapsed
+[mcts-h96 x kaggle2025] 100/119 done, 16675s elapsed
+[mcts-h96 x kaggle2025] 110/119 done, 18425s elapsed
+[mcts-h96 x kaggle2025] COMPLETE 119 tasks in 19725s
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x kaggle2024] pool=400 already_done=0 device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x kaggle2024] 10/400 done, 2091s elapsed
+[mcts-h96 x kaggle2024] 20/400 done, 3831s elapsed
+[mcts-h96 x kaggle2024] 30/400 done, 5198s elapsed
+[mcts-h96 x kaggle2024] 40/400 done, 6675s elapsed
+[mcts-h96 x kaggle2024] 50/400 done, 8008s elapsed
+[mcts-h96 x kaggle2024] 60/400 done, 9280s elapsed
+[mcts-h96 x kaggle2024] 70/400 done, 10481s elapsed
+[mcts-h96 x kaggle2024] 80/400 done, 11711s elapsed
+[mcts-h96 x kaggle2024] 90/400 done, 12940s elapsed
+[mcts-h96 x kaggle2024] 100/400 done, 14499s elapsed
+[mcts-h96 x kaggle2024] 110/400 done, 16032s elapsed
+[mcts-h96 x kaggle2024] 120/400 done, 17465s elapsed
+[mcts-h96 x kaggle2024] 130/400 done, 18794s elapsed
+[mcts-h96 x kaggle2024] 140/400 done, 19926s elapsed
+[mcts-h96 x kaggle2024] 150/400 done, 20936s elapsed
+[mcts-h96 x kaggle2024] 160/400 done, 21932s elapsed
+[mcts-h96 x kaggle2024] 170/400 done, 22969s elapsed
+[mcts-h96 x kaggle2024] 180/400 done, 24054s elapsed
+[mcts-h96 x kaggle2024] 190/400 done, 25108s elapsed
+[mcts-h96 x kaggle2024] 200/400 done, 26337s elapsed
+[mcts-h96 x kaggle2024] 210/400 done, 27697s elapsed
+[mcts-h96 x kaggle2024] 220/400 done, 29150s elapsed
+[mcts-h96 x kaggle2024] 230/400 done, 30982s elapsed
+[mcts-h96 x kaggle2024] 240/400 done, 33378s elapsed
+[mcts-h96 x kaggle2024] 250/400 done, 35104s elapsed
+[mcts-h96 x kaggle2024] 260/400 done, 36635s elapsed
+[mcts-h96 x kaggle2024] 270/400 done, 38098s elapsed
+[mcts-h96 x kaggle2024] 280/400 done, 39793s elapsed
+[mcts-h96 x kaggle2024] 290/400 done, 41629s elapsed
+[mcts-h96 x kaggle2024] 300/400 done, 43048s elapsed
+[mcts-h96 x kaggle2024] 310/400 done, 44960s elapsed
+[mcts-h96 x kaggle2024] 320/400 done, 46277s elapsed
+[mcts-h96 x kaggle2024] 330/400 done, 47743s elapsed
+[mcts-h96 x kaggle2024] 340/400 done, 49776s elapsed
+[mcts-h96 x kaggle2024] 350/400 done, 51440s elapsed
+[mcts-h96 x kaggle2024] 360/400 done, 53490s elapsed
+[mcts-h96 x kaggle2024] 370/400 done, 55043s elapsed
+[mcts-h96 x kaggle2024] 380/400 done, 56620s elapsed
+[mcts-h96 x kaggle2024] 390/400 done, 58520s elapsed
+[mcts-h96 x kaggle2024] 400/400 done, 60492s elapsed
+[mcts-h96 x kaggle2024] COMPLETE 400 tasks in 60492s
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x arc] pool=400 already_done=0 device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:867: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[mcts-h96 x arc] 10/400 done, 2056s elapsed
+[mcts-h96 x arc] 20/400 done, 3802s elapsed
+[mcts-h96 x arc] 30/400 done, 5154s elapsed
+[mcts-h96 x arc] 40/400 done, 7110s elapsed
+[mcts-h96 x arc] 50/400 done, 8811s elapsed
+[mcts-h96 x arc] 60/400 done, 10411s elapsed
+[mcts-h96 x arc] 70/400 done, 11721s elapsed
+[mcts-h96 x arc] 80/400 done, 13272s elapsed
+[mcts-h96 x arc] 90/400 done, 14570s elapsed
+[mcts-h96 x arc] 100/400 done, 16527s elapsed
+[mcts-h96 x arc] 110/400 done, 18609s elapsed
+[mcts-h96 x arc] 120/400 done, 20478s elapsed
+[mcts-h96 x arc] 130/400 done, 22156s elapsed
+[mcts-h96 x arc] 140/400 done, 23620s elapsed
+[mcts-h96 x arc] 150/400 done, 24950s elapsed
+[mcts-h96 x arc] 160/400 done, 26209s elapsed
+[mcts-h96 x arc] 170/400 done, 27629s elapsed
+[mcts-h96 x arc] 180/400 done, 29049s elapsed
+[mcts-h96 x arc] 190/400 done, 30271s elapsed
+[mcts-h96 x arc] 200/400 done, 31527s elapsed
+[mcts-h96 x arc] 210/400 done, 32864s elapsed
+[mcts-h96 x arc] 220/400 done, 34261s elapsed
+[mcts-h96 x arc] 230/400 done, 35791s elapsed
+[mcts-h96 x arc] 240/400 done, 37543s elapsed
+[mcts-h96 x arc] 250/400 done, 38909s elapsed
+[mcts-h96 x arc] 260/400 done, 40325s elapsed
+[mcts-h96 x arc] 270/400 done, 41781s elapsed
+[mcts-h96 x arc] 280/400 done, 43190s elapsed
+[mcts-h96 x arc] 290/400 done, 44630s elapsed
+[mcts-h96 x arc] 300/400 done, 45944s elapsed
+[mcts-h96 x arc] 310/400 done, 47864s elapsed
+[mcts-h96 x arc] 320/400 done, 49154s elapsed
+[mcts-h96 x arc] 330/400 done, 50287s elapsed
+[mcts-h96 x arc] 340/400 done, 51795s elapsed
+[mcts-h96 x arc] 350/400 done, 53067s elapsed
+[mcts-h96 x arc] 360/400 done, 54585s elapsed
+[mcts-h96 x arc] 370/400 done, 55804s elapsed
+[mcts-h96 x arc] 380/400 done, 57045s elapsed
+[mcts-h96 x arc] 390/400 done, 60471s elapsed
+[mcts-h96 x arc] 400/400 done, 67979s elapsed
+[mcts-h96 x arc] COMPLETE 400 tasks in 67979s
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[h96-final x kaggle2025] pool=120 already_done=0 device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[h96-final x kaggle2025] 10/120 done, 8170s elapsed
+[h96-final x kaggle2025] 20/120 done, 14974s elapsed
+[h96-final x kaggle2025] 30/120 done, 22251s elapsed

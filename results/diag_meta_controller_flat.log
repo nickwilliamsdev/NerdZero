@@ -1,0 +1,12 @@
+tasks: ['6aa20dc0', 'a04b2602', '8efcae92', '5751f35e', 'ec883f72']
+
+H2: pairwise distance between encoded weight vectors
+    (arms differ in size, so compare on the common prefix):
+  L1_d48_h2          vs L1_d96_h2           29.3932  (sizes 32220 vs 119724, common prefix 32220)
+  L1_d48_h2          vs L2_d48_h4           23.2140  (sizes 32220 vs 60350, common prefix 32220)
+  L1_d96_h2          vs L2_d48_h4           35.0512  (sizes 119724 vs 60350, common prefix 60350)
+
+H1/H3: score_arm per arm, and per-episode accuracy spread:
+  L1_d48_h2          score=0.2946  per-ep accs=[0.889, 0.647, 0.0, 0.0, 0.765] spread=0.889
+  L1_d96_h2          score=0.5242  per-ep accs=[0.889, 0.647, 0.0, 0.16, 0.765] spread=0.889
+  L2_d48_h4          score=0.4708  per-ep accs=[0.889, 0.647, 0.0, 0.0, 0.765] spread=0.889

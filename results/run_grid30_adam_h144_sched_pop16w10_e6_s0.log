@@ -1,0 +1,272 @@
+Using device: auto (resolved inside pool workers)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+Phenotype: gated  |  params: 69146  (channels=8, attn_dim=48, S=30, out=10)
+Substrate: dim=5  schema=layer (auto, 6 layer types)  mode=dynamic (task stats)  radius=0.25
+Eligible ARC tasks: 1000  |  pop=16  cppn_hidden=144  device=auto
+
+ ****** Running generation 0 ****** 
+
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [gen 1] genome 5 parallel failed: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+
+[gen 1] sgd_task=1c56ad9f eval=['6fa7a44f', 'ea786f4a', '7e576d6e', 'e5062a87', 'a8d7556c', '25c199f5', 'e41c6fd3', '1f876c06', '22425bda', 'baf41dbf', 'f8f52ecc', '1190bc91'] best=0.6913 mean=0.5381 (2705.7s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.53813 stdev: 0.15741
+Best fitness: 0.69133 - size: (145, 869) - species 1 - id 13
+Average adjusted fitness: 0.538
+Mean genetic distance 2.889, standard deviation 1.689
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    0    16      0.691    0.538     0
+Total extinctions: 0
+Generation time: 2705.948 sec
+
+ ****** Running generation 1 ****** 
+
+[gen 2] sgd_task=5ecac7f7 eval=['11852cab', 'ea9794b1', '9bebae7a', '7039b2d7', 'fe45cba4', '55059096', '05a7bcf2', 'd511f180', '5623160b', 'a09f6c25', '29700607', '6aa20dc0'] best=0.7703 mean=0.6863 (2921.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.68627 stdev: 0.06233
+Best fitness: 0.77029 - size: (145, 865) - species 1 - id 21
+Average adjusted fitness: 0.132
+Mean genetic distance 1.451, standard deviation 1.736
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    1    16      0.770    0.132     0
+Total extinctions: 0
+Generation time: 2921.679 sec (2813.813 average)
+
+ ****** Running generation 2 ****** 
+
+[gen 3] sgd_task=2dd70a9a eval=['673ef223', 'd364b489', '2de01db2', 'a3325580', '00d62c1b', '342ae2ed', 'b9630600', '47c1f68c', 'b6afb2da', '762cd429', '8886d717', 'd749d46f'] best=0.7559 mean=0.6747 (2587.7s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.67472 stdev: 0.07507
+Best fitness: 0.75591 - size: (145, 863) - species 1 - id 36
+Average adjusted fitness: 0.214
+Mean genetic distance 1.180, standard deviation 1.645
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    2    16      0.756    0.214     1
+Total extinctions: 0
+Generation time: 2588.203 sec (2738.610 average)
+
+ ****** Running generation 3 ****** 
+
+[gen 4] sgd_task=0becf7df eval=['d406998b', 'ad3b40cf', '6c434453', '14b8e18c', '017c7c7b', 'c97c0139', '69889d6e', '7bb29440', '93b581b8', '4522001f', '7039b2d7', '878187ab'] best=0.8260 mean=0.7305 (2057.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.73050 stdev: 0.05640
+Best fitness: 0.82600 - size: (145, 863) - species 1 - id 36
+Average adjusted fitness: 0.138
+Mean genetic distance 1.216, standard deviation 1.624
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    3    16      0.826    0.138     0
+Total extinctions: 0
+Generation time: 2057.677 sec (2568.377 average)
+
+ ****** Running generation 4 ****** 
+
+[gen 5] sgd_task=5bd6f4ac eval=['b0f4d537', '34cfa167', 'a2fd1cf0', '54dc2872', '256b0a75', '5587a8d0', 'b7cb93ac', '2753e76c', 'c62e2108', '770cc55f', '516b51b7', 'd753a70b'] best=0.8054 mean=0.7021 (2745.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.70211 stdev: 0.06728
+Best fitness: 0.80541 - size: (146, 856) - species 1 - id 66
+Average adjusted fitness: 0.122
+Mean genetic distance 1.711, standard deviation 1.792
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    4    16      0.805    0.122     1
+Total extinctions: 0
+Generation time: 2745.493 sec (2603.800 average)
+
+ ****** Running generation 5 ****** 
+
+[gen 6] sgd_task=99b1bc43 eval=['74dd1130', 'ad38a9d0', '3ad05f52', '1cf80156', '642d658d', 'd017b73f', 'a09f6c25', '6c434453', 'c64f1187', '60d73be6', 'bdad9b1f', 'b15fca0b'] best=0.8044 mean=0.6628 (2413.4s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.66281 stdev: 0.09475
+Best fitness: 0.80441 - size: (145, 855) - species 1 - id 82
+Average adjusted fitness: 0.201
+Mean genetic distance 1.483, standard deviation 1.714
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    5    16      0.804    0.201     2
+Total extinctions: 0
+Generation time: 2413.566 sec (2572.094 average)
+
+ ****** Running generation 6 ****** 
+
+[gen 7] sgd_task=c35c1b4c eval=['80214e03', '99b1bc43', 'ba97ae07', 'e760a62e', 'c658a4bd', '4938f0c2', '5a5a2103', 'a1570a43', 'e681b708', 'c9f8e694', 'b0f4d537', 'de1cd16c'] best=0.7614 mean=0.6106 (2843.1s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.61058 stdev: 0.08882
+Best fitness: 0.76142 - size: (145, 852) - species 1 - id 92
+Average adjusted fitness: 0.109
+Mean genetic distance 1.744, standard deviation 1.767
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    6    16      0.761    0.109     3
+Total extinctions: 0
+Generation time: 2843.295 sec (2610.837 average)
+
+ ****** Running generation 7 ****** 
+
+[gen 8] sgd_task=af902bf9 eval=['73182012', '2bee17df', '3a301edc', 'cf5fd0ad', '48634b99', '538b439f', 'e9614598', '50c07299', '1efba499', '5623160b', 'c6141b15', '1190bc91'] best=0.8314 mean=0.7638 (2505.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.76383 stdev: 0.06163
+Best fitness: 0.83143 - size: (146, 851) - species 1 - id 83
+Average adjusted fitness: 0.148
+Mean genetic distance 2.888, standard deviation 1.675
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    7    16      0.831    0.148     0
+Total extinctions: 0
+Generation time: 2505.649 sec (2597.689 average)
+
+ ****** Running generation 8 ****** 
+
+[gen 9] sgd_task=0a938d79 eval=['ea32f347', 'ff2825db', 'fcb5c309', 'cce03e0d', '281123b4', 'ff28f65a', '18447a8d', '54dc2872', '292dd178', '7f4411dc', '963f59bc', 'a57f2f04'] best=0.9012 mean=0.7195 (2360.8s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.71948 stdev: 0.12269
+Best fitness: 0.90116 - size: (144, 842) - species 1 - id 109
+Average adjusted fitness: 0.245
+Mean genetic distance 0.693, standard deviation 1.256
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    8    16      0.901    0.245     0
+Total extinctions: 0
+Generation time: 2360.974 sec (2571.387 average)
+
+ ****** Running generation 9 ****** 
+
+[gen 10] sgd_task=484b58aa eval=['d19f7514', '09629e4f', '97c75046', '444801d8', '5117e062', 'bbc9ae5d', '12997ef3', '712bf12e', '7b7f7511', 'c9f8e694', 'e619ca6e', '84db8fc4'] best=0.8338 mean=0.6894 (2899.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.68941 stdev: 0.08430
+Best fitness: 0.83379 - size: (144, 842) - species 1 - id 109
+Average adjusted fitness: 0.142
+Mean genetic distance 0.250, standard deviation 0.075
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    9    16      0.834    0.142     1
+Total extinctions: 0
+Generation time: 2899.724 sec (2604.221 average)
+
+ ****** Running generation 10 ****** 
+
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[gen 11] sgd_task=10fcaaa3 eval=['2204b7a8', '456873bc', 'e133d23d', '178fcbfb', '08ed6ac7', '1c02dbbe', '15660dd6', 'aee291af', 'a87f7484', '917bccba', '6d58a25d', '759f3fd3'] best=0.8815 mean=0.7486 (2387.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.74863 stdev: 0.09608
+Best fitness: 0.88146 - size: (144, 842) - species 1 - id 109
+Average adjusted fitness: 0.211
+Mean genetic distance 0.306, standard deviation 0.070
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   10    16      0.881    0.211     2
+Total extinctions: 0
+Generation time: 2387.503 sec (2572.376 average)
+
+ ****** Running generation 11 ****** 
+
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[gen 12] sgd_task=673ef223 eval=['27f8ce4f', '423a55dc', '69889d6e', 'd931c21c', '3bd67248', '2dee498d', 'c4d1a9ae', '0c9aba6e', 'fbf15a0b', 'b775ac94', '758abdf0', '6fa7a44f'] best=0.9092 mean=0.7369 (2633.4s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.73689 stdev: 0.08958
+Best fitness: 0.90918 - size: (144, 842) - species 1 - id 109
+Average adjusted fitness: 0.141
+Mean genetic distance 0.264, standard deviation 0.070
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   11    16      0.909    0.141     0
+Total extinctions: 0
+Generation time: 2633.493 sec (2543.558 average)
+
+ ****** Running generation 12 ****** 
+
+[gen 13] sgd_task=e734a0e8 eval=['505fff84', '673ef223', '7953d61e', 'e7639916', '7e02026e', '5587a8d0', '794b24be', '20fb2937', '11dc524f', '64a7c07e', 'b60334d2', '5614dbcf'] best=0.8639 mean=0.6779 (2091.9s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.67793 stdev: 0.10628
+Best fitness: 0.86394 - size: (144, 842) - species 1 - id 109
+Average adjusted fitness: 0.326
+Mean genetic distance 0.265, standard deviation 0.061
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   12    16      0.864    0.326     1
+Total extinctions: 0
+Generation time: 2092.052 sec (2493.942 average)
+
+ ****** Running generation 13 ****** 
+

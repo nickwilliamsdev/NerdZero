@@ -22,7 +22,7 @@
 # genome loop). Verdict when done: all-120 @100/@300 vs the champion bar
 # (0.9722 @100 / 0.9985 @300 / 118 solved).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 exec .venv/bin/python train_cppn_arc.py \
   --phenotype gated --attn-dim 48 --attn-heads 4 --attn-layers 2 \
   --grid-size 30 --channels 8 \
@@ -32,4 +32,4 @@ exec .venv/bin/python train_cppn_arc.py \
   --cppn-hidden 96 \
   --cppn-lr 2.5e-3 \
   --seed 0 \
-  --save-name cppn_arc_grid30_adam100_pop16_h96_s0.pkl
+  --save-name genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl

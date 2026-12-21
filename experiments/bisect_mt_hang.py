@@ -11,6 +11,13 @@ import random
 
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 GRID = 30
@@ -32,7 +39,7 @@ def build_world():
                               torch.device("cpu"), schema="layer")
     neat_cfg = T.build_neat_config(cfg)
     import pickle
-    g = pickle.load(open("cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
+    g = pickle.load(open("genomes/cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
     return cfg, eps, pc, neat_cfg, g
 
 

@@ -1,0 +1,58 @@
+substrate dim=5  params=60350  families=20: ['k_head0', 'k_head1', 'k_head2', 'k_head3', 'q_head0', 'q_head1', 'q_head2', 'q_head3', 'res_attn', 'res_ffn', 'rest@0.10', 'rest@0.23', 'rest@0.37', 'rest@0.50', 'rest@0.63', 'rest@0.77', 'v_head0', 'v_head1', 'v_head2', 'v_head3']
+tasks: ['1990f7a8', '8e1813be', 'fafd9572', '3ee1011a', 'a6953f00', 'fd02da9e', 'bdad9b1f', 'ed98d772', '0c786b71', '5d2a5c43', '2072aba6', '8eb1be9a']
+
+A. ES plans on 4 task substrates (37.5s).
+   family prune verdicts (pruned/detail, per substrate):
+    k_head0        pruned  0/8
+    k_head1        pruned  3/8
+    k_head2        pruned  4/8
+    k_head3        pruned  0/8
+    q_head0        pruned  0/8
+    q_head1        pruned  0/8
+    q_head2        pruned  0/8
+    q_head3        pruned  0/8
+    res_attn       pruned  8/8
+    res_ffn        pruned  8/8
+    rest@0.10      pruned  4/24
+    rest@0.23      pruned  8/16
+    rest@0.37      pruned  8/16
+    rest@0.50      pruned  8/16
+    rest@0.63      pruned 32/32
+    rest@0.77      pruned  4/8
+    v_head0        pruned  0/8
+    v_head1        pruned  0/8
+    v_head2        pruned  0/8
+    v_head3        pruned  0/8
+
+C. collapse-EVERY-module control: dense 0.3517 -> all-constant 0.1259 (delta +0.2257)
+
+B. Monte-Carlo module ablation (8 independent 12-task draws x 50 Adam steps):
+    k_head0        acc drop when collapsed +0.0027 (std 0.0567, max +0.1335)
+    k_head1        acc drop when collapsed +0.0147 (std 0.0534, max +0.1355)
+    k_head2        acc drop when collapsed +0.0130 (std 0.0626, max +0.1530)
+    k_head3        acc drop when collapsed -0.0084 (std 0.0441, max +0.0751)
+    q_head0        acc drop when collapsed +0.0035 (std 0.0632, max +0.1410)
+    q_head1        acc drop when collapsed -0.0124 (std 0.0646, max +0.1211)
+    q_head2        acc drop when collapsed -0.0055 (std 0.0473, max +0.1001)
+    q_head3        acc drop when collapsed -0.0129 (std 0.0500, max +0.1088)
+    res_attn       acc drop when collapsed +0.0000 (std 0.0000, max +0.0000)
+    res_ffn        acc drop when collapsed +0.0000 (std 0.0000, max +0.0000)
+    rest@0.10      acc drop when collapsed +0.0080 (std 0.0457, max +0.1096)
+    rest@0.23      acc drop when collapsed +0.0203 (std 0.0539, max +0.1479)
+    rest@0.37      acc drop when collapsed -0.0166 (std 0.0450, max +0.0668)
+    rest@0.50      acc drop when collapsed +0.0221 (std 0.0552, max +0.1530)
+    rest@0.63      acc drop when collapsed -0.0072 (std 0.0132, max +0.0044)
+    rest@0.77      acc drop when collapsed -0.0061 (std 0.0270, max +0.0204)
+    v_head0        acc drop when collapsed +0.0078 (std 0.0497, max +0.1304)
+    v_head1        acc drop when collapsed +0.0081 (std 0.0364, max +0.0790)
+    v_head2        acc drop when collapsed +0.0082 (std 0.0573, max +0.1388)
+    v_head3        acc drop when collapsed -0.0087 (std 0.0450, max +0.0788)
+
+Top-5 families by |acc drop| when collapsed:
+    rest@0.50      +0.0221
+    rest@0.23      +0.0203
+    rest@0.37      -0.0166
+    k_head1        +0.0147
+    k_head2        +0.0130
+
+per-family drop spread: mean +0.0015 std 0.0109 — families differ; resolution likely pays

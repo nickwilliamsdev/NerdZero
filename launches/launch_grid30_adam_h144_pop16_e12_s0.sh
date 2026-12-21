@@ -26,7 +26,7 @@
 # capacity has saturated near hidden 96 and we pivot to the 3-task
 # algorithmic failure list (da515329, 981571dc, db0c5428).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 exec .venv/bin/python train_cppn_arc.py \
   --phenotype gated --attn-dim 48 --attn-heads 4 --attn-layers 2 \
   --grid-size 30 --channels 8 \
@@ -36,4 +36,4 @@ exec .venv/bin/python train_cppn_arc.py \
   --cppn-hidden 144 \
   --cppn-lr 2.5e-3 \
   --seed 0 \
-  --save-name cppn_arc_grid30_adam100_pop16_h144_s0.pkl
+  --save-name genomes/cppn_arc_grid30_adam100_pop16_h144_s0.pkl

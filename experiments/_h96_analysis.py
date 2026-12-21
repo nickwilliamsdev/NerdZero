@@ -1,12 +1,20 @@
 import json
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
+
 d = {}
-for line in open("eval_g30_pop16_all120_final.jsonl"):
+for line in open("results/eval_g30_pop16_all120_final.jsonl"):
     r = json.loads(line)
     d[(r["genome"], r["task"])] = r["acc"]
 
 g15 = {}
-for line in open("eval_all120_grid30.jsonl"):
+for line in open("results/eval_all120_grid30.jsonl"):
     r = json.loads(line)
     if r["genome"] == "grid15-winner":
         g15[r["task"]] = r["acc"]

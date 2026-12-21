@@ -7,6 +7,13 @@ import pickle
 
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 from diag_adam_budget_grid30 import adapt_curve  # reuse the single-pass curve
 
@@ -32,7 +39,7 @@ def main():
     pc = T.build_param_coords(template, cfg.substrate_dim, torch.device("cpu"),
                               schema="layer")
     neat_cfg = T.build_neat_config(cfg)
-    genome = pickle.load(open("cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
+    genome = pickle.load(open("genomes/cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
     cppn = T.create_torch_cppn(genome=genome, config=neat_cfg,
                                leaf_names=[f"c{i}" for i in range(pc.dim)],
                                node_names=["w"])

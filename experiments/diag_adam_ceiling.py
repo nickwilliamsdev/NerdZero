@@ -30,6 +30,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 import eval_set13_300steps as E
 
@@ -113,8 +120,8 @@ def main():
     pop = T.neat.Population(neat_cfg)
     random_g = list(pop.population.values())[0]
     genomes = [
-        ("pop16-e12-s0 (best)", "sweep_lr10_e12_pop16_s0.pkl"),
-        ("gated96 pop4 e300", "cppn_arc_gated96_pop4_e300.pkl"),
+        ("pop16-e12-s0 (best)", "genomes/sweep_lr10_e12_pop16_s0.pkl"),
+        ("gated96 pop4 e300", "genomes/cppn_arc_gated96_pop4_e300.pkl"),
         ("random", None),
     ]
     loaded = {}

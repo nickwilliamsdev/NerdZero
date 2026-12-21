@@ -27,6 +27,13 @@ import pickle
 import numpy as np
 import torch
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 
@@ -127,9 +134,9 @@ def main():
     random_g = list(pop.population.values())[0]
     genomes = [
         # (label, pkl, fallback, [arms])
-        ("grid15 adam-winner", "cppn_arc_adam100_pop16_e12_s0.pkl",
+        ("grid15 adam-winner", "genomes/cppn_arc_adam100_pop16_e12_s0.pkl",
          random_g, arms),
-        ("old best grid15", "sweep_lr10_e12_pop16_s0.pkl", random_g, arms),
+        ("old best grid15", "genomes/sweep_lr10_e12_pop16_s0.pkl", random_g, arms),
         ("random", None, random_g, arms),
     ]
     import time

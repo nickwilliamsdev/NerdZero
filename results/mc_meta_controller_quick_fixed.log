@@ -1,0 +1,25 @@
+MC meta-controller: 4 arms, 1 rounds, grid 30, device cpu
+task ladder: [4]
+
+--- round 1/1: 4 arms x 4 tasks
+    L2_d48_h4              0.5706  (1780s)
+    L3_d48_h4              0.6138  (2403s)
+    L2_d96_h4              0.6138  (2664s)
+    L2_d48_h4_noES         0.6128  (1238s)
+    -> keep ['L3_d48_h4', 'L2_d96_h4']
+
+=== final ranking ===
+  0.6138  L3_d48_h4
+  0.6138  L2_d96_h4
+  0.6128  L2_d48_h4_noES
+  0.5706  L2_d48_h4
+
+=== per-knob marginal means (over arms scored) ===
+  attn_layers    2:0.5991  3:0.6138   spread=0.0147
+  attn_dim       48:0.5991  96:0.6138   spread=0.0147
+  attn_heads     4:0.6028   spread=0.0000
+  residual_mix   True:0.6028   spread=0.0000
+  es_encode      False:0.6128  True:0.5994   spread=0.0134
+
+verdict: knob spreads ['0.0147', '0.0147', '0.0000']
+  -> all spreads < 0.02: architecture knobs are within the task-draw noise band at this budget. A learned controller would be fitting noise; spend the budget on the in-context optimizer / task signal instead.

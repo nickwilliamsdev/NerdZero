@@ -17,6 +17,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 GRID = 30
@@ -90,7 +97,7 @@ def main():
     device = cfg.resolve_device()
     pop = T.neat.Population(neat_cfg)
     random_g = list(pop.population.values())[0]
-    best_g = pickle.load(open("cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
+    best_g = pickle.load(open("genomes/cppn_arc_adam100_pop16_e12_s0.pkl", "rb"))
 
     print("scoring grid-15 adam-winner on grid-30 tasks (10/20/50/100/300-step Adam)...")
     b = score(best_g, eps, pc, neat_cfg, cfg, device, 300)

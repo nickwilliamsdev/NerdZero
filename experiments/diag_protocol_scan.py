@@ -10,6 +10,13 @@ Known: unclipped lr0.05 -> 0.7492; clipped lr0.05 -> 0.6015.
 """
 import numpy as np
 
+# --- path bootstrap: this script lives in experiments/ but imports the
+# --- repo-root pipeline and references root-relative data folders.
+import os as _os, sys as _sys
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _ROOT)
+_os.chdir(_ROOT)
+
 import train_cppn_arc as T
 
 _SGD_ADAPT_ORIG = T.sgd_adapt  # clipped (current code)
@@ -36,7 +43,7 @@ def sgd_adapt_noclip(phen, ep, steps, lr, device):
 
 
 def run_variant(label, lr, noclip):
-    E.RUNS = [(label, "sweep_ctrl_delta48_e6.pkl", lr)]
+    E.RUNS = [(label, "genomes/sweep_ctrl_delta48_e6.pkl", lr)]
     T.sgd_adapt = sgd_adapt_noclip if noclip else _SGD_ADAPT_ORIG
     out = {}
     # call main but capture prints: simplest is to run and read the

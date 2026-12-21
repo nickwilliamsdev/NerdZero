@@ -1,0 +1,1480 @@
+Using device: cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+Phenotype: gated  |  params: 69146  (channels=8, attn_dim=48, S=30, out=10)
+Substrate: dim=5  schema=layer (auto, 6 layer types)  mode=dynamic (task stats)  radius=0.25
+Eligible ARC tasks: 1000  |  pop=16  cppn_hidden=144  device=cuda
+
+ ****** Running generation 0 ****** 
+
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:583: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[gen 1] sgd_task=1c56ad9f eval=['6fa7a44f', 'ea786f4a', '7e576d6e', 'e5062a87', 'a8d7556c', '25c199f5', 'e41c6fd3', '1f876c06', '22425bda', 'baf41dbf', 'f8f52ecc', '1190bc91'] best=0.8532 mean=0.6973 (11365.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.69732 stdev: 0.11595
+Best fitness: 0.85318 - size: (145, 869) - species 1 - id 10
+Average adjusted fitness: 0.209
+Mean genetic distance 2.889, standard deviation 1.689
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    0    16      0.853    0.209     0
+Total extinctions: 0
+Generation time: 11365.338 sec
+
+ ****** Running generation 1 ****** 
+
+[gen 2] sgd_task=5ecac7f7 eval=['11852cab', 'ea9794b1', '9bebae7a', '7039b2d7', 'fe45cba4', '55059096', '05a7bcf2', 'd511f180', '5623160b', 'a09f6c25', '29700607', '6aa20dc0'] best=0.9700 mean=0.8262 (9186.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.82625 stdev: 0.11459
+Best fitness: 0.96997 - size: (145, 862) - species 1 - id 24
+Average adjusted fitness: 0.281
+Mean genetic distance 2.165, standard deviation 1.860
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    1    16      0.970    0.281     0
+Total extinctions: 0
+Generation time: 9186.454 sec (10275.896 average)
+
+ ****** Running generation 2 ****** 
+
+[gen 3] sgd_task=2dd70a9a eval=['673ef223', 'd364b489', '2de01db2', 'a3325580', '00d62c1b', '342ae2ed', 'b9630600', '47c1f68c', 'b6afb2da', '762cd429', '8886d717', 'd749d46f'] best=0.9405 mean=0.7883 (8910.4s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.78829 stdev: 0.12986
+Best fitness: 0.94053 - size: (145, 862) - species 1 - id 24
+Average adjusted fitness: 0.268
+Mean genetic distance 0.690, standard deviation 1.264
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    2    16      0.941    0.268     1
+Total extinctions: 0
+Generation time: 8910.570 sec (9820.787 average)
+
+ ****** Running generation 3 ****** 
+
+[gen 4] sgd_task=0becf7df eval=['d406998b', 'ad3b40cf', '6c434453', '14b8e18c', '017c7c7b', 'c97c0139', '69889d6e', '7bb29440', '93b581b8', '4522001f', '7039b2d7', '878187ab'] best=0.9686 mean=0.8545 (6531.6s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.85445 stdev: 0.10301
+Best fitness: 0.96863 - size: (145, 862) - species 1 - id 24
+Average adjusted fitness: 0.264
+Mean genetic distance 1.426, standard deviation 1.758
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    3    16      0.969    0.264     2
+Total extinctions: 0
+Generation time: 6531.764 sec (8998.532 average)
+
+ ****** Running generation 4 ****** 
+
+[gen 5] sgd_task=5bd6f4ac eval=['b0f4d537', '34cfa167', 'a2fd1cf0', '54dc2872', '256b0a75', '5587a8d0', 'b7cb93ac', '2753e76c', 'c62e2108', '770cc55f', '516b51b7', 'd753a70b'] best=0.9696 mean=0.8708 (8173.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.87079 stdev: 0.08166
+Best fitness: 0.96955 - size: (146, 853) - species 1 - id 65
+Average adjusted fitness: 0.265
+Mean genetic distance 0.714, standard deviation 1.254
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    4    16      0.970    0.265     3
+Total extinctions: 0
+Generation time: 8173.186 sec (8833.462 average)
+
+ ****** Running generation 5 ****** 
+
+[gen 6] sgd_task=99b1bc43 eval=['74dd1130', 'ad38a9d0', '3ad05f52', '1cf80156', '642d658d', 'd017b73f', 'a09f6c25', '6c434453', 'c64f1187', '60d73be6', 'bdad9b1f', 'b15fca0b'] best=0.9789 mean=0.7964 (7994.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.79639 stdev: 0.16109
+Best fitness: 0.97893 - size: (146, 849) - species 1 - id 73
+Average adjusted fitness: 0.338
+Mean genetic distance 0.301, standard deviation 0.055
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    5    16      0.979    0.338     0
+Total extinctions: 0
+Generation time: 7994.524 sec (8693.639 average)
+
+ ****** Running generation 6 ****** 
+
+[gen 7] sgd_task=c35c1b4c eval=['80214e03', '99b1bc43', 'ba97ae07', 'e760a62e', 'c658a4bd', '4938f0c2', '5a5a2103', 'a1570a43', 'e681b708', 'c9f8e694', 'b0f4d537', 'de1cd16c'] best=0.9901 mean=0.8154 (11947.2s)
+    tasks solved (acc>0.99): 1/16
+Population's average fitness: 0.81541 stdev: 0.16021
+Best fitness: 0.99008 - size: (146, 853) - species 1 - id 65
+Average adjusted fitness: 0.314
+Mean genetic distance 0.337, standard deviation 0.063
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    6    16      0.990    0.314     0
+Total extinctions: 0
+Generation time: 11947.389 sec (9158.461 average)
+
+ ****** Running generation 7 ****** 
+
+[gen 8] sgd_task=af902bf9 eval=['73182012', '2bee17df', '3a301edc', 'cf5fd0ad', '48634b99', '538b439f', 'e9614598', '50c07299', '1efba499', '5623160b', 'c6141b15', '1190bc91'] best=0.9378 mean=0.8671 (8255.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.86706 stdev: 0.07128
+Best fitness: 0.93784 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.230
+Mean genetic distance 0.270, standard deviation 0.074
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    7    16      0.938    0.230     1
+Total extinctions: 0
+Generation time: 8255.166 sec (9045.549 average)
+
+ ****** Running generation 8 ****** 
+
+[gen 9] sgd_task=0a938d79 eval=['ea32f347', 'ff2825db', 'fcb5c309', 'cce03e0d', '281123b4', 'ff28f65a', '18447a8d', '54dc2872', '292dd178', '7f4411dc', '963f59bc', 'a57f2f04'] best=0.9987 mean=0.8624 (7231.2s)
+    tasks solved (acc>0.99): 2/16
+Population's average fitness: 0.86238 stdev: 0.13502
+Best fitness: 0.99865 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.446
+Mean genetic distance 0.312, standard deviation 0.052
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    8    16      0.999    0.446     0
+Total extinctions: 0
+Generation time: 7231.492 sec (8843.987 average)
+
+ ****** Running generation 9 ****** 
+
+[gen 10] sgd_task=484b58aa eval=['d19f7514', '09629e4f', '97c75046', '444801d8', '5117e062', 'bbc9ae5d', '12997ef3', '712bf12e', '7b7f7511', 'c9f8e694', 'e619ca6e', '84db8fc4'] best=0.9866 mean=0.8672 (11844.1s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.86721 stdev: 0.09490
+Best fitness: 0.98660 - size: (146, 836) - species 1 - id 122
+Average adjusted fitness: 0.209
+Mean genetic distance 0.328, standard deviation 0.089
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1    9    16      0.987    0.209     1
+Total extinctions: 0
+Generation time: 11844.250 sec (9144.013 average)
+
+ ****** Running generation 10 ****** 
+
+[gen 11] sgd_task=10fcaaa3 eval=['2204b7a8', '456873bc', 'e133d23d', '178fcbfb', '08ed6ac7', '1c02dbbe', '15660dd6', 'aee291af', 'a87f7484', '917bccba', '6d58a25d', '759f3fd3'] best=0.9936 mean=0.8334 (7657.2s)
+    tasks solved (acc>0.99): 1/16
+Population's average fitness: 0.83337 stdev: 0.18294
+Best fitness: 0.99358 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.602
+Mean genetic distance 0.305, standard deviation 0.095
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   10    16      0.994    0.602     2
+Total extinctions: 0
+Generation time: 7657.370 sec (8773.216 average)
+
+ ****** Running generation 11 ****** 
+
+[gen 12] sgd_task=673ef223 eval=['27f8ce4f', '423a55dc', '69889d6e', 'd931c21c', '3bd67248', '2dee498d', 'c4d1a9ae', '0c9aba6e', 'fbf15a0b', 'b775ac94', '758abdf0', '6fa7a44f'] best=0.9815 mean=0.8936 (8437.4s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.89362 stdev: 0.10140
+Best fitness: 0.98150 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.347
+Mean genetic distance 0.297, standard deviation 0.090
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   11    16      0.981    0.347     3
+Total extinctions: 0
+Generation time: 8437.548 sec (8698.326 average)
+
+ ****** Running generation 12 ****** 
+
+[gen 13] sgd_task=e734a0e8 eval=['505fff84', '673ef223', '7953d61e', 'e7639916', '7e02026e', '5587a8d0', '794b24be', '20fb2937', '11dc524f', '64a7c07e', 'b60334d2', '5614dbcf'] best=0.9529 mean=0.8240 (9795.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.82404 stdev: 0.09431
+Best fitness: 0.95286 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.238
+Mean genetic distance 0.272, standard deviation 0.092
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   12    16      0.953    0.238     4
+Total extinctions: 0
+Generation time: 9795.681 sec (8786.837 average)
+
+ ****** Running generation 13 ****** 
+
+[gen 14] sgd_task=070dd51e eval=['6fa7a44f', '1d398264', '846bdb03', '4b6b68e5', '7d18a6fb', 'edcc2ff0', 'aab50785', '278e5215', 'e48d4e1a', 'afe3afe9', '98c475bf', 'e6de6e8f'] best=0.9966 mean=0.7709 (14813.6s)
+    tasks solved (acc>0.99): 1/16
+Population's average fitness: 0.77095 stdev: 0.16703
+Best fitness: 0.99657 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.323
+Mean genetic distance 0.282, standard deviation 0.063
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   13    16      0.997    0.323     5
+Total extinctions: 0
+Generation time: 14813.854 sec (9615.046 average)
+
+ ****** Running generation 14 ****** 
+
+[gen 15] sgd_task=0a1d4ef5 eval=['2ccd9fef', '8b28cd80', '4612dd53', '34cfa167', '5af49b42', '23b5c85d', 'f18ec8cc', 'b1986d4b', 'a096bf4d', '8731374e', 'b745798f', '6150a2bd'] best=0.9869 mean=0.8819 (14755.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.88191 stdev: 0.11745
+Best fitness: 0.98693 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.381
+Mean genetic distance 0.327, standard deviation 0.077
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   14    16      0.987    0.381     6
+Total extinctions: 0
+Generation time: 14755.253 sec (10273.253 average)
+
+ ****** Running generation 15 ****** 
+
+[gen 16] sgd_task=99b1bc43 eval=['363442ee', '332efdb3', '652646ff', 'fafffa47', '9b4c17c4', '1190e5a7', '5b526a93', 'a740d043', 'c3202e5a', '8be77c9e', 'ded97339', '319f2597'] best=0.9331 mean=0.7758 (9145.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.77580 stdev: 0.20677
+Best fitness: 0.93315 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.517
+Mean genetic distance 0.341, standard deviation 0.099
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   15    16      0.933    0.517     7
+Total extinctions: 0
+Generation time: 9145.667 sec (10388.367 average)
+
+ ****** Running generation 16 ****** 
+
+[gen 17] sgd_task=2f767503 eval=['103eff5b', 'd749d46f', '15660dd6', 'e21d9049', 'beb8660c', '668eec9a', '228f6490', 'ac2e8ecf', '36d67576', '44d8ac46', 'e619ca6e', 'bda2d7a6'] best=0.9696 mean=0.8105 (8111.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.81047 stdev: 0.10185
+Best fitness: 0.96956 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.172
+Mean genetic distance 0.293, standard deviation 0.084
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   16    16      0.970    0.172     8
+Total extinctions: 0
+Generation time: 8111.517 sec (10004.780 average)
+
+ ****** Running generation 17 ****** 
+
+[gen 18] sgd_task=44d8ac46 eval=['f3e14006', '32e9702f', 'aee291af', 'a59b95c0', '12eac192', '52fd389e', 'fd02da9e', 'e74e1818', '22425bda', '2b01abd0', '09c534e7', '6fa7a44f'] best=0.9940 mean=0.7889 (8331.5s)
+    tasks solved (acc>0.99): 1/16
+Population's average fitness: 0.78888 stdev: 0.20102
+Best fitness: 0.99403 - size: (145, 815) - species 1 - id 248
+Average adjusted fitness: 0.407
+Mean genetic distance 0.288, standard deviation 0.073
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   17    16      0.994    0.407     9
+Total extinctions: 0
+Generation time: 8331.674 sec (10012.431 average)
+
+ ****** Running generation 18 ****** 
+
+[gen 19] sgd_task=6d75e8bb eval=['ba97ae07', 'd5d6de2d', 'ed74f2f2', '62ab2642', 'fd02da9e', '689c358e', '3ac3eb23', 'fd096ab6', '84f2aca1', '20818e16', '705a3229', 'e5c44e8f'] best=0.9957 mean=0.8870 (6841.4s)
+    tasks solved (acc>0.99): 2/16
+Population's average fitness: 0.88704 stdev: 0.05732
+Best fitness: 0.99567 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.102
+Mean genetic distance 0.294, standard deviation 0.078
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   18    16      0.996    0.102    10
+Total extinctions: 0
+Generation time: 6841.647 sec (9973.446 average)
+
+ ****** Running generation 19 ****** 
+
+[gen 20] sgd_task=cf98881b eval=['55059096', '25c199f5', '52df9849', '941d9a10', '42918530', '575b1a71', 'c8b7cc0f', 'ce039d91', '794b24be', 'd47aa2ff', '9edfc990', 'd631b094'] best=0.9797 mean=0.8680 (7305.6s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.86795 stdev: 0.12419
+Best fitness: 0.97972 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.301
+Mean genetic distance 0.289, standard deviation 0.070
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   19    16      0.980    0.301    11
+Total extinctions: 0
+Generation time: 7305.831 sec (9519.604 average)
+
+ ****** Running generation 20 ****** 
+
+[gen 21] sgd_task=673ef223 eval=['4c4377d9', '6b9890af', '85c4e7cd', 'f823c43c', 'ecdecbb3', 'de1cd16c', '6430c8c4', 'd23f8c26', '44d8ac46', '7e2bad24', '7d18a6fb', '36d67576'] best=0.9980 mean=0.8635 (7535.0s)
+    tasks solved (acc>0.99): 2/16
+Population's average fitness: 0.86355 stdev: 0.13590
+Best fitness: 0.99805 - size: (145, 815) - species 1 - id 248
+Average adjusted fitness: 0.317
+Mean genetic distance 0.303, standard deviation 0.082
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   20    16      0.998    0.317    12
+Total extinctions: 0
+Generation time: 7535.160 sec (9507.383 average)
+
+ ****** Running generation 21 ****** 
+
+[gen 22] sgd_task=b775ac94 eval=['d282b262', '8a004b2b', '1e81d6f9', '6455b5f5', 'ef135b50', '692cd3b6', '981add89', '494ef9d7', '6165ea8f', '97c75046', 'd10ecb37', '94f9d214'] best=0.9865 mean=0.9078 (8544.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.90782 stdev: 0.06239
+Best fitness: 0.98651 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.172
+Mean genetic distance 0.289, standard deviation 0.078
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   21    16      0.987    0.172    13
+Total extinctions: 0
+Generation time: 8544.190 sec (9518.047 average)
+
+ ****** Running generation 22 ****** 
+
+[gen 23] sgd_task=182e5d0f eval=['9841fdad', 'd8c310e9', 'bd5af378', '103eff5b', 'b7955b3c', '855e0971', '17829a00', '4a1cacc2', 'e760a62e', '1e32b0e9', '05f2a901', 'fea12743'] best=0.9793 mean=0.8517 (8313.6s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.85165 stdev: 0.10674
+Best fitness: 0.97927 - size: (145, 841) - species 1 - id 111
+Average adjusted fitness: 0.211
+Mean genetic distance 0.292, standard deviation 0.085
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   22    16      0.979    0.211    14
+Total extinctions: 0
+Generation time: 8313.839 sec (9369.863 average)
+
+ ****** Running generation 23 ****** 
+
+[gen 24] sgd_task=0bb8deee eval=['5ecac7f7', '9473c6fb', '15696249', 'e4888269', '0d87d2a6', '8dae5dfc', '31d5ba1a', '396d80d7', 'a1aa0c1e', 'af726779', '3f23242b', '2753e76c'] best=0.9836 mean=0.8854 (8604.0s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.88539 stdev: 0.09723
+Best fitness: 0.98360 - size: (145, 815) - species 1 - id 248
+Average adjusted fitness: 0.325
+Mean genetic distance 0.307, standard deviation 0.071
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   23    16      0.984    0.325    15
+Total extinctions: 0
+Generation time: 8604.313 sec (8748.909 average)
+
+ ****** Running generation 24 ****** 
+
+[gen 25] sgd_task=5ecac7f7 eval=['2a5f8217', '9caf5b84', '6f8cd79b', '8eb1be9a', '2a28add5', '681b3aeb', '3345333e', 'f5aa3634', 'fcc82909', '18286ef8', '3befdf3e', 'bcb3040b'] best=0.9783 mean=0.8567 (6043.6s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.85673 stdev: 0.13141
+Best fitness: 0.97831 - size: (145, 812) - species 1 - id 349
+Average adjusted fitness: 0.308
+Mean genetic distance 0.367, standard deviation 0.046
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   24    16      0.978    0.308    16
+Total extinctions: 0
+Generation time: 6043.771 sec (7877.761 average)
+
+ ****** Running generation 25 ****** 
+
+[gen 26] sgd_task=776ffc46 eval=['230f2e48', 'e7dd8335', '5b6cbef5', 'b1948b0a', '5bd6f4ac', '50c07299', 'b7249182', 'cdecee7f', '81c0276b', '623ea044', '2f767503', 'ce039d91'] best=0.9828 mean=0.8383 (7922.9s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.83833 stdev: 0.13919
+Best fitness: 0.98275 - size: (146, 793) - species 1 - id 364
+Average adjusted fitness: 0.331
+Mean genetic distance 0.369, standard deviation 0.095
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   25    16      0.983    0.331    17
+Total extinctions: 0
+Generation time: 7923.135 sec (7755.508 average)
+
+ ****** Running generation 26 ****** 
+
+[gen 27] sgd_task=3ee1011a eval=['902510d5', '4c4377d9', 'c4d1a9ae', '20981f0e', '543a7ed5', 'cd3c21df', 'e40b9e2f', '85b81ff1', '891232d6', 'b1fc8b8e', 'cf133acc', 'b94a9452'] best=0.9809 mean=0.8574 (8117.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.85736 stdev: 0.10807
+Best fitness: 0.98095 - size: (145, 812) - species 1 - id 349
+Average adjusted fitness: 0.304
+Mean genetic distance 0.348, standard deviation 0.109
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   26    16      0.981    0.304    18
+Total extinctions: 0
+Generation time: 8117.693 sec (7756.125 average)
+
+ ****** Running generation 27 ****** 
+
+[gen 28] sgd_task=27a77e38 eval=['c4d1a9ae', 'e4888269', 'e84fef15', '97999447', 'b5bb5719', '9968a131', 'e21d9049', '0d3d703e', '963f59bc', 'c6e1b8da', '332202d5', '94f9d214'] best=0.9846 mean=0.8322 (7154.5s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.83219 stdev: 0.12174
+Best fitness: 0.98458 - size: (145, 812) - species 1 - id 349
+Average adjusted fitness: 0.236
+Mean genetic distance 0.306, standard deviation 0.095
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   27    16      0.985    0.236    19
+Total extinctions: 0
+Generation time: 7154.717 sec (7638.430 average)
+
+ ****** Running generation 28 ****** 
+
+[gen 29] sgd_task=140c817e eval=['652646ff', 'a644e277', '50c07299', 'b1948b0a', '28bf18c6', '6cf79266', '5623160b', '444801d8', '66f2d22f', '15663ba9', '68b67ca3', '68bc2e87'] best=0.9715 mean=0.7588 (7316.3s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.75879 stdev: 0.21102
+Best fitness: 0.97148 - size: (145, 812) - species 1 - id 349
+Average adjusted fitness: 0.390
+Mean genetic distance 0.354, standard deviation 0.110
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   28    16      0.971    0.390    20
+Total extinctions: 0
+Generation time: 7316.483 sec (7685.913 average)
+
+ ****** Running generation 29 ****** 
+
+[gen 30] sgd_task=8dab14c2 eval=['9720b24f', 'ec883f72', '98cf29f8', '7039b2d7', '2a5f8217', '3f23242b', '8d510a79', '4522001f', '7c8af763', '5c0a986e', '689c358e', '06df4c85'] best=0.9892 mean=0.8649 (7589.1s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.86489 stdev: 0.12082
+Best fitness: 0.98920 - size: (145, 812) - species 1 - id 349
+Average adjusted fitness: 0.325
+Mean genetic distance 0.357, standard deviation 0.113
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   29    16      0.989    0.325    21
+Total extinctions: 0
+Generation time: 7589.269 sec (7714.257 average)
+
+Best individual in generation 29 meets fitness threshold - complexity: (145, 812)
+
+=== Done ===
+Winner fitness: 0.9892014811436335
+Winner genome:
+Key: 349
+Fitness: 0.9892014811436335
+Nodes:
+	0 DefaultNodeGene(key=0, bias=0.45246713650964476, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1297 DefaultNodeGene(key=1297, bias=0.6512977299736538, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1298 DefaultNodeGene(key=1298, bias=0.7741487429539323, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1299 DefaultNodeGene(key=1299, bias=-0.5919937399551574, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1300 DefaultNodeGene(key=1300, bias=2.589771399602676, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1301 DefaultNodeGene(key=1301, bias=-1.3151172851236428, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1302 DefaultNodeGene(key=1302, bias=-1.201055464189131, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1303 DefaultNodeGene(key=1303, bias=1.1055930891516512, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1304 DefaultNodeGene(key=1304, bias=0.3880754887068639, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1305 DefaultNodeGene(key=1305, bias=3.1867431441165395, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1306 DefaultNodeGene(key=1306, bias=-0.7443668333265607, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1307 DefaultNodeGene(key=1307, bias=-0.22148569427351256, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1308 DefaultNodeGene(key=1308, bias=-0.12819401262354999, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1309 DefaultNodeGene(key=1309, bias=-0.18205497605221233, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1310 DefaultNodeGene(key=1310, bias=1.3878472918082334, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1311 DefaultNodeGene(key=1311, bias=-1.7060302363124165, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1312 DefaultNodeGene(key=1312, bias=1.5496052407350451, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1313 DefaultNodeGene(key=1313, bias=0.7059614651270336, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1314 DefaultNodeGene(key=1314, bias=-0.130470038446114, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1315 DefaultNodeGene(key=1315, bias=-1.3947727140116588, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1316 DefaultNodeGene(key=1316, bias=0.07980579310459668, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1317 DefaultNodeGene(key=1317, bias=-0.07721065611427358, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1318 DefaultNodeGene(key=1318, bias=0.2792800195380261, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1319 DefaultNodeGene(key=1319, bias=1.734201320067387, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1320 DefaultNodeGene(key=1320, bias=0.44439262617219566, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1321 DefaultNodeGene(key=1321, bias=-0.48696468174600993, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1322 DefaultNodeGene(key=1322, bias=1.7840177128216452, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1323 DefaultNodeGene(key=1323, bias=0.10329485142119013, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1324 DefaultNodeGene(key=1324, bias=-1.8921930884256153, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1325 DefaultNodeGene(key=1325, bias=-0.5798597647934117, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1327 DefaultNodeGene(key=1327, bias=0.15134675932005562, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1328 DefaultNodeGene(key=1328, bias=-0.21566690624537974, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1329 DefaultNodeGene(key=1329, bias=0.8612052359037812, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1330 DefaultNodeGene(key=1330, bias=0.9917002042376439, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1331 DefaultNodeGene(key=1331, bias=1.1358988772455323, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1332 DefaultNodeGene(key=1332, bias=0.8442783038965895, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1333 DefaultNodeGene(key=1333, bias=0.03592684289461312, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1334 DefaultNodeGene(key=1334, bias=0.34090881137076395, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1335 DefaultNodeGene(key=1335, bias=-0.12088547094066526, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1336 DefaultNodeGene(key=1336, bias=1.5220616294639204, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1337 DefaultNodeGene(key=1337, bias=-0.7827487484183033, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1338 DefaultNodeGene(key=1338, bias=-1.0128297770209003, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1339 DefaultNodeGene(key=1339, bias=-1.5081762999043713, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1340 DefaultNodeGene(key=1340, bias=-0.19282439678875007, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1341 DefaultNodeGene(key=1341, bias=1.0303159578536547, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1342 DefaultNodeGene(key=1342, bias=-0.48727415203036645, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1343 DefaultNodeGene(key=1343, bias=-0.23202410040001076, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1344 DefaultNodeGene(key=1344, bias=-2.2357246462286358, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1345 DefaultNodeGene(key=1345, bias=-1.17359960265274, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1346 DefaultNodeGene(key=1346, bias=-2.136058276271414, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1347 DefaultNodeGene(key=1347, bias=3.1138022595766772, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1348 DefaultNodeGene(key=1348, bias=-0.06812715247807641, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1349 DefaultNodeGene(key=1349, bias=-1.1850068091991646, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1350 DefaultNodeGene(key=1350, bias=0.3017711623144676, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1351 DefaultNodeGene(key=1351, bias=-1.6262923088404135, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1352 DefaultNodeGene(key=1352, bias=0.021652547631450636, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1353 DefaultNodeGene(key=1353, bias=-0.68822149904623, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1354 DefaultNodeGene(key=1354, bias=-1.8626560905305976, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1355 DefaultNodeGene(key=1355, bias=-1.1480707761226818, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1356 DefaultNodeGene(key=1356, bias=1.185018687087342, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1357 DefaultNodeGene(key=1357, bias=1.2288163218714607, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1358 DefaultNodeGene(key=1358, bias=0.0027666602166328755, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1359 DefaultNodeGene(key=1359, bias=2.1980960479282263, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1360 DefaultNodeGene(key=1360, bias=-0.6225741793339037, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1361 DefaultNodeGene(key=1361, bias=0.031029113170139677, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1362 DefaultNodeGene(key=1362, bias=0.3311300926282427, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1363 DefaultNodeGene(key=1363, bias=-1.4946652267392952, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1364 DefaultNodeGene(key=1364, bias=-1.4192339466986077, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1365 DefaultNodeGene(key=1365, bias=-0.564037028700864, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1366 DefaultNodeGene(key=1366, bias=-0.21890772219457966, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1367 DefaultNodeGene(key=1367, bias=-0.08046920769672508, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1368 DefaultNodeGene(key=1368, bias=0.44260348902675517, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1369 DefaultNodeGene(key=1369, bias=0.03486263335701262, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1370 DefaultNodeGene(key=1370, bias=0.31980836859063366, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1371 DefaultNodeGene(key=1371, bias=0.5452876420293615, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1372 DefaultNodeGene(key=1372, bias=0.008082908557795213, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1373 DefaultNodeGene(key=1373, bias=0.15707119892710344, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1374 DefaultNodeGene(key=1374, bias=-2.120095298172183, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1375 DefaultNodeGene(key=1375, bias=0.16722663487880085, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1376 DefaultNodeGene(key=1376, bias=-0.8231717327543249, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1377 DefaultNodeGene(key=1377, bias=-0.2158348712185284, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1378 DefaultNodeGene(key=1378, bias=0.4832956627315141, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1379 DefaultNodeGene(key=1379, bias=0.2003149156643499, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1380 DefaultNodeGene(key=1380, bias=2.1797279471433706, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1381 DefaultNodeGene(key=1381, bias=0.8030445956294386, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1382 DefaultNodeGene(key=1382, bias=-0.5436301773024338, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1383 DefaultNodeGene(key=1383, bias=0.19660548467072203, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1384 DefaultNodeGene(key=1384, bias=-0.5489057831009785, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1385 DefaultNodeGene(key=1385, bias=-0.37705037505324424, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1386 DefaultNodeGene(key=1386, bias=-1.8096376695335903, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1387 DefaultNodeGene(key=1387, bias=2.574886654956227, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1388 DefaultNodeGene(key=1388, bias=0.8452693065130933, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1389 DefaultNodeGene(key=1389, bias=-1.112915893356731, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1390 DefaultNodeGene(key=1390, bias=-1.763632416925586, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1391 DefaultNodeGene(key=1391, bias=-0.16641394849292382, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1392 DefaultNodeGene(key=1392, bias=0.27394137575583744, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1393 DefaultNodeGene(key=1393, bias=0.46725171530822135, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1394 DefaultNodeGene(key=1394, bias=-0.38823472090990474, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1395 DefaultNodeGene(key=1395, bias=-1.6969484199252467, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1396 DefaultNodeGene(key=1396, bias=-0.043187837016491454, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1397 DefaultNodeGene(key=1397, bias=1.0399834061733255, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1398 DefaultNodeGene(key=1398, bias=-1.814929659751966, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1399 DefaultNodeGene(key=1399, bias=0.6078494287100047, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1400 DefaultNodeGene(key=1400, bias=-0.3387186276764912, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1401 DefaultNodeGene(key=1401, bias=-0.03532839090491192, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1402 DefaultNodeGene(key=1402, bias=-0.20509261221500175, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1403 DefaultNodeGene(key=1403, bias=0.8139141700504424, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1404 DefaultNodeGene(key=1404, bias=0.6024561852955064, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1405 DefaultNodeGene(key=1405, bias=-0.022938626880174506, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1406 DefaultNodeGene(key=1406, bias=2.3452353849882805, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1407 DefaultNodeGene(key=1407, bias=-0.8049070466698562, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1408 DefaultNodeGene(key=1408, bias=0.8352523135624983, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1409 DefaultNodeGene(key=1409, bias=0.4926483661997917, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1410 DefaultNodeGene(key=1410, bias=0.8145981096379032, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1411 DefaultNodeGene(key=1411, bias=1.358291446389277, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1412 DefaultNodeGene(key=1412, bias=0.4266712279375651, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1413 DefaultNodeGene(key=1413, bias=0.6817801772832119, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1414 DefaultNodeGene(key=1414, bias=0.16939728780994143, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1415 DefaultNodeGene(key=1415, bias=-0.970725021440705, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1416 DefaultNodeGene(key=1416, bias=-0.015844854458746477, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1417 DefaultNodeGene(key=1417, bias=-2.6825198623879367, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1418 DefaultNodeGene(key=1418, bias=-0.8559980580959581, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1419 DefaultNodeGene(key=1419, bias=-0.21304540068478767, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1420 DefaultNodeGene(key=1420, bias=-0.332711305998045, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1421 DefaultNodeGene(key=1421, bias=0.28461695786183633, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1422 DefaultNodeGene(key=1422, bias=3.2989675512273116, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1423 DefaultNodeGene(key=1423, bias=1.4137307546283222, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1424 DefaultNodeGene(key=1424, bias=-0.7197707627300571, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1425 DefaultNodeGene(key=1425, bias=0.024419706998405843, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1426 DefaultNodeGene(key=1426, bias=0.46538888786986676, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1427 DefaultNodeGene(key=1427, bias=0.8359293873191109, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1428 DefaultNodeGene(key=1428, bias=-1.6365599930751853, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1429 DefaultNodeGene(key=1429, bias=2.079585750028813, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1430 DefaultNodeGene(key=1430, bias=1.8611428294529722, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1431 DefaultNodeGene(key=1431, bias=1.5984880820574403, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1432 DefaultNodeGene(key=1432, bias=-0.10163850353676651, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1433 DefaultNodeGene(key=1433, bias=-1.7805601597327874, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1434 DefaultNodeGene(key=1434, bias=-0.039404604873608196, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1435 DefaultNodeGene(key=1435, bias=0.0627298008466648, response=1.0, activation=sigmoid, aggregation=sum, time_constant=1.0)
+	1436 DefaultNodeGene(key=1436, bias=-0.9811614590027637, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	1437 DefaultNodeGene(key=1437, bias=-0.8341143969895985, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1438 DefaultNodeGene(key=1438, bias=1.5521133813477304, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1439 DefaultNodeGene(key=1439, bias=-0.6605883125347977, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+	1440 DefaultNodeGene(key=1440, bias=-0.6666191528233723, response=1.0, activation=identity, aggregation=sum, time_constant=1.0)
+	2317 DefaultNodeGene(key=2317, bias=0.1619763731157123, response=1.0, activation=tanh, aggregation=sum, time_constant=1.0)
+Connections:
+	DefaultConnectionGene(key=(-5, 0), innovation=869, weight=-2.173161068034119, enabled=True)
+	DefaultConnectionGene(key=(-5, 1297), innovation=8358, weight=0.28285302456534067, enabled=True)
+	DefaultConnectionGene(key=(-5, 1298), innovation=8359, weight=-0.48888885251349873, enabled=True)
+	DefaultConnectionGene(key=(-5, 1299), innovation=8360, weight=0.6027750518196353, enabled=True)
+	DefaultConnectionGene(key=(-5, 1300), innovation=8361, weight=1.0769066935376486, enabled=True)
+	DefaultConnectionGene(key=(-5, 1301), innovation=8362, weight=-0.039579907698855554, enabled=True)
+	DefaultConnectionGene(key=(-5, 1302), innovation=8363, weight=-2.0294638557502473, enabled=True)
+	DefaultConnectionGene(key=(-5, 1303), innovation=8364, weight=0.13517235348191728, enabled=True)
+	DefaultConnectionGene(key=(-5, 1304), innovation=8365, weight=-1.5818241317670234, enabled=True)
+	DefaultConnectionGene(key=(-5, 1305), innovation=8366, weight=1.066938939742035, enabled=True)
+	DefaultConnectionGene(key=(-5, 1306), innovation=8367, weight=0.016564815652074617, enabled=True)
+	DefaultConnectionGene(key=(-5, 1307), innovation=8368, weight=-0.6694056537533161, enabled=True)
+	DefaultConnectionGene(key=(-5, 1308), innovation=8369, weight=-0.028147962512485858, enabled=True)
+	DefaultConnectionGene(key=(-5, 1309), innovation=8370, weight=-0.746095256934854, enabled=True)
+	DefaultConnectionGene(key=(-5, 1310), innovation=8371, weight=-0.4451201115722836, enabled=True)
+	DefaultConnectionGene(key=(-5, 1311), innovation=8372, weight=0.2581643102784539, enabled=True)
+	DefaultConnectionGene(key=(-5, 1312), innovation=8373, weight=-1.2659708524156799, enabled=False)
+	DefaultConnectionGene(key=(-5, 1313), innovation=8374, weight=-0.1751377831452647, enabled=True)
+	DefaultConnectionGene(key=(-5, 1314), innovation=8375, weight=0.6417804278828516, enabled=True)
+	DefaultConnectionGene(key=(-5, 1315), innovation=8376, weight=-0.425680677683081, enabled=True)
+	DefaultConnectionGene(key=(-5, 1316), innovation=8377, weight=2.298882186245777, enabled=True)
+	DefaultConnectionGene(key=(-5, 1317), innovation=8378, weight=-0.48932980717717867, enabled=False)
+	DefaultConnectionGene(key=(-5, 1318), innovation=8379, weight=0.17842734439215485, enabled=True)
+	DefaultConnectionGene(key=(-5, 1319), innovation=8380, weight=-1.0201335527618758, enabled=True)
+	DefaultConnectionGene(key=(-5, 1320), innovation=8381, weight=0.6727895845215928, enabled=False)
+	DefaultConnectionGene(key=(-5, 1321), innovation=8382, weight=0.3783767007233748, enabled=True)
+	DefaultConnectionGene(key=(-5, 1322), innovation=8383, weight=-1.3283379611225667, enabled=True)
+	DefaultConnectionGene(key=(-5, 1323), innovation=8384, weight=1.0752500284649138, enabled=True)
+	DefaultConnectionGene(key=(-5, 1324), innovation=8385, weight=0.38595180682708446, enabled=True)
+	DefaultConnectionGene(key=(-5, 1325), innovation=8386, weight=-3.2322850900479407, enabled=True)
+	DefaultConnectionGene(key=(-5, 1327), innovation=8388, weight=1.7789507088145398, enabled=True)
+	DefaultConnectionGene(key=(-5, 1328), innovation=8389, weight=-1.0534054729538571, enabled=True)
+	DefaultConnectionGene(key=(-5, 1329), innovation=8390, weight=-0.16544400802691417, enabled=True)
+	DefaultConnectionGene(key=(-5, 1330), innovation=8391, weight=0.40430789677724627, enabled=True)
+	DefaultConnectionGene(key=(-5, 1331), innovation=8392, weight=1.7609585872612377, enabled=True)
+	DefaultConnectionGene(key=(-5, 1332), innovation=8393, weight=1.235849233244128, enabled=True)
+	DefaultConnectionGene(key=(-5, 1333), innovation=8394, weight=0.23725025747207262, enabled=True)
+	DefaultConnectionGene(key=(-5, 1334), innovation=8395, weight=-2.5163583085732615, enabled=True)
+	DefaultConnectionGene(key=(-5, 1335), innovation=8396, weight=0.5184724527183607, enabled=True)
+	DefaultConnectionGene(key=(-5, 1336), innovation=8397, weight=-0.8770825833075709, enabled=True)
+	DefaultConnectionGene(key=(-5, 1337), innovation=8398, weight=0.03231356106711958, enabled=True)
+	DefaultConnectionGene(key=(-5, 1338), innovation=8399, weight=0.043571659839134136, enabled=True)
+	DefaultConnectionGene(key=(-5, 1339), innovation=8400, weight=0.14280576514888815, enabled=True)
+	DefaultConnectionGene(key=(-5, 1340), innovation=8401, weight=0.18507308537131076, enabled=True)
+	DefaultConnectionGene(key=(-5, 1341), innovation=8402, weight=0.04837515000124151, enabled=True)
+	DefaultConnectionGene(key=(-5, 1342), innovation=8403, weight=0.44839428070547627, enabled=True)
+	DefaultConnectionGene(key=(-5, 1343), innovation=8404, weight=0.26007454799223023, enabled=True)
+	DefaultConnectionGene(key=(-5, 1344), innovation=8405, weight=-0.22755800831776715, enabled=True)
+	DefaultConnectionGene(key=(-5, 1346), innovation=8407, weight=-0.19428637522835157, enabled=True)
+	DefaultConnectionGene(key=(-5, 1347), innovation=8408, weight=-0.3894028581726398, enabled=True)
+	DefaultConnectionGene(key=(-5, 1348), innovation=8409, weight=-1.2073805902575936, enabled=True)
+	DefaultConnectionGene(key=(-5, 1349), innovation=8410, weight=-0.1964322452227945, enabled=True)
+	DefaultConnectionGene(key=(-5, 1350), innovation=8411, weight=0.08522909858109043, enabled=True)
+	DefaultConnectionGene(key=(-5, 1351), innovation=8412, weight=-0.642780229320409, enabled=True)
+	DefaultConnectionGene(key=(-5, 1352), innovation=8413, weight=0.8218306201303295, enabled=True)
+	DefaultConnectionGene(key=(-5, 1353), innovation=8414, weight=-1.2307540693878845, enabled=True)
+	DefaultConnectionGene(key=(-5, 1354), innovation=8415, weight=0.06750528963839153, enabled=True)
+	DefaultConnectionGene(key=(-5, 1355), innovation=8416, weight=-0.04363080012682585, enabled=True)
+	DefaultConnectionGene(key=(-5, 1356), innovation=8417, weight=-0.6240314494723517, enabled=True)
+	DefaultConnectionGene(key=(-5, 1357), innovation=8418, weight=0.12072781232158203, enabled=True)
+	DefaultConnectionGene(key=(-5, 1358), innovation=8419, weight=0.26336061013574025, enabled=True)
+	DefaultConnectionGene(key=(-5, 1359), innovation=8420, weight=-1.3261744583045174, enabled=True)
+	DefaultConnectionGene(key=(-5, 1360), innovation=8421, weight=-0.14778240834700324, enabled=True)
+	DefaultConnectionGene(key=(-5, 1361), innovation=8422, weight=0.3003817040973505, enabled=True)
+	DefaultConnectionGene(key=(-5, 1362), innovation=8423, weight=1.7265153048537392, enabled=True)
+	DefaultConnectionGene(key=(-5, 1363), innovation=8424, weight=0.44759017671220275, enabled=True)
+	DefaultConnectionGene(key=(-5, 1364), innovation=8425, weight=0.9344527923304066, enabled=True)
+	DefaultConnectionGene(key=(-5, 1365), innovation=8426, weight=0.7175094551718095, enabled=True)
+	DefaultConnectionGene(key=(-5, 1366), innovation=8427, weight=-1.1645878204454054, enabled=True)
+	DefaultConnectionGene(key=(-5, 1367), innovation=8428, weight=-0.3626838505140507, enabled=True)
+	DefaultConnectionGene(key=(-5, 1368), innovation=8429, weight=-1.105932151293996, enabled=True)
+	DefaultConnectionGene(key=(-5, 1369), innovation=8430, weight=0.7365304364362338, enabled=True)
+	DefaultConnectionGene(key=(-5, 1370), innovation=8431, weight=1.7943607328084745, enabled=True)
+	DefaultConnectionGene(key=(-5, 1371), innovation=8432, weight=0.017788366784386556, enabled=True)
+	DefaultConnectionGene(key=(-5, 1372), innovation=8433, weight=-0.8511341928923258, enabled=True)
+	DefaultConnectionGene(key=(-5, 1373), innovation=8434, weight=0.21717700461319114, enabled=True)
+	DefaultConnectionGene(key=(-5, 1374), innovation=8435, weight=-1.063413820957852, enabled=True)
+	DefaultConnectionGene(key=(-5, 1375), innovation=8436, weight=0.6621225051566435, enabled=True)
+	DefaultConnectionGene(key=(-5, 1376), innovation=8437, weight=1.3228509009662206, enabled=True)
+	DefaultConnectionGene(key=(-5, 1377), innovation=8438, weight=-0.32718191471843283, enabled=True)
+	DefaultConnectionGene(key=(-5, 1378), innovation=8439, weight=1.3298030727871621, enabled=True)
+	DefaultConnectionGene(key=(-5, 1379), innovation=8440, weight=0.8162160726018524, enabled=True)
+	DefaultConnectionGene(key=(-5, 1380), innovation=8441, weight=0.53870514292248, enabled=True)
+	DefaultConnectionGene(key=(-5, 1381), innovation=8442, weight=0.49878149175396846, enabled=True)
+	DefaultConnectionGene(key=(-5, 1382), innovation=8443, weight=0.2642463395510715, enabled=True)
+	DefaultConnectionGene(key=(-5, 1383), innovation=8444, weight=1.6668696772739455, enabled=True)
+	DefaultConnectionGene(key=(-5, 1384), innovation=8445, weight=-2.7971928404822166, enabled=True)
+	DefaultConnectionGene(key=(-5, 1385), innovation=8446, weight=-1.19545881623894, enabled=True)
+	DefaultConnectionGene(key=(-5, 1386), innovation=8447, weight=-0.7223897629682683, enabled=True)
+	DefaultConnectionGene(key=(-5, 1387), innovation=8448, weight=-0.703078009660977, enabled=True)
+	DefaultConnectionGene(key=(-5, 1388), innovation=8449, weight=-0.7830024738594279, enabled=True)
+	DefaultConnectionGene(key=(-5, 1389), innovation=8450, weight=2.2332149238405377, enabled=True)
+	DefaultConnectionGene(key=(-5, 1390), innovation=8451, weight=-1.4046440491571568, enabled=True)
+	DefaultConnectionGene(key=(-5, 1391), innovation=8452, weight=1.3082043717517953, enabled=True)
+	DefaultConnectionGene(key=(-5, 1392), innovation=8453, weight=1.0430052648372792, enabled=True)
+	DefaultConnectionGene(key=(-5, 1393), innovation=8454, weight=0.6128608768771351, enabled=True)
+	DefaultConnectionGene(key=(-5, 1394), innovation=8455, weight=-0.8373830287518906, enabled=True)
+	DefaultConnectionGene(key=(-5, 1395), innovation=8456, weight=-1.0078880956022869, enabled=True)
+	DefaultConnectionGene(key=(-5, 1396), innovation=8457, weight=-0.595888818760115, enabled=True)
+	DefaultConnectionGene(key=(-5, 1397), innovation=8458, weight=-1.1514432931485765, enabled=True)
+	DefaultConnectionGene(key=(-5, 1398), innovation=8459, weight=0.029794048075996393, enabled=True)
+	DefaultConnectionGene(key=(-5, 1399), innovation=8460, weight=1.4309202446592755, enabled=True)
+	DefaultConnectionGene(key=(-5, 1400), innovation=8461, weight=-0.5979901453354523, enabled=True)
+	DefaultConnectionGene(key=(-5, 1401), innovation=8462, weight=1.1325514260083007, enabled=True)
+	DefaultConnectionGene(key=(-5, 1402), innovation=8463, weight=-1.6406667717603678, enabled=False)
+	DefaultConnectionGene(key=(-5, 1403), innovation=8464, weight=0.927713852527567, enabled=True)
+	DefaultConnectionGene(key=(-5, 1404), innovation=8465, weight=0.44846882454201337, enabled=True)
+	DefaultConnectionGene(key=(-5, 1405), innovation=8466, weight=-0.06048439718078319, enabled=True)
+	DefaultConnectionGene(key=(-5, 1406), innovation=8467, weight=-1.4008122039358397, enabled=True)
+	DefaultConnectionGene(key=(-5, 1407), innovation=8468, weight=-0.4870438936227953, enabled=True)
+	DefaultConnectionGene(key=(-5, 1408), innovation=8469, weight=0.8100704480192049, enabled=True)
+	DefaultConnectionGene(key=(-5, 1409), innovation=8470, weight=0.18169302161461168, enabled=True)
+	DefaultConnectionGene(key=(-5, 1410), innovation=8471, weight=-0.06593622439103053, enabled=True)
+	DefaultConnectionGene(key=(-5, 1411), innovation=8472, weight=-1.6053536245088589, enabled=True)
+	DefaultConnectionGene(key=(-5, 1412), innovation=8473, weight=-0.4123406888051804, enabled=True)
+	DefaultConnectionGene(key=(-5, 1413), innovation=8474, weight=0.8311012142116285, enabled=True)
+	DefaultConnectionGene(key=(-5, 1414), innovation=8475, weight=-1.8328065974379737, enabled=True)
+	DefaultConnectionGene(key=(-5, 1415), innovation=8476, weight=-1.7838580675499927e-05, enabled=True)
+	DefaultConnectionGene(key=(-5, 1416), innovation=8477, weight=-0.02482363014898059, enabled=True)
+	DefaultConnectionGene(key=(-5, 1417), innovation=8478, weight=-1.3944805235799982, enabled=True)
+	DefaultConnectionGene(key=(-5, 1418), innovation=8479, weight=-0.6130362256198365, enabled=True)
+	DefaultConnectionGene(key=(-5, 1419), innovation=8480, weight=-2.7376387475927357, enabled=True)
+	DefaultConnectionGene(key=(-5, 1420), innovation=8481, weight=-0.6569936243719104, enabled=True)
+	DefaultConnectionGene(key=(-5, 1421), innovation=8482, weight=-0.6639129592399615, enabled=True)
+	DefaultConnectionGene(key=(-5, 1422), innovation=8483, weight=-0.34098494791223233, enabled=True)
+	DefaultConnectionGene(key=(-5, 1423), innovation=8484, weight=1.6483390344315505, enabled=True)
+	DefaultConnectionGene(key=(-5, 1424), innovation=8485, weight=-2.134164532926147, enabled=True)
+	DefaultConnectionGene(key=(-5, 1425), innovation=8486, weight=-0.17074149777246395, enabled=True)
+	DefaultConnectionGene(key=(-5, 1426), innovation=8487, weight=-0.25856622435492516, enabled=True)
+	DefaultConnectionGene(key=(-5, 1427), innovation=8488, weight=0.7961615459279169, enabled=True)
+	DefaultConnectionGene(key=(-5, 1428), innovation=8489, weight=1.2721026533337059, enabled=True)
+	DefaultConnectionGene(key=(-5, 1429), innovation=8490, weight=0.7385381865143729, enabled=True)
+	DefaultConnectionGene(key=(-5, 1430), innovation=8491, weight=0.472148636186008, enabled=True)
+	DefaultConnectionGene(key=(-5, 1431), innovation=8492, weight=-0.6701612020669727, enabled=True)
+	DefaultConnectionGene(key=(-5, 1432), innovation=8493, weight=1.0340346188284795, enabled=True)
+	DefaultConnectionGene(key=(-5, 1433), innovation=8494, weight=0.926751201421308, enabled=True)
+	DefaultConnectionGene(key=(-5, 1434), innovation=8495, weight=0.26215856100211365, enabled=True)
+	DefaultConnectionGene(key=(-5, 1435), innovation=8496, weight=-1.9642153803431668, enabled=True)
+	DefaultConnectionGene(key=(-5, 1436), innovation=8497, weight=1.8817177305990633, enabled=False)
+	DefaultConnectionGene(key=(-5, 1437), innovation=8498, weight=-2.0149300031485415, enabled=True)
+	DefaultConnectionGene(key=(-5, 1438), innovation=8499, weight=1.181676990273829, enabled=True)
+	DefaultConnectionGene(key=(-5, 1439), innovation=8500, weight=-0.8350543080289715, enabled=True)
+	DefaultConnectionGene(key=(-5, 1440), innovation=8501, weight=0.15632134510422852, enabled=True)
+	DefaultConnectionGene(key=(-4, 0), innovation=868, weight=-1.7322198058719585, enabled=True)
+	DefaultConnectionGene(key=(-4, 1297), innovation=8214, weight=-1.471153703304388, enabled=True)
+	DefaultConnectionGene(key=(-4, 1298), innovation=8215, weight=-0.3197844612412213, enabled=True)
+	DefaultConnectionGene(key=(-4, 1299), innovation=8216, weight=-2.693691055927095, enabled=True)
+	DefaultConnectionGene(key=(-4, 1300), innovation=8217, weight=-0.3557296392280699, enabled=True)
+	DefaultConnectionGene(key=(-4, 1301), innovation=8218, weight=-1.4075163099937904, enabled=True)
+	DefaultConnectionGene(key=(-4, 1302), innovation=8219, weight=0.40316033417050545, enabled=True)
+	DefaultConnectionGene(key=(-4, 1303), innovation=8220, weight=-1.9631649176961836, enabled=True)
+	DefaultConnectionGene(key=(-4, 1304), innovation=8221, weight=0.4413238419519769, enabled=True)
+	DefaultConnectionGene(key=(-4, 1305), innovation=8222, weight=-1.0354109785047183, enabled=True)
+	DefaultConnectionGene(key=(-4, 1306), innovation=8223, weight=-0.2643831369321429, enabled=True)
+	DefaultConnectionGene(key=(-4, 1307), innovation=8224, weight=0.8049134111248413, enabled=True)
+	DefaultConnectionGene(key=(-4, 1308), innovation=8225, weight=-1.6059460956880605, enabled=True)
+	DefaultConnectionGene(key=(-4, 1309), innovation=8226, weight=2.6659317470435107, enabled=True)
+	DefaultConnectionGene(key=(-4, 1310), innovation=8227, weight=-0.8746529800995533, enabled=True)
+	DefaultConnectionGene(key=(-4, 1311), innovation=8228, weight=1.1496845711268286, enabled=True)
+	DefaultConnectionGene(key=(-4, 1312), innovation=8229, weight=1.3374308052669446, enabled=True)
+	DefaultConnectionGene(key=(-4, 1313), innovation=8230, weight=-0.6414005820424211, enabled=True)
+	DefaultConnectionGene(key=(-4, 1314), innovation=8231, weight=0.08112403154966505, enabled=True)
+	DefaultConnectionGene(key=(-4, 1315), innovation=8232, weight=0.504889885172621, enabled=True)
+	DefaultConnectionGene(key=(-4, 1316), innovation=8233, weight=0.9663148606762634, enabled=True)
+	DefaultConnectionGene(key=(-4, 1317), innovation=8234, weight=0.5472479485511731, enabled=True)
+	DefaultConnectionGene(key=(-4, 1318), innovation=8235, weight=0.8039262638928003, enabled=True)
+	DefaultConnectionGene(key=(-4, 1319), innovation=8236, weight=-0.2084419516985373, enabled=True)
+	DefaultConnectionGene(key=(-4, 1320), innovation=8237, weight=-0.4536996967738902, enabled=False)
+	DefaultConnectionGene(key=(-4, 1321), innovation=8238, weight=-0.9358387523734991, enabled=True)
+	DefaultConnectionGene(key=(-4, 1322), innovation=8239, weight=-0.41742140822311286, enabled=True)
+	DefaultConnectionGene(key=(-4, 1323), innovation=8240, weight=1.0547694943635437, enabled=True)
+	DefaultConnectionGene(key=(-4, 1324), innovation=8241, weight=0.03390072327499044, enabled=True)
+	DefaultConnectionGene(key=(-4, 1325), innovation=8242, weight=2.3730056531912123, enabled=True)
+	DefaultConnectionGene(key=(-4, 1327), innovation=8244, weight=1.1011647174126993, enabled=True)
+	DefaultConnectionGene(key=(-4, 1328), innovation=8245, weight=-0.5115110015905495, enabled=True)
+	DefaultConnectionGene(key=(-4, 1329), innovation=8246, weight=-1.0054949147516206, enabled=True)
+	DefaultConnectionGene(key=(-4, 1330), innovation=8247, weight=2.1242608224001094, enabled=True)
+	DefaultConnectionGene(key=(-4, 1331), innovation=8248, weight=0.2317397840068779, enabled=True)
+	DefaultConnectionGene(key=(-4, 1332), innovation=8249, weight=0.5378210886416332, enabled=True)
+	DefaultConnectionGene(key=(-4, 1333), innovation=8250, weight=-0.8903406962111764, enabled=True)
+	DefaultConnectionGene(key=(-4, 1334), innovation=8251, weight=0.4539824970373829, enabled=True)
+	DefaultConnectionGene(key=(-4, 1335), innovation=8252, weight=0.9264554495911839, enabled=True)
+	DefaultConnectionGene(key=(-4, 1336), innovation=8253, weight=1.8889906213984342, enabled=True)
+	DefaultConnectionGene(key=(-4, 1337), innovation=8254, weight=-0.5946246477667405, enabled=True)
+	DefaultConnectionGene(key=(-4, 1338), innovation=8255, weight=-1.864443490746285, enabled=True)
+	DefaultConnectionGene(key=(-4, 1339), innovation=8256, weight=-0.43717036779482266, enabled=True)
+	DefaultConnectionGene(key=(-4, 1340), innovation=8257, weight=0.28410998542101795, enabled=True)
+	DefaultConnectionGene(key=(-4, 1341), innovation=8258, weight=-0.7554317923493528, enabled=True)
+	DefaultConnectionGene(key=(-4, 1342), innovation=8259, weight=0.736091062256384, enabled=True)
+	DefaultConnectionGene(key=(-4, 1343), innovation=8260, weight=1.27481161057013, enabled=True)
+	DefaultConnectionGene(key=(-4, 1344), innovation=8261, weight=0.4851304439376817, enabled=True)
+	DefaultConnectionGene(key=(-4, 1345), innovation=8262, weight=0.15260430399510974, enabled=True)
+	DefaultConnectionGene(key=(-4, 1346), innovation=8263, weight=-0.7456841562862336, enabled=True)
+	DefaultConnectionGene(key=(-4, 1347), innovation=8264, weight=-3.197049118796983, enabled=True)
+	DefaultConnectionGene(key=(-4, 1348), innovation=8265, weight=-0.230196450865352, enabled=True)
+	DefaultConnectionGene(key=(-4, 1349), innovation=8266, weight=-0.28431533685218463, enabled=True)
+	DefaultConnectionGene(key=(-4, 1350), innovation=8267, weight=0.3280418537983093, enabled=True)
+	DefaultConnectionGene(key=(-4, 1351), innovation=8268, weight=-2.6335240116647203, enabled=True)
+	DefaultConnectionGene(key=(-4, 1352), innovation=8269, weight=1.223507756419857, enabled=True)
+	DefaultConnectionGene(key=(-4, 1353), innovation=8270, weight=0.3854330350579686, enabled=True)
+	DefaultConnectionGene(key=(-4, 1354), innovation=8271, weight=0.9916833957082438, enabled=True)
+	DefaultConnectionGene(key=(-4, 1355), innovation=8272, weight=0.5892729712139797, enabled=True)
+	DefaultConnectionGene(key=(-4, 1356), innovation=8273, weight=-0.7137799252472594, enabled=True)
+	DefaultConnectionGene(key=(-4, 1357), innovation=8274, weight=0.19148028232552802, enabled=True)
+	DefaultConnectionGene(key=(-4, 1358), innovation=8275, weight=-2.982080548134851, enabled=True)
+	DefaultConnectionGene(key=(-4, 1359), innovation=8276, weight=-0.012815076534262615, enabled=True)
+	DefaultConnectionGene(key=(-4, 1360), innovation=8277, weight=-0.530936725693918, enabled=True)
+	DefaultConnectionGene(key=(-4, 1361), innovation=8278, weight=0.25568613312375954, enabled=True)
+	DefaultConnectionGene(key=(-4, 1362), innovation=8279, weight=0.30317574945049386, enabled=True)
+	DefaultConnectionGene(key=(-4, 1363), innovation=8280, weight=0.9964803397852315, enabled=True)
+	DefaultConnectionGene(key=(-4, 1364), innovation=8281, weight=-0.5636835010957332, enabled=True)
+	DefaultConnectionGene(key=(-4, 1365), innovation=8282, weight=0.2369932315379083, enabled=True)
+	DefaultConnectionGene(key=(-4, 1366), innovation=8283, weight=0.19975945645560975, enabled=True)
+	DefaultConnectionGene(key=(-4, 1367), innovation=8284, weight=0.39328790406162295, enabled=False)
+	DefaultConnectionGene(key=(-4, 1368), innovation=8285, weight=2.85983817328929, enabled=True)
+	DefaultConnectionGene(key=(-4, 1369), innovation=8286, weight=0.8986296602038156, enabled=True)
+	DefaultConnectionGene(key=(-4, 1370), innovation=8287, weight=-0.24240320935833434, enabled=True)
+	DefaultConnectionGene(key=(-4, 1371), innovation=8288, weight=1.6115219363260174, enabled=True)
+	DefaultConnectionGene(key=(-4, 1372), innovation=8289, weight=1.4188109484434952, enabled=True)
+	DefaultConnectionGene(key=(-4, 1373), innovation=8290, weight=0.42965674905854856, enabled=True)
+	DefaultConnectionGene(key=(-4, 1374), innovation=8291, weight=0.2064349782768041, enabled=True)
+	DefaultConnectionGene(key=(-4, 1375), innovation=8292, weight=-0.12273070791594985, enabled=True)
+	DefaultConnectionGene(key=(-4, 1376), innovation=8293, weight=-0.22900839758501812, enabled=True)
+	DefaultConnectionGene(key=(-4, 1377), innovation=8294, weight=1.6786332932701387, enabled=True)
+	DefaultConnectionGene(key=(-4, 1378), innovation=8295, weight=-0.9931273073921618, enabled=True)
+	DefaultConnectionGene(key=(-4, 1379), innovation=8296, weight=-0.6583650193033336, enabled=False)
+	DefaultConnectionGene(key=(-4, 1380), innovation=8297, weight=-2.8036472461824964, enabled=True)
+	DefaultConnectionGene(key=(-4, 1381), innovation=8298, weight=2.069462945383453, enabled=True)
+	DefaultConnectionGene(key=(-4, 1382), innovation=8299, weight=0.09235169731780536, enabled=False)
+	DefaultConnectionGene(key=(-4, 1383), innovation=8300, weight=-0.2546735524879807, enabled=True)
+	DefaultConnectionGene(key=(-4, 1384), innovation=8301, weight=0.9718748826924337, enabled=True)
+	DefaultConnectionGene(key=(-4, 1385), innovation=8302, weight=1.3306458051647194, enabled=True)
+	DefaultConnectionGene(key=(-4, 1386), innovation=8303, weight=2.09727137557414, enabled=True)
+	DefaultConnectionGene(key=(-4, 1387), innovation=8304, weight=-0.7293900934959797, enabled=True)
+	DefaultConnectionGene(key=(-4, 1388), innovation=8305, weight=-1.613676016249081, enabled=True)
+	DefaultConnectionGene(key=(-4, 1389), innovation=8306, weight=0.7059537894103451, enabled=True)
+	DefaultConnectionGene(key=(-4, 1390), innovation=8307, weight=0.6580982853425725, enabled=True)
+	DefaultConnectionGene(key=(-4, 1391), innovation=8308, weight=0.7871894579260679, enabled=True)
+	DefaultConnectionGene(key=(-4, 1392), innovation=8309, weight=-0.9249543862062437, enabled=True)
+	DefaultConnectionGene(key=(-4, 1393), innovation=8310, weight=-0.35684036114843576, enabled=True)
+	DefaultConnectionGene(key=(-4, 1394), innovation=8311, weight=-0.383383224719992, enabled=True)
+	DefaultConnectionGene(key=(-4, 1395), innovation=8312, weight=0.17432305548784316, enabled=True)
+	DefaultConnectionGene(key=(-4, 1396), innovation=8313, weight=-0.30548161661996115, enabled=True)
+	DefaultConnectionGene(key=(-4, 1397), innovation=8314, weight=0.6216438481807401, enabled=True)
+	DefaultConnectionGene(key=(-4, 1398), innovation=8315, weight=-0.9807875694825454, enabled=False)
+	DefaultConnectionGene(key=(-4, 1399), innovation=8316, weight=3.887627957421363, enabled=True)
+	DefaultConnectionGene(key=(-4, 1400), innovation=8317, weight=0.6123940636315324, enabled=True)
+	DefaultConnectionGene(key=(-4, 1401), innovation=8318, weight=0.5717932013871724, enabled=True)
+	DefaultConnectionGene(key=(-4, 1402), innovation=8319, weight=0.2822774505835487, enabled=True)
+	DefaultConnectionGene(key=(-4, 1403), innovation=8320, weight=-0.18240997688798255, enabled=True)
+	DefaultConnectionGene(key=(-4, 1404), innovation=8321, weight=1.0147525059120748, enabled=True)
+	DefaultConnectionGene(key=(-4, 1405), innovation=8322, weight=-1.5490484467950478, enabled=True)
+	DefaultConnectionGene(key=(-4, 1406), innovation=8323, weight=-0.3448728587624414, enabled=True)
+	DefaultConnectionGene(key=(-4, 1407), innovation=8324, weight=1.1081961742364785, enabled=False)
+	DefaultConnectionGene(key=(-4, 1408), innovation=8325, weight=-2.100886469157874, enabled=True)
+	DefaultConnectionGene(key=(-4, 1409), innovation=8326, weight=-0.4734389883549064, enabled=False)
+	DefaultConnectionGene(key=(-4, 1410), innovation=8327, weight=-0.5419297071956267, enabled=True)
+	DefaultConnectionGene(key=(-4, 1411), innovation=8328, weight=-1.202225412136751, enabled=True)
+	DefaultConnectionGene(key=(-4, 1412), innovation=8329, weight=-0.546503273769482, enabled=True)
+	DefaultConnectionGene(key=(-4, 1413), innovation=8330, weight=0.1160082576865361, enabled=True)
+	DefaultConnectionGene(key=(-4, 1414), innovation=8331, weight=-0.041589813470090706, enabled=True)
+	DefaultConnectionGene(key=(-4, 1415), innovation=8332, weight=-0.11862816668294707, enabled=True)
+	DefaultConnectionGene(key=(-4, 1416), innovation=8333, weight=-1.9943183639533426, enabled=True)
+	DefaultConnectionGene(key=(-4, 1417), innovation=8334, weight=-1.6914024298867303, enabled=True)
+	DefaultConnectionGene(key=(-4, 1418), innovation=8335, weight=-0.4559675863053181, enabled=True)
+	DefaultConnectionGene(key=(-4, 1419), innovation=8336, weight=0.5907531179257977, enabled=True)
+	DefaultConnectionGene(key=(-4, 1420), innovation=8337, weight=1.6086560660124904, enabled=True)
+	DefaultConnectionGene(key=(-4, 1421), innovation=8338, weight=-1.5351902952425769, enabled=True)
+	DefaultConnectionGene(key=(-4, 1422), innovation=8339, weight=0.42726406058165634, enabled=True)
+	DefaultConnectionGene(key=(-4, 1423), innovation=8340, weight=-0.016402800673622542, enabled=True)
+	DefaultConnectionGene(key=(-4, 1424), innovation=8341, weight=-1.2226197966717693, enabled=True)
+	DefaultConnectionGene(key=(-4, 1425), innovation=8342, weight=2.1265553374123205, enabled=True)
+	DefaultConnectionGene(key=(-4, 1426), innovation=8343, weight=1.4543972401131544, enabled=True)
+	DefaultConnectionGene(key=(-4, 1427), innovation=8344, weight=-2.741952686184209, enabled=True)
+	DefaultConnectionGene(key=(-4, 1428), innovation=8345, weight=-0.3234731481165682, enabled=True)
+	DefaultConnectionGene(key=(-4, 1429), innovation=8346, weight=0.2507533144809625, enabled=True)
+	DefaultConnectionGene(key=(-4, 1430), innovation=8347, weight=0.38781509973971473, enabled=True)
+	DefaultConnectionGene(key=(-4, 1431), innovation=8348, weight=-2.838123367920472, enabled=True)
+	DefaultConnectionGene(key=(-4, 1432), innovation=8349, weight=-0.3639593171938883, enabled=True)
+	DefaultConnectionGene(key=(-4, 1433), innovation=8350, weight=-1.3066872606949447, enabled=True)
+	DefaultConnectionGene(key=(-4, 1434), innovation=8351, weight=0.20997816512314404, enabled=True)
+	DefaultConnectionGene(key=(-4, 1435), innovation=8352, weight=-0.2947148085180151, enabled=True)
+	DefaultConnectionGene(key=(-4, 1436), innovation=8353, weight=-0.07280664423591648, enabled=True)
+	DefaultConnectionGene(key=(-4, 1437), innovation=8354, weight=1.7432390342733806, enabled=True)
+	DefaultConnectionGene(key=(-4, 1438), innovation=8355, weight=1.6624050090275568, enabled=True)
+	DefaultConnectionGene(key=(-4, 1439), innovation=8356, weight=-2.0766360460270508, enabled=True)
+	DefaultConnectionGene(key=(-4, 1440), innovation=8357, weight=0.6135069196727829, enabled=False)
+	DefaultConnectionGene(key=(-3, 0), innovation=867, weight=-0.4493222092551137, enabled=True)
+	DefaultConnectionGene(key=(-3, 1297), innovation=8070, weight=0.39411359721516626, enabled=True)
+	DefaultConnectionGene(key=(-3, 1298), innovation=8071, weight=-0.9907714427779609, enabled=True)
+	DefaultConnectionGene(key=(-3, 1299), innovation=8072, weight=0.07412494393812476, enabled=True)
+	DefaultConnectionGene(key=(-3, 1300), innovation=8073, weight=-1.913238005122921, enabled=True)
+	DefaultConnectionGene(key=(-3, 1301), innovation=8074, weight=0.00355175083507516, enabled=False)
+	DefaultConnectionGene(key=(-3, 1302), innovation=8075, weight=1.9515588655599818, enabled=True)
+	DefaultConnectionGene(key=(-3, 1303), innovation=8076, weight=0.3916694238719856, enabled=False)
+	DefaultConnectionGene(key=(-3, 1304), innovation=8077, weight=0.6606039933755257, enabled=True)
+	DefaultConnectionGene(key=(-3, 1305), innovation=8078, weight=0.5004485525307214, enabled=True)
+	DefaultConnectionGene(key=(-3, 1306), innovation=8079, weight=-1.1069050424296347, enabled=True)
+	DefaultConnectionGene(key=(-3, 1307), innovation=8080, weight=1.5680758876510594, enabled=True)
+	DefaultConnectionGene(key=(-3, 1308), innovation=8081, weight=-0.7288296772279106, enabled=True)
+	DefaultConnectionGene(key=(-3, 1309), innovation=8082, weight=-0.5546262816640148, enabled=False)
+	DefaultConnectionGene(key=(-3, 1310), innovation=8083, weight=0.1421948040370603, enabled=True)
+	DefaultConnectionGene(key=(-3, 1311), innovation=8084, weight=-1.8774205383304576, enabled=True)
+	DefaultConnectionGene(key=(-3, 1312), innovation=8085, weight=0.5521458274077102, enabled=True)
+	DefaultConnectionGene(key=(-3, 1313), innovation=8086, weight=1.049339462844688, enabled=False)
+	DefaultConnectionGene(key=(-3, 1314), innovation=8087, weight=-0.757732691292621, enabled=True)
+	DefaultConnectionGene(key=(-3, 1315), innovation=8088, weight=-0.2249444895307493, enabled=True)
+	DefaultConnectionGene(key=(-3, 1316), innovation=8089, weight=-0.9397468031333623, enabled=True)
+	DefaultConnectionGene(key=(-3, 1317), innovation=8090, weight=-1.0976661400205066, enabled=True)
+	DefaultConnectionGene(key=(-3, 1318), innovation=8091, weight=-0.8732825297693838, enabled=True)
+	DefaultConnectionGene(key=(-3, 1319), innovation=8092, weight=-0.5326403169952048, enabled=True)
+	DefaultConnectionGene(key=(-3, 1320), innovation=8093, weight=0.7242138696717034, enabled=True)
+	DefaultConnectionGene(key=(-3, 1321), innovation=8094, weight=-2.2899825992085057, enabled=True)
+	DefaultConnectionGene(key=(-3, 1322), innovation=8095, weight=-0.12848764486238723, enabled=True)
+	DefaultConnectionGene(key=(-3, 1323), innovation=8096, weight=-1.3600699966205243, enabled=True)
+	DefaultConnectionGene(key=(-3, 1324), innovation=8097, weight=-0.7218382767508935, enabled=True)
+	DefaultConnectionGene(key=(-3, 1325), innovation=8098, weight=-0.43849823398206, enabled=False)
+	DefaultConnectionGene(key=(-3, 1327), innovation=8100, weight=0.7311799539173024, enabled=True)
+	DefaultConnectionGene(key=(-3, 1328), innovation=8101, weight=1.6001285507225451, enabled=True)
+	DefaultConnectionGene(key=(-3, 1329), innovation=8102, weight=-1.2724390567762849, enabled=True)
+	DefaultConnectionGene(key=(-3, 1330), innovation=8103, weight=-0.26001489834697655, enabled=True)
+	DefaultConnectionGene(key=(-3, 1331), innovation=8104, weight=1.0920453343572607, enabled=True)
+	DefaultConnectionGene(key=(-3, 1332), innovation=8105, weight=-1.605077988199509, enabled=True)
+	DefaultConnectionGene(key=(-3, 1333), innovation=8106, weight=-1.951734963264101, enabled=True)
+	DefaultConnectionGene(key=(-3, 1334), innovation=8107, weight=-1.741643548917862, enabled=True)
+	DefaultConnectionGene(key=(-3, 1335), innovation=8108, weight=-0.44073284373862626, enabled=True)
+	DefaultConnectionGene(key=(-3, 1336), innovation=8109, weight=-0.26723250908912555, enabled=True)
+	DefaultConnectionGene(key=(-3, 1337), innovation=8110, weight=-0.7404555036669467, enabled=True)
+	DefaultConnectionGene(key=(-3, 1338), innovation=8111, weight=-2.0267147410654642, enabled=True)
+	DefaultConnectionGene(key=(-3, 1339), innovation=8112, weight=0.8293807771736224, enabled=True)
+	DefaultConnectionGene(key=(-3, 1340), innovation=8113, weight=1.2264867408918223, enabled=True)
+	DefaultConnectionGene(key=(-3, 1341), innovation=8114, weight=-0.4436910005597443, enabled=True)
+	DefaultConnectionGene(key=(-3, 1342), innovation=8115, weight=-0.43422820705791665, enabled=True)
+	DefaultConnectionGene(key=(-3, 1343), innovation=8116, weight=3.056021353307673, enabled=True)
+	DefaultConnectionGene(key=(-3, 1344), innovation=8117, weight=-2.9643755787044803, enabled=True)
+	DefaultConnectionGene(key=(-3, 1345), innovation=8118, weight=-0.03912412067948684, enabled=True)
+	DefaultConnectionGene(key=(-3, 1346), innovation=8119, weight=-0.0726301657051909, enabled=True)
+	DefaultConnectionGene(key=(-3, 1347), innovation=8120, weight=1.0588606449923836, enabled=True)
+	DefaultConnectionGene(key=(-3, 1348), innovation=8121, weight=0.682605724224811, enabled=True)
+	DefaultConnectionGene(key=(-3, 1349), innovation=8122, weight=-2.6122952191335393, enabled=True)
+	DefaultConnectionGene(key=(-3, 1350), innovation=8123, weight=-0.6786655716485677, enabled=True)
+	DefaultConnectionGene(key=(-3, 1351), innovation=8124, weight=-2.134971483434893, enabled=False)
+	DefaultConnectionGene(key=(-3, 1352), innovation=8125, weight=-0.7051725571593653, enabled=True)
+	DefaultConnectionGene(key=(-3, 1353), innovation=8126, weight=-0.2115407688644394, enabled=True)
+	DefaultConnectionGene(key=(-3, 1354), innovation=8127, weight=-1.315610994096327, enabled=True)
+	DefaultConnectionGene(key=(-3, 1355), innovation=8128, weight=3.60704068088259, enabled=True)
+	DefaultConnectionGene(key=(-3, 1356), innovation=8129, weight=-1.4050937093770792, enabled=True)
+	DefaultConnectionGene(key=(-3, 1357), innovation=8130, weight=1.881565447014041, enabled=True)
+	DefaultConnectionGene(key=(-3, 1358), innovation=8131, weight=-0.6862404227963611, enabled=True)
+	DefaultConnectionGene(key=(-3, 1359), innovation=8132, weight=0.4905449778550328, enabled=True)
+	DefaultConnectionGene(key=(-3, 1360), innovation=8133, weight=0.4672024686780176, enabled=True)
+	DefaultConnectionGene(key=(-3, 1361), innovation=8134, weight=0.17355093397036944, enabled=True)
+	DefaultConnectionGene(key=(-3, 1362), innovation=8135, weight=0.36531066451064476, enabled=True)
+	DefaultConnectionGene(key=(-3, 1363), innovation=8136, weight=1.0909173617162526, enabled=True)
+	DefaultConnectionGene(key=(-3, 1364), innovation=8137, weight=-1.7087773501047785, enabled=True)
+	DefaultConnectionGene(key=(-3, 1365), innovation=8138, weight=-0.34302395413286885, enabled=True)
+	DefaultConnectionGene(key=(-3, 1366), innovation=8139, weight=-0.3363315468282255, enabled=True)
+	DefaultConnectionGene(key=(-3, 1367), innovation=8140, weight=0.3134046641057264, enabled=True)
+	DefaultConnectionGene(key=(-3, 1368), innovation=8141, weight=-1.2694310313702464, enabled=True)
+	DefaultConnectionGene(key=(-3, 1369), innovation=8142, weight=-0.3324425914135785, enabled=True)
+	DefaultConnectionGene(key=(-3, 1370), innovation=8143, weight=1.1442655854453552, enabled=True)
+	DefaultConnectionGene(key=(-3, 1371), innovation=8144, weight=2.02462690235793, enabled=True)
+	DefaultConnectionGene(key=(-3, 1372), innovation=8145, weight=-2.5825532292219684, enabled=True)
+	DefaultConnectionGene(key=(-3, 1373), innovation=8146, weight=2.9236109142191884, enabled=True)
+	DefaultConnectionGene(key=(-3, 1374), innovation=8147, weight=1.393536468042889, enabled=True)
+	DefaultConnectionGene(key=(-3, 1375), innovation=8148, weight=-0.21797984400655898, enabled=True)
+	DefaultConnectionGene(key=(-3, 1376), innovation=8149, weight=0.6579248596478323, enabled=True)
+	DefaultConnectionGene(key=(-3, 1377), innovation=8150, weight=-2.071450078413103, enabled=True)
+	DefaultConnectionGene(key=(-3, 1378), innovation=8151, weight=1.2760032144247049, enabled=True)
+	DefaultConnectionGene(key=(-3, 1379), innovation=8152, weight=0.6073186683193138, enabled=True)
+	DefaultConnectionGene(key=(-3, 1380), innovation=8153, weight=-0.5681078231177166, enabled=True)
+	DefaultConnectionGene(key=(-3, 1381), innovation=8154, weight=0.4041529833850217, enabled=True)
+	DefaultConnectionGene(key=(-3, 1382), innovation=8155, weight=0.4634649086524292, enabled=True)
+	DefaultConnectionGene(key=(-3, 1383), innovation=8156, weight=-0.32123711259805465, enabled=True)
+	DefaultConnectionGene(key=(-3, 1384), innovation=8157, weight=0.5463891491389341, enabled=True)
+	DefaultConnectionGene(key=(-3, 1385), innovation=8158, weight=-0.9385213557289839, enabled=True)
+	DefaultConnectionGene(key=(-3, 1386), innovation=8159, weight=-0.8830879808115102, enabled=True)
+	DefaultConnectionGene(key=(-3, 1387), innovation=8160, weight=0.21205601752725836, enabled=True)
+	DefaultConnectionGene(key=(-3, 1388), innovation=8161, weight=1.6175676188145682, enabled=True)
+	DefaultConnectionGene(key=(-3, 1389), innovation=8162, weight=0.5935312237179567, enabled=True)
+	DefaultConnectionGene(key=(-3, 1390), innovation=8163, weight=0.915506986205634, enabled=False)
+	DefaultConnectionGene(key=(-3, 1391), innovation=8164, weight=2.9800687852464156, enabled=True)
+	DefaultConnectionGene(key=(-3, 1392), innovation=8165, weight=-0.05974176389437036, enabled=True)
+	DefaultConnectionGene(key=(-3, 1393), innovation=8166, weight=-0.19800141929439857, enabled=True)
+	DefaultConnectionGene(key=(-3, 1394), innovation=8167, weight=0.13727047627971564, enabled=True)
+	DefaultConnectionGene(key=(-3, 1395), innovation=8168, weight=-0.6811028494612931, enabled=False)
+	DefaultConnectionGene(key=(-3, 1396), innovation=8169, weight=-0.20734270232462043, enabled=True)
+	DefaultConnectionGene(key=(-3, 1397), innovation=8170, weight=-1.8005473153542682, enabled=True)
+	DefaultConnectionGene(key=(-3, 1398), innovation=8171, weight=-2.326013225606048, enabled=True)
+	DefaultConnectionGene(key=(-3, 1399), innovation=8172, weight=-0.47950292749369505, enabled=True)
+	DefaultConnectionGene(key=(-3, 1400), innovation=8173, weight=-2.1688547606191486, enabled=True)
+	DefaultConnectionGene(key=(-3, 1401), innovation=8174, weight=-2.6816393280977584, enabled=False)
+	DefaultConnectionGene(key=(-3, 1402), innovation=8175, weight=-0.9627222393021306, enabled=True)
+	DefaultConnectionGene(key=(-3, 1403), innovation=8176, weight=-0.11762976010312154, enabled=True)
+	DefaultConnectionGene(key=(-3, 1404), innovation=8177, weight=-0.3594794696962147, enabled=True)
+	DefaultConnectionGene(key=(-3, 1405), innovation=8178, weight=-1.8911138316267788, enabled=True)
+	DefaultConnectionGene(key=(-3, 1406), innovation=8179, weight=-0.5415989176478436, enabled=True)
+	DefaultConnectionGene(key=(-3, 1407), innovation=8180, weight=-1.9476626951247915, enabled=True)
+	DefaultConnectionGene(key=(-3, 1408), innovation=8181, weight=0.44728210470308305, enabled=True)
+	DefaultConnectionGene(key=(-3, 1409), innovation=8182, weight=-0.16153096421004526, enabled=True)
+	DefaultConnectionGene(key=(-3, 1410), innovation=8183, weight=-0.1266665490061839, enabled=True)
+	DefaultConnectionGene(key=(-3, 1411), innovation=8184, weight=-0.1651243429419933, enabled=True)
+	DefaultConnectionGene(key=(-3, 1412), innovation=8185, weight=0.506815781249741, enabled=True)
+	DefaultConnectionGene(key=(-3, 1413), innovation=8186, weight=-0.03581551975950081, enabled=True)
+	DefaultConnectionGene(key=(-3, 1414), innovation=8187, weight=0.2594613341063595, enabled=True)
+	DefaultConnectionGene(key=(-3, 1415), innovation=8188, weight=1.2503366388062223, enabled=True)
+	DefaultConnectionGene(key=(-3, 1416), innovation=8189, weight=-0.9214898262563984, enabled=True)
+	DefaultConnectionGene(key=(-3, 1417), innovation=8190, weight=0.8952383243163652, enabled=True)
+	DefaultConnectionGene(key=(-3, 1418), innovation=8191, weight=0.49663302123659636, enabled=True)
+	DefaultConnectionGene(key=(-3, 1419), innovation=8192, weight=0.039080339709841816, enabled=True)
+	DefaultConnectionGene(key=(-3, 1420), innovation=8193, weight=1.0219905864641148, enabled=True)
+	DefaultConnectionGene(key=(-3, 1421), innovation=8194, weight=0.925048478453391, enabled=True)
+	DefaultConnectionGene(key=(-3, 1422), innovation=8195, weight=2.774711970367682, enabled=True)
+	DefaultConnectionGene(key=(-3, 1423), innovation=8196, weight=0.8560176779480033, enabled=True)
+	DefaultConnectionGene(key=(-3, 1424), innovation=8197, weight=0.946488812635851, enabled=True)
+	DefaultConnectionGene(key=(-3, 1425), innovation=8198, weight=-0.46294000651286854, enabled=True)
+	DefaultConnectionGene(key=(-3, 1426), innovation=8199, weight=0.10407080329171037, enabled=True)
+	DefaultConnectionGene(key=(-3, 1427), innovation=8200, weight=1.320999749265739, enabled=True)
+	DefaultConnectionGene(key=(-3, 1428), innovation=8201, weight=2.4756002725975317, enabled=True)
+	DefaultConnectionGene(key=(-3, 1429), innovation=8202, weight=0.8638353225139535, enabled=True)
+	DefaultConnectionGene(key=(-3, 1430), innovation=8203, weight=-2.96835196565091, enabled=True)
+	DefaultConnectionGene(key=(-3, 1431), innovation=8204, weight=-2.0071064059186, enabled=True)
+	DefaultConnectionGene(key=(-3, 1432), innovation=8205, weight=0.18645601163871914, enabled=True)
+	DefaultConnectionGene(key=(-3, 1433), innovation=8206, weight=0.85043915929584, enabled=True)
+	DefaultConnectionGene(key=(-3, 1434), innovation=8207, weight=0.5773525615661712, enabled=True)
+	DefaultConnectionGene(key=(-3, 1435), innovation=8208, weight=-0.22651974589524246, enabled=True)
+	DefaultConnectionGene(key=(-3, 1436), innovation=8209, weight=1.8879391638026282, enabled=True)
+	DefaultConnectionGene(key=(-3, 1437), innovation=8210, weight=-1.2194289977616446, enabled=True)
+	DefaultConnectionGene(key=(-3, 1438), innovation=8211, weight=0.5483230262769657, enabled=True)
+	DefaultConnectionGene(key=(-3, 1439), innovation=8212, weight=-0.1972988189915359, enabled=True)
+	DefaultConnectionGene(key=(-3, 1440), innovation=8213, weight=0.5906633390003823, enabled=True)
+	DefaultConnectionGene(key=(-2, 0), innovation=866, weight=0.759730851672667, enabled=True)
+	DefaultConnectionGene(key=(-2, 1297), innovation=7926, weight=-0.508298299478398, enabled=True)
+	DefaultConnectionGene(key=(-2, 1298), innovation=7927, weight=-1.1011743318638938, enabled=True)
+	DefaultConnectionGene(key=(-2, 1299), innovation=7928, weight=-0.8265249433950639, enabled=True)
+	DefaultConnectionGene(key=(-2, 1300), innovation=7929, weight=0.28231657684601263, enabled=True)
+	DefaultConnectionGene(key=(-2, 1301), innovation=7930, weight=-0.28090345732817223, enabled=True)
+	DefaultConnectionGene(key=(-2, 1302), innovation=7931, weight=-1.837650242975624, enabled=True)
+	DefaultConnectionGene(key=(-2, 1303), innovation=7932, weight=0.8391622161955729, enabled=True)
+	DefaultConnectionGene(key=(-2, 1304), innovation=7933, weight=-0.8465574102073632, enabled=True)
+	DefaultConnectionGene(key=(-2, 1305), innovation=7934, weight=0.16951235978630563, enabled=True)
+	DefaultConnectionGene(key=(-2, 1306), innovation=7935, weight=-1.0548497194044706, enabled=True)
+	DefaultConnectionGene(key=(-2, 1307), innovation=7936, weight=1.0039609849752016, enabled=True)
+	DefaultConnectionGene(key=(-2, 1308), innovation=7937, weight=-0.09110135069438204, enabled=True)
+	DefaultConnectionGene(key=(-2, 1309), innovation=7938, weight=0.302357399164652, enabled=True)
+	DefaultConnectionGene(key=(-2, 1310), innovation=7939, weight=-0.41008570700058794, enabled=True)
+	DefaultConnectionGene(key=(-2, 1311), innovation=7940, weight=-0.9354178111622227, enabled=True)
+	DefaultConnectionGene(key=(-2, 1312), innovation=7941, weight=2.9528034682930984, enabled=True)
+	DefaultConnectionGene(key=(-2, 1313), innovation=7942, weight=-1.2805719541614449, enabled=True)
+	DefaultConnectionGene(key=(-2, 1314), innovation=7943, weight=1.2177068633594346, enabled=True)
+	DefaultConnectionGene(key=(-2, 1315), innovation=7944, weight=-0.825798035431842, enabled=True)
+	DefaultConnectionGene(key=(-2, 1316), innovation=7945, weight=-1.9474113754714624, enabled=False)
+	DefaultConnectionGene(key=(-2, 1317), innovation=7946, weight=0.2950494461050842, enabled=True)
+	DefaultConnectionGene(key=(-2, 1318), innovation=7947, weight=-0.27168985258113976, enabled=True)
+	DefaultConnectionGene(key=(-2, 1319), innovation=7948, weight=-0.7778018187081526, enabled=True)
+	DefaultConnectionGene(key=(-2, 1320), innovation=7949, weight=0.20014781765746037, enabled=True)
+	DefaultConnectionGene(key=(-2, 1321), innovation=7950, weight=1.2146031809597735, enabled=True)
+	DefaultConnectionGene(key=(-2, 1322), innovation=7951, weight=-0.7942643182549178, enabled=True)
+	DefaultConnectionGene(key=(-2, 1323), innovation=7952, weight=2.4063041365227624, enabled=True)
+	DefaultConnectionGene(key=(-2, 1324), innovation=7953, weight=-2.1117385756033733, enabled=True)
+	DefaultConnectionGene(key=(-2, 1325), innovation=7954, weight=0.26553453578899955, enabled=True)
+	DefaultConnectionGene(key=(-2, 1327), innovation=7956, weight=1.226375022620504, enabled=True)
+	DefaultConnectionGene(key=(-2, 1328), innovation=7957, weight=-2.078620154160148, enabled=True)
+	DefaultConnectionGene(key=(-2, 1329), innovation=7958, weight=-0.940659743854264, enabled=True)
+	DefaultConnectionGene(key=(-2, 1330), innovation=7959, weight=-0.2656231449910591, enabled=True)
+	DefaultConnectionGene(key=(-2, 1331), innovation=7960, weight=-0.7675676376098645, enabled=True)
+	DefaultConnectionGene(key=(-2, 1332), innovation=7961, weight=0.7450930249653351, enabled=True)
+	DefaultConnectionGene(key=(-2, 1333), innovation=7962, weight=-0.351019825274852, enabled=True)
+	DefaultConnectionGene(key=(-2, 1334), innovation=7963, weight=1.1498092355794576, enabled=True)
+	DefaultConnectionGene(key=(-2, 1335), innovation=7964, weight=-0.3635945697063969, enabled=True)
+	DefaultConnectionGene(key=(-2, 1336), innovation=7965, weight=0.5098478910851181, enabled=False)
+	DefaultConnectionGene(key=(-2, 1337), innovation=7966, weight=0.006869670318295468, enabled=True)
+	DefaultConnectionGene(key=(-2, 1338), innovation=7967, weight=-0.36857154093446, enabled=True)
+	DefaultConnectionGene(key=(-2, 1339), innovation=7968, weight=-1.95354074701955, enabled=True)
+	DefaultConnectionGene(key=(-2, 1340), innovation=7969, weight=2.025107373783893, enabled=True)
+	DefaultConnectionGene(key=(-2, 1341), innovation=7970, weight=0.9399676440853512, enabled=True)
+	DefaultConnectionGene(key=(-2, 1342), innovation=7971, weight=0.2069564399971836, enabled=True)
+	DefaultConnectionGene(key=(-2, 1343), innovation=7972, weight=0.7863273386271213, enabled=True)
+	DefaultConnectionGene(key=(-2, 1344), innovation=7973, weight=-0.4075913850800068, enabled=True)
+	DefaultConnectionGene(key=(-2, 1345), innovation=7974, weight=0.5407170169565958, enabled=True)
+	DefaultConnectionGene(key=(-2, 1346), innovation=7975, weight=1.779128238277393, enabled=True)
+	DefaultConnectionGene(key=(-2, 1347), innovation=7976, weight=-2.2507717242598044, enabled=True)
+	DefaultConnectionGene(key=(-2, 1348), innovation=7977, weight=3.345875219628794, enabled=True)
+	DefaultConnectionGene(key=(-2, 1349), innovation=7978, weight=1.8200769376770518, enabled=True)
+	DefaultConnectionGene(key=(-2, 1350), innovation=7979, weight=-0.4708560851805348, enabled=True)
+	DefaultConnectionGene(key=(-2, 1351), innovation=7980, weight=-0.5766729574308984, enabled=True)
+	DefaultConnectionGene(key=(-2, 1352), innovation=7981, weight=-1.2340970652153875, enabled=True)
+	DefaultConnectionGene(key=(-2, 1353), innovation=7982, weight=-1.3432789685424629, enabled=True)
+	DefaultConnectionGene(key=(-2, 1354), innovation=7983, weight=0.1534331961576217, enabled=True)
+	DefaultConnectionGene(key=(-2, 1355), innovation=7984, weight=0.11212681271205296, enabled=True)
+	DefaultConnectionGene(key=(-2, 1356), innovation=7985, weight=0.3315820938439218, enabled=True)
+	DefaultConnectionGene(key=(-2, 1357), innovation=7986, weight=-0.9092396237558298, enabled=True)
+	DefaultConnectionGene(key=(-2, 1358), innovation=7987, weight=0.693599057732094, enabled=True)
+	DefaultConnectionGene(key=(-2, 1359), innovation=7988, weight=-1.94336219832241, enabled=True)
+	DefaultConnectionGene(key=(-2, 1360), innovation=7989, weight=1.2927009534699745, enabled=True)
+	DefaultConnectionGene(key=(-2, 1361), innovation=7990, weight=0.2494620348808638, enabled=True)
+	DefaultConnectionGene(key=(-2, 1362), innovation=7991, weight=0.7716508924184536, enabled=True)
+	DefaultConnectionGene(key=(-2, 1363), innovation=7992, weight=-2.0849034749714725, enabled=False)
+	DefaultConnectionGene(key=(-2, 1364), innovation=7993, weight=1.1142179540351032, enabled=True)
+	DefaultConnectionGene(key=(-2, 1365), innovation=7994, weight=-1.3999364067500766, enabled=True)
+	DefaultConnectionGene(key=(-2, 1366), innovation=7995, weight=-0.7578282578639923, enabled=True)
+	DefaultConnectionGene(key=(-2, 1367), innovation=7996, weight=-0.802263793834437, enabled=True)
+	DefaultConnectionGene(key=(-2, 1368), innovation=7997, weight=-1.7236115752561452, enabled=True)
+	DefaultConnectionGene(key=(-2, 1369), innovation=7998, weight=1.6264333216210427, enabled=True)
+	DefaultConnectionGene(key=(-2, 1370), innovation=7999, weight=1.5833441246426272, enabled=True)
+	DefaultConnectionGene(key=(-2, 1371), innovation=8000, weight=-2.058599477788917, enabled=True)
+	DefaultConnectionGene(key=(-2, 1372), innovation=8001, weight=-0.2786339206304346, enabled=True)
+	DefaultConnectionGene(key=(-2, 1373), innovation=8002, weight=0.3514029236151438, enabled=True)
+	DefaultConnectionGene(key=(-2, 1374), innovation=8003, weight=-0.37103545234160495, enabled=True)
+	DefaultConnectionGene(key=(-2, 1375), innovation=8004, weight=1.265495171031889, enabled=True)
+	DefaultConnectionGene(key=(-2, 1376), innovation=8005, weight=-1.090372562448751, enabled=True)
+	DefaultConnectionGene(key=(-2, 1377), innovation=8006, weight=-0.2512181911898445, enabled=True)
+	DefaultConnectionGene(key=(-2, 1378), innovation=8007, weight=0.17806002937127785, enabled=True)
+	DefaultConnectionGene(key=(-2, 1379), innovation=8008, weight=0.763850927085082, enabled=True)
+	DefaultConnectionGene(key=(-2, 1380), innovation=8009, weight=0.48407113011171365, enabled=True)
+	DefaultConnectionGene(key=(-2, 1381), innovation=8010, weight=1.0878283243192768, enabled=True)
+	DefaultConnectionGene(key=(-2, 1382), innovation=8011, weight=0.06412971120434907, enabled=True)
+	DefaultConnectionGene(key=(-2, 1383), innovation=8012, weight=0.34003094749062035, enabled=True)
+	DefaultConnectionGene(key=(-2, 1384), innovation=8013, weight=0.0975817455460542, enabled=True)
+	DefaultConnectionGene(key=(-2, 1385), innovation=8014, weight=-0.7756510133018016, enabled=True)
+	DefaultConnectionGene(key=(-2, 1386), innovation=8015, weight=2.1893580350345196, enabled=True)
+	DefaultConnectionGene(key=(-2, 1387), innovation=8016, weight=-0.5981290838176061, enabled=True)
+	DefaultConnectionGene(key=(-2, 1388), innovation=8017, weight=1.7124676357717812, enabled=True)
+	DefaultConnectionGene(key=(-2, 1389), innovation=8018, weight=3.1188465876403937, enabled=True)
+	DefaultConnectionGene(key=(-2, 1390), innovation=8019, weight=0.7324253395139316, enabled=True)
+	DefaultConnectionGene(key=(-2, 1391), innovation=8020, weight=1.2852634472709803, enabled=True)
+	DefaultConnectionGene(key=(-2, 1392), innovation=8021, weight=-0.740836985267418, enabled=False)
+	DefaultConnectionGene(key=(-2, 1393), innovation=8022, weight=0.12266130002849523, enabled=False)
+	DefaultConnectionGene(key=(-2, 1394), innovation=8023, weight=0.1013284143294986, enabled=True)
+	DefaultConnectionGene(key=(-2, 1395), innovation=8024, weight=-0.01397452181146741, enabled=True)
+	DefaultConnectionGene(key=(-2, 1396), innovation=8025, weight=-0.09838910649183674, enabled=True)
+	DefaultConnectionGene(key=(-2, 1397), innovation=8026, weight=0.7224726336991194, enabled=True)
+	DefaultConnectionGene(key=(-2, 1398), innovation=8027, weight=0.3812582745458474, enabled=True)
+	DefaultConnectionGene(key=(-2, 1399), innovation=8028, weight=-0.5388266594307615, enabled=True)
+	DefaultConnectionGene(key=(-2, 1400), innovation=8029, weight=-0.2834551540046887, enabled=True)
+	DefaultConnectionGene(key=(-2, 1401), innovation=8030, weight=-0.5063328970545874, enabled=True)
+	DefaultConnectionGene(key=(-2, 1402), innovation=8031, weight=2.538848217500843, enabled=True)
+	DefaultConnectionGene(key=(-2, 1403), innovation=8032, weight=1.2235153308288524, enabled=True)
+	DefaultConnectionGene(key=(-2, 1404), innovation=8033, weight=-0.03133410397659863, enabled=True)
+	DefaultConnectionGene(key=(-2, 1405), innovation=8034, weight=0.3179036317648162, enabled=True)
+	DefaultConnectionGene(key=(-2, 1406), innovation=8035, weight=-0.11437459052359442, enabled=False)
+	DefaultConnectionGene(key=(-2, 1407), innovation=8036, weight=-0.7664339874335666, enabled=True)
+	DefaultConnectionGene(key=(-2, 1408), innovation=8037, weight=0.11919631468470007, enabled=True)
+	DefaultConnectionGene(key=(-2, 1409), innovation=8038, weight=0.9342471290896228, enabled=True)
+	DefaultConnectionGene(key=(-2, 1410), innovation=8039, weight=-1.4764889454970658, enabled=True)
+	DefaultConnectionGene(key=(-2, 1411), innovation=8040, weight=2.211326205149421, enabled=True)
+	DefaultConnectionGene(key=(-2, 1412), innovation=8041, weight=-0.38494721493388584, enabled=True)
+	DefaultConnectionGene(key=(-2, 1413), innovation=8042, weight=-0.894235918025055, enabled=True)
+	DefaultConnectionGene(key=(-2, 1414), innovation=8043, weight=0.5230454319935949, enabled=True)
+	DefaultConnectionGene(key=(-2, 1415), innovation=8044, weight=-1.7775123851850947, enabled=True)
+	DefaultConnectionGene(key=(-2, 1416), innovation=8045, weight=-1.186593695334383, enabled=True)
+	DefaultConnectionGene(key=(-2, 1417), innovation=8046, weight=-0.07533820456328377, enabled=True)
+	DefaultConnectionGene(key=(-2, 1418), innovation=8047, weight=0.08114240174700371, enabled=False)
+	DefaultConnectionGene(key=(-2, 1419), innovation=8048, weight=1.5778924416273814, enabled=True)
+	DefaultConnectionGene(key=(-2, 1420), innovation=8049, weight=1.6353481517792816, enabled=False)
+	DefaultConnectionGene(key=(-2, 1421), innovation=8050, weight=0.7316066349784428, enabled=True)
+	DefaultConnectionGene(key=(-2, 1422), innovation=8051, weight=0.8820348788002379, enabled=True)
+	DefaultConnectionGene(key=(-2, 1423), innovation=8052, weight=-0.08262332753068137, enabled=True)
+	DefaultConnectionGene(key=(-2, 1424), innovation=8053, weight=2.390472505101369, enabled=True)
+	DefaultConnectionGene(key=(-2, 1425), innovation=8054, weight=2.8857167214140738, enabled=True)
+	DefaultConnectionGene(key=(-2, 1426), innovation=8055, weight=-0.7733519690971977, enabled=True)
+	DefaultConnectionGene(key=(-2, 1427), innovation=8056, weight=-0.09878601928391682, enabled=True)
+	DefaultConnectionGene(key=(-2, 1428), innovation=8057, weight=-0.27214971998067267, enabled=True)
+	DefaultConnectionGene(key=(-2, 1429), innovation=8058, weight=-0.3978891155443457, enabled=True)
+	DefaultConnectionGene(key=(-2, 1430), innovation=8059, weight=-0.006649973073106219, enabled=True)
+	DefaultConnectionGene(key=(-2, 1431), innovation=8060, weight=-0.2942150594769257, enabled=True)
+	DefaultConnectionGene(key=(-2, 1432), innovation=8061, weight=0.6974033392255321, enabled=True)
+	DefaultConnectionGene(key=(-2, 1433), innovation=8062, weight=2.3862401811021168, enabled=True)
+	DefaultConnectionGene(key=(-2, 1434), innovation=8063, weight=1.754666284143244, enabled=True)
+	DefaultConnectionGene(key=(-2, 1435), innovation=8064, weight=-1.067422031989556, enabled=True)
+	DefaultConnectionGene(key=(-2, 1436), innovation=8065, weight=0.2703976656516487, enabled=True)
+	DefaultConnectionGene(key=(-2, 1437), innovation=8066, weight=0.8394192096880586, enabled=True)
+	DefaultConnectionGene(key=(-2, 1438), innovation=8067, weight=-0.18153513891343415, enabled=True)
+	DefaultConnectionGene(key=(-2, 1439), innovation=8068, weight=1.6830976633380517, enabled=True)
+	DefaultConnectionGene(key=(-2, 1440), innovation=8069, weight=1.1064807200058433, enabled=True)
+	DefaultConnectionGene(key=(-1, 0), innovation=865, weight=0.5396163762882371, enabled=True)
+	DefaultConnectionGene(key=(-1, 1297), innovation=7782, weight=-1.043247046327497, enabled=True)
+	DefaultConnectionGene(key=(-1, 1298), innovation=7783, weight=-0.6763631049763713, enabled=True)
+	DefaultConnectionGene(key=(-1, 1299), innovation=7784, weight=0.4804204315869987, enabled=True)
+	DefaultConnectionGene(key=(-1, 1300), innovation=7785, weight=-0.41790563004027426, enabled=True)
+	DefaultConnectionGene(key=(-1, 1301), innovation=7786, weight=0.6717655403719129, enabled=True)
+	DefaultConnectionGene(key=(-1, 1302), innovation=7787, weight=1.1012004847499344, enabled=True)
+	DefaultConnectionGene(key=(-1, 1303), innovation=7788, weight=-2.2164212444827607, enabled=True)
+	DefaultConnectionGene(key=(-1, 1304), innovation=7789, weight=-0.7884880423507513, enabled=True)
+	DefaultConnectionGene(key=(-1, 1305), innovation=7790, weight=-1.389318907521763, enabled=True)
+	DefaultConnectionGene(key=(-1, 1306), innovation=7791, weight=0.6167405846109226, enabled=True)
+	DefaultConnectionGene(key=(-1, 1307), innovation=7792, weight=0.25665205120784557, enabled=True)
+	DefaultConnectionGene(key=(-1, 1308), innovation=7793, weight=-1.0976808297156584, enabled=False)
+	DefaultConnectionGene(key=(-1, 1309), innovation=7794, weight=1.1873262748930242, enabled=True)
+	DefaultConnectionGene(key=(-1, 1310), innovation=7795, weight=-1.0772654174009775, enabled=True)
+	DefaultConnectionGene(key=(-1, 1311), innovation=7796, weight=-0.1268246515610739, enabled=True)
+	DefaultConnectionGene(key=(-1, 1312), innovation=7797, weight=0.6525679387851037, enabled=True)
+	DefaultConnectionGene(key=(-1, 1313), innovation=7798, weight=-1.0453711317347623, enabled=True)
+	DefaultConnectionGene(key=(-1, 1314), innovation=7799, weight=-0.38846431316597796, enabled=False)
+	DefaultConnectionGene(key=(-1, 1315), innovation=7800, weight=-0.5835834920671971, enabled=True)
+	DefaultConnectionGene(key=(-1, 1316), innovation=7801, weight=1.1095672236877376, enabled=True)
+	DefaultConnectionGene(key=(-1, 1317), innovation=7802, weight=-0.002353111455786816, enabled=True)
+	DefaultConnectionGene(key=(-1, 1318), innovation=7803, weight=-0.584992241921766, enabled=True)
+	DefaultConnectionGene(key=(-1, 1319), innovation=7804, weight=-1.0417076096881117, enabled=True)
+	DefaultConnectionGene(key=(-1, 1320), innovation=7805, weight=1.8810688910621853, enabled=True)
+	DefaultConnectionGene(key=(-1, 1321), innovation=7806, weight=0.7495435064448951, enabled=True)
+	DefaultConnectionGene(key=(-1, 1322), innovation=7807, weight=0.5007777941047846, enabled=True)
+	DefaultConnectionGene(key=(-1, 1323), innovation=7808, weight=-0.8033226946361925, enabled=True)
+	DefaultConnectionGene(key=(-1, 1324), innovation=7809, weight=-0.4195333964544578, enabled=True)
+	DefaultConnectionGene(key=(-1, 1325), innovation=7810, weight=-1.0549150696054972, enabled=True)
+	DefaultConnectionGene(key=(-1, 1327), innovation=7812, weight=-2.8620204629484682, enabled=True)
+	DefaultConnectionGene(key=(-1, 1328), innovation=7813, weight=-0.006997108700115162, enabled=True)
+	DefaultConnectionGene(key=(-1, 1329), innovation=7814, weight=-1.072860939529734, enabled=True)
+	DefaultConnectionGene(key=(-1, 1330), innovation=7815, weight=-1.0835158860159826, enabled=True)
+	DefaultConnectionGene(key=(-1, 1331), innovation=7816, weight=-0.24280978345836746, enabled=True)
+	DefaultConnectionGene(key=(-1, 1332), innovation=7817, weight=-0.6231057080836898, enabled=True)
+	DefaultConnectionGene(key=(-1, 1333), innovation=7818, weight=1.7359558871557637, enabled=True)
+	DefaultConnectionGene(key=(-1, 1334), innovation=7819, weight=-0.3659322899548351, enabled=True)
+	DefaultConnectionGene(key=(-1, 1335), innovation=7820, weight=1.1409794246423353, enabled=True)
+	DefaultConnectionGene(key=(-1, 1336), innovation=7821, weight=0.8133045865511517, enabled=True)
+	DefaultConnectionGene(key=(-1, 1337), innovation=7822, weight=1.2717674955248428, enabled=True)
+	DefaultConnectionGene(key=(-1, 1338), innovation=7823, weight=0.8317294478604585, enabled=True)
+	DefaultConnectionGene(key=(-1, 1339), innovation=7824, weight=-0.6039744020277314, enabled=True)
+	DefaultConnectionGene(key=(-1, 1340), innovation=7825, weight=1.5428168477875033, enabled=True)
+	DefaultConnectionGene(key=(-1, 1341), innovation=7826, weight=-0.09460266666177886, enabled=True)
+	DefaultConnectionGene(key=(-1, 1342), innovation=7827, weight=-0.11915250956191448, enabled=True)
+	DefaultConnectionGene(key=(-1, 1343), innovation=7828, weight=0.08160558589915065, enabled=False)
+	DefaultConnectionGene(key=(-1, 1344), innovation=7829, weight=-1.0683916532854563, enabled=True)
+	DefaultConnectionGene(key=(-1, 1345), innovation=7830, weight=0.16176087114094284, enabled=False)
+	DefaultConnectionGene(key=(-1, 1346), innovation=7831, weight=-0.06330609892753633, enabled=True)
+	DefaultConnectionGene(key=(-1, 1347), innovation=7832, weight=-1.47522883081954, enabled=True)
+	DefaultConnectionGene(key=(-1, 1348), innovation=7833, weight=-1.1723434037221143, enabled=True)
+	DefaultConnectionGene(key=(-1, 1349), innovation=7834, weight=-0.8257800155475752, enabled=True)
+	DefaultConnectionGene(key=(-1, 1350), innovation=7835, weight=-0.1618157253324634, enabled=True)
+	DefaultConnectionGene(key=(-1, 1351), innovation=7836, weight=1.1846028272697573, enabled=True)
+	DefaultConnectionGene(key=(-1, 1352), innovation=7837, weight=-0.3081283295056196, enabled=True)
+	DefaultConnectionGene(key=(-1, 1353), innovation=7838, weight=-0.000679674182825607, enabled=True)
+	DefaultConnectionGene(key=(-1, 1354), innovation=7839, weight=-0.7457923014003903, enabled=True)
+	DefaultConnectionGene(key=(-1, 1355), innovation=7840, weight=-0.37878390313079424, enabled=True)
+	DefaultConnectionGene(key=(-1, 1356), innovation=7841, weight=-0.22388226037388925, enabled=True)
+	DefaultConnectionGene(key=(-1, 1357), innovation=7842, weight=0.5407935822135378, enabled=True)
+	DefaultConnectionGene(key=(-1, 1358), innovation=7843, weight=-0.037578752471568944, enabled=True)
+	DefaultConnectionGene(key=(-1, 1359), innovation=7844, weight=-0.11992784969654413, enabled=False)
+	DefaultConnectionGene(key=(-1, 1360), innovation=7845, weight=0.19339403119580856, enabled=True)
+	DefaultConnectionGene(key=(-1, 1361), innovation=7846, weight=0.4237242421342241, enabled=False)
+	DefaultConnectionGene(key=(-1, 1362), innovation=7847, weight=0.6770122243305745, enabled=True)
+	DefaultConnectionGene(key=(-1, 1363), innovation=7848, weight=0.29591477070274697, enabled=True)
+	DefaultConnectionGene(key=(-1, 1364), innovation=7849, weight=-0.7197454794295034, enabled=True)
+	DefaultConnectionGene(key=(-1, 1365), innovation=7850, weight=0.12715997905172416, enabled=True)
+	DefaultConnectionGene(key=(-1, 1366), innovation=7851, weight=0.18411754539527042, enabled=True)
+	DefaultConnectionGene(key=(-1, 1367), innovation=7852, weight=1.1464038960917922, enabled=True)
+	DefaultConnectionGene(key=(-1, 1368), innovation=7853, weight=0.018872207891254517, enabled=True)
+	DefaultConnectionGene(key=(-1, 1369), innovation=7854, weight=-1.4728666949678204, enabled=True)
+	DefaultConnectionGene(key=(-1, 1370), innovation=7855, weight=1.3560306291185018, enabled=True)
+	DefaultConnectionGene(key=(-1, 1371), innovation=7856, weight=0.009539957938966684, enabled=True)
+	DefaultConnectionGene(key=(-1, 1372), innovation=7857, weight=1.0056274789764028, enabled=True)
+	DefaultConnectionGene(key=(-1, 1373), innovation=7858, weight=0.1090871027457716, enabled=True)
+	DefaultConnectionGene(key=(-1, 1374), innovation=7859, weight=-0.32470476085425415, enabled=True)
+	DefaultConnectionGene(key=(-1, 1375), innovation=7860, weight=0.6984993648642704, enabled=True)
+	DefaultConnectionGene(key=(-1, 1376), innovation=7861, weight=0.14096190149544338, enabled=True)
+	DefaultConnectionGene(key=(-1, 1377), innovation=7862, weight=-0.47037768268806945, enabled=True)
+	DefaultConnectionGene(key=(-1, 1378), innovation=7863, weight=1.4927983540590342, enabled=True)
+	DefaultConnectionGene(key=(-1, 1379), innovation=7864, weight=1.768809989101592, enabled=True)
+	DefaultConnectionGene(key=(-1, 1380), innovation=7865, weight=0.3854362066500616, enabled=True)
+	DefaultConnectionGene(key=(-1, 1381), innovation=7866, weight=0.4779177848420517, enabled=True)
+	DefaultConnectionGene(key=(-1, 1382), innovation=7867, weight=0.3342472570643118, enabled=True)
+	DefaultConnectionGene(key=(-1, 1383), innovation=7868, weight=0.5331155404703798, enabled=True)
+	DefaultConnectionGene(key=(-1, 1384), innovation=7869, weight=-0.7501080956417231, enabled=True)
+	DefaultConnectionGene(key=(-1, 1385), innovation=7870, weight=-1.4132799247414962, enabled=True)
+	DefaultConnectionGene(key=(-1, 1386), innovation=7871, weight=-0.39321469416980964, enabled=True)
+	DefaultConnectionGene(key=(-1, 1387), innovation=7872, weight=-0.06078191496684111, enabled=True)
+	DefaultConnectionGene(key=(-1, 1388), innovation=7873, weight=0.1313474843527742, enabled=True)
+	DefaultConnectionGene(key=(-1, 1389), innovation=7874, weight=1.2204133162882698, enabled=True)
+	DefaultConnectionGene(key=(-1, 1390), innovation=7875, weight=0.4037620902336532, enabled=True)
+	DefaultConnectionGene(key=(-1, 1391), innovation=7876, weight=-1.3080569971198082, enabled=True)
+	DefaultConnectionGene(key=(-1, 1392), innovation=7877, weight=-0.7436303252049853, enabled=True)
+	DefaultConnectionGene(key=(-1, 1393), innovation=7878, weight=-0.23309641928606506, enabled=False)
+	DefaultConnectionGene(key=(-1, 1394), innovation=7879, weight=-0.35170906983657146, enabled=True)
+	DefaultConnectionGene(key=(-1, 1395), innovation=7880, weight=-1.172113733740564, enabled=True)
+	DefaultConnectionGene(key=(-1, 1396), innovation=7881, weight=1.0752672904700986, enabled=True)
+	DefaultConnectionGene(key=(-1, 1397), innovation=7882, weight=-0.31747372921479344, enabled=True)
+	DefaultConnectionGene(key=(-1, 1398), innovation=7883, weight=1.3355702170589532, enabled=True)
+	DefaultConnectionGene(key=(-1, 1399), innovation=7884, weight=-0.3179963814739257, enabled=True)
+	DefaultConnectionGene(key=(-1, 1400), innovation=7885, weight=0.11448963348263824, enabled=True)
+	DefaultConnectionGene(key=(-1, 1401), innovation=7886, weight=-0.7838696731303885, enabled=True)
+	DefaultConnectionGene(key=(-1, 1402), innovation=7887, weight=0.9152837467365933, enabled=True)
+	DefaultConnectionGene(key=(-1, 1403), innovation=7888, weight=1.5242484589061545, enabled=True)
+	DefaultConnectionGene(key=(-1, 1404), innovation=7889, weight=-2.6201681538098125, enabled=True)
+	DefaultConnectionGene(key=(-1, 1405), innovation=7890, weight=-0.6575116477770532, enabled=True)
+	DefaultConnectionGene(key=(-1, 1406), innovation=7891, weight=-0.5954604012275675, enabled=True)
+	DefaultConnectionGene(key=(-1, 1407), innovation=7892, weight=0.332949096171529, enabled=True)
+	DefaultConnectionGene(key=(-1, 1408), innovation=7893, weight=1.0547569214162291, enabled=True)
+	DefaultConnectionGene(key=(-1, 1409), innovation=7894, weight=1.3348427821953741, enabled=True)
+	DefaultConnectionGene(key=(-1, 1410), innovation=7895, weight=0.7871478707908214, enabled=True)
+	DefaultConnectionGene(key=(-1, 1411), innovation=7896, weight=-0.47610130041616616, enabled=False)
+	DefaultConnectionGene(key=(-1, 1412), innovation=7897, weight=3.5660874174103308, enabled=True)
+	DefaultConnectionGene(key=(-1, 1413), innovation=7898, weight=0.3757633857847171, enabled=True)
+	DefaultConnectionGene(key=(-1, 1414), innovation=7899, weight=-2.82254234201541, enabled=True)
+	DefaultConnectionGene(key=(-1, 1415), innovation=7900, weight=-1.8895242835672241, enabled=True)
+	DefaultConnectionGene(key=(-1, 1416), innovation=7901, weight=-0.059126062030194215, enabled=True)
+	DefaultConnectionGene(key=(-1, 1417), innovation=7902, weight=0.2852416501305562, enabled=True)
+	DefaultConnectionGene(key=(-1, 1418), innovation=7903, weight=-2.384032668733338, enabled=True)
+	DefaultConnectionGene(key=(-1, 1419), innovation=7904, weight=0.730769337607903, enabled=True)
+	DefaultConnectionGene(key=(-1, 1420), innovation=7905, weight=1.4253042885233298, enabled=True)
+	DefaultConnectionGene(key=(-1, 1421), innovation=7906, weight=1.1701995894053678, enabled=True)
+	DefaultConnectionGene(key=(-1, 1422), innovation=7907, weight=-0.41289701002150575, enabled=False)
+	DefaultConnectionGene(key=(-1, 1423), innovation=7908, weight=-0.11500116124801002, enabled=True)
+	DefaultConnectionGene(key=(-1, 1424), innovation=7909, weight=0.48296070252632545, enabled=True)
+	DefaultConnectionGene(key=(-1, 1425), innovation=7910, weight=0.6368460063871798, enabled=True)
+	DefaultConnectionGene(key=(-1, 1426), innovation=7911, weight=1.2897397780365365, enabled=True)
+	DefaultConnectionGene(key=(-1, 1427), innovation=7912, weight=-0.4474114086357867, enabled=True)
+	DefaultConnectionGene(key=(-1, 1428), innovation=7913, weight=-0.34933904460411724, enabled=True)
+	DefaultConnectionGene(key=(-1, 1429), innovation=7914, weight=-0.9207054871036047, enabled=True)
+	DefaultConnectionGene(key=(-1, 1430), innovation=7915, weight=0.8231431990596838, enabled=True)
+	DefaultConnectionGene(key=(-1, 1431), innovation=7916, weight=-0.9105314098706088, enabled=True)
+	DefaultConnectionGene(key=(-1, 1432), innovation=7917, weight=-1.4519726989999806, enabled=False)
+	DefaultConnectionGene(key=(-1, 1433), innovation=7918, weight=-2.688881838020577, enabled=True)
+	DefaultConnectionGene(key=(-1, 1434), innovation=7919, weight=-0.5322588904604743, enabled=True)
+	DefaultConnectionGene(key=(-1, 1435), innovation=7920, weight=1.1079569537302572, enabled=True)
+	DefaultConnectionGene(key=(-1, 1436), innovation=7921, weight=-0.2887070877430627, enabled=True)
+	DefaultConnectionGene(key=(-1, 1437), innovation=7922, weight=2.034466977839968, enabled=True)
+	DefaultConnectionGene(key=(-1, 1438), innovation=7923, weight=1.15492655053882, enabled=True)
+	DefaultConnectionGene(key=(-1, 1439), innovation=7924, weight=1.8368366280359598, enabled=True)
+	DefaultConnectionGene(key=(-1, 1440), innovation=7925, weight=-0.17275719299490977, enabled=True)
+	DefaultConnectionGene(key=(-1, 2317), innovation=13871, weight=-0.16403889537041624, enabled=True)
+	DefaultConnectionGene(key=(1297, 0), innovation=8502, weight=0.20606976702881885, enabled=True)
+	DefaultConnectionGene(key=(1298, 0), innovation=8503, weight=0.07776633346229045, enabled=True)
+	DefaultConnectionGene(key=(1299, 0), innovation=8504, weight=0.045828076556853226, enabled=True)
+	DefaultConnectionGene(key=(1300, 0), innovation=8505, weight=-0.17499934717799043, enabled=True)
+	DefaultConnectionGene(key=(1301, 0), innovation=8506, weight=0.5144358170161162, enabled=True)
+	DefaultConnectionGene(key=(1302, 0), innovation=8507, weight=0.7814648945830229, enabled=True)
+	DefaultConnectionGene(key=(1303, 0), innovation=8508, weight=0.07036104566119077, enabled=True)
+	DefaultConnectionGene(key=(1304, 0), innovation=8509, weight=1.4164929823722563, enabled=True)
+	DefaultConnectionGene(key=(1305, 0), innovation=8510, weight=-0.6155076755913065, enabled=True)
+	DefaultConnectionGene(key=(1306, 0), innovation=8511, weight=-3.528828873969995, enabled=True)
+	DefaultConnectionGene(key=(1307, 0), innovation=8512, weight=0.7492847205488192, enabled=True)
+	DefaultConnectionGene(key=(1308, 0), innovation=8513, weight=0.10536928270305984, enabled=True)
+	DefaultConnectionGene(key=(1309, 0), innovation=8514, weight=1.3615801503851392, enabled=True)
+	DefaultConnectionGene(key=(1310, 0), innovation=8515, weight=1.1209473187378758, enabled=True)
+	DefaultConnectionGene(key=(1311, 0), innovation=8516, weight=0.8992120070681302, enabled=True)
+	DefaultConnectionGene(key=(1312, 0), innovation=8517, weight=-0.8080529537134173, enabled=True)
+	DefaultConnectionGene(key=(1313, 0), innovation=8518, weight=-0.9831207451239349, enabled=False)
+	DefaultConnectionGene(key=(1314, 0), innovation=8519, weight=0.3716845294005554, enabled=True)
+	DefaultConnectionGene(key=(1315, 0), innovation=8520, weight=0.2847917372780216, enabled=True)
+	DefaultConnectionGene(key=(1316, 0), innovation=8521, weight=-1.938864047185088, enabled=True)
+	DefaultConnectionGene(key=(1317, 0), innovation=8522, weight=-0.02058591077108754, enabled=True)
+	DefaultConnectionGene(key=(1318, 0), innovation=8523, weight=-1.642486298351295, enabled=True)
+	DefaultConnectionGene(key=(1319, 0), innovation=8524, weight=-0.15841976144501602, enabled=True)
+	DefaultConnectionGene(key=(1320, 0), innovation=8525, weight=0.9361875411331102, enabled=True)
+	DefaultConnectionGene(key=(1321, 0), innovation=8526, weight=0.39361484217788323, enabled=True)
+	DefaultConnectionGene(key=(1322, 0), innovation=8527, weight=-1.1699126252223544, enabled=True)
+	DefaultConnectionGene(key=(1323, 0), innovation=8528, weight=-1.0009130747569257, enabled=True)
+	DefaultConnectionGene(key=(1324, 0), innovation=8529, weight=-0.6073611366275247, enabled=True)
+	DefaultConnectionGene(key=(1325, 0), innovation=8530, weight=0.048831922438315065, enabled=True)
+	DefaultConnectionGene(key=(1327, 0), innovation=8532, weight=-0.4146493147133299, enabled=True)
+	DefaultConnectionGene(key=(1328, 0), innovation=8533, weight=0.5692557116188816, enabled=True)
+	DefaultConnectionGene(key=(1329, 0), innovation=8534, weight=0.2028035742677467, enabled=True)
+	DefaultConnectionGene(key=(1330, 0), innovation=8535, weight=-1.0986777497533002, enabled=True)
+	DefaultConnectionGene(key=(1331, 0), innovation=8536, weight=-0.6358861486862437, enabled=True)
+	DefaultConnectionGene(key=(1332, 0), innovation=8537, weight=0.23292388142868195, enabled=True)
+	DefaultConnectionGene(key=(1333, 0), innovation=8538, weight=2.1975668554234984, enabled=False)
+	DefaultConnectionGene(key=(1334, 0), innovation=8539, weight=-0.5457079610234299, enabled=True)
+	DefaultConnectionGene(key=(1335, 0), innovation=8540, weight=-0.3891881289884818, enabled=True)
+	DefaultConnectionGene(key=(1336, 0), innovation=8541, weight=1.2524592966818393, enabled=True)
+	DefaultConnectionGene(key=(1337, 0), innovation=8542, weight=0.2566376904082929, enabled=True)
+	DefaultConnectionGene(key=(1338, 0), innovation=8543, weight=1.0872994136646026, enabled=True)
+	DefaultConnectionGene(key=(1339, 0), innovation=8544, weight=-0.42804331285664077, enabled=True)
+	DefaultConnectionGene(key=(1340, 0), innovation=8545, weight=1.630851912528097, enabled=True)
+	DefaultConnectionGene(key=(1341, 0), innovation=8546, weight=-0.6234816187908772, enabled=True)
+	DefaultConnectionGene(key=(1342, 0), innovation=8547, weight=-0.24549927765745805, enabled=True)
+	DefaultConnectionGene(key=(1343, 0), innovation=8548, weight=-0.3182369029997641, enabled=True)
+	DefaultConnectionGene(key=(1344, 0), innovation=8549, weight=-0.6311435413425877, enabled=True)
+	DefaultConnectionGene(key=(1345, 0), innovation=8550, weight=0.6520605052461301, enabled=True)
+	DefaultConnectionGene(key=(1346, 0), innovation=8551, weight=0.584630772429119, enabled=True)
+	DefaultConnectionGene(key=(1347, 0), innovation=8552, weight=0.30512447179426816, enabled=True)
+	DefaultConnectionGene(key=(1348, 0), innovation=8553, weight=0.7869725190198983, enabled=True)
+	DefaultConnectionGene(key=(1349, 0), innovation=8554, weight=-0.8680136065208137, enabled=True)
+	DefaultConnectionGene(key=(1350, 0), innovation=8555, weight=2.577946586964552, enabled=True)
+	DefaultConnectionGene(key=(1351, 0), innovation=8556, weight=-0.7189724686217218, enabled=True)
+	DefaultConnectionGene(key=(1352, 0), innovation=8557, weight=-0.03684012330521125, enabled=True)
+	DefaultConnectionGene(key=(1353, 0), innovation=8558, weight=0.5511359560601111, enabled=True)
+	DefaultConnectionGene(key=(1354, 0), innovation=8559, weight=-1.2334238400348694, enabled=True)
+	DefaultConnectionGene(key=(1355, 0), innovation=8560, weight=-0.8151664422423623, enabled=False)
+	DefaultConnectionGene(key=(1356, 0), innovation=8561, weight=0.3721010264639035, enabled=True)
+	DefaultConnectionGene(key=(1357, 0), innovation=8562, weight=-0.1976768878046536, enabled=True)
+	DefaultConnectionGene(key=(1358, 0), innovation=8563, weight=-0.7154290585315952, enabled=True)
+	DefaultConnectionGene(key=(1359, 0), innovation=8564, weight=1.805454753229365, enabled=True)
+	DefaultConnectionGene(key=(1360, 0), innovation=8565, weight=0.21030444406103066, enabled=True)
+	DefaultConnectionGene(key=(1361, 0), innovation=8566, weight=-0.7678334634831564, enabled=True)
+	DefaultConnectionGene(key=(1362, 0), innovation=8567, weight=-3.5462044875268015, enabled=True)
+	DefaultConnectionGene(key=(1363, 0), innovation=8568, weight=0.9651003381610342, enabled=True)
+	DefaultConnectionGene(key=(1364, 0), innovation=8569, weight=1.5058146389106573, enabled=True)
+	DefaultConnectionGene(key=(1365, 0), innovation=8570, weight=1.9638752462786915, enabled=False)
+	DefaultConnectionGene(key=(1366, 0), innovation=8571, weight=-0.48840860237199135, enabled=True)
+	DefaultConnectionGene(key=(1367, 0), innovation=8572, weight=0.4416837537263223, enabled=True)
+	DefaultConnectionGene(key=(1368, 0), innovation=8573, weight=2.0822933046549323, enabled=True)
+	DefaultConnectionGene(key=(1369, 0), innovation=8574, weight=1.4688843486415113, enabled=True)
+	DefaultConnectionGene(key=(1370, 0), innovation=8575, weight=0.20987312614002707, enabled=True)
+	DefaultConnectionGene(key=(1371, 0), innovation=8576, weight=0.8888901526633789, enabled=True)
+	DefaultConnectionGene(key=(1372, 0), innovation=8577, weight=2.6346605196515562, enabled=True)
+	DefaultConnectionGene(key=(1373, 0), innovation=8578, weight=-1.5974536711349914, enabled=True)
+	DefaultConnectionGene(key=(1374, 0), innovation=8579, weight=2.238734119102754, enabled=True)
+	DefaultConnectionGene(key=(1375, 0), innovation=8580, weight=-0.8769796784342667, enabled=True)
+	DefaultConnectionGene(key=(1376, 0), innovation=8581, weight=-1.3648864827198224, enabled=True)
+	DefaultConnectionGene(key=(1377, 0), innovation=8582, weight=0.33844764989223547, enabled=True)
+	DefaultConnectionGene(key=(1378, 0), innovation=8583, weight=-0.5342057587804174, enabled=True)
+	DefaultConnectionGene(key=(1379, 0), innovation=8584, weight=0.6743656848589075, enabled=True)
+	DefaultConnectionGene(key=(1380, 0), innovation=8585, weight=-0.6403785811750701, enabled=True)
+	DefaultConnectionGene(key=(1381, 0), innovation=8586, weight=0.8880291164407996, enabled=True)
+	DefaultConnectionGene(key=(1382, 0), innovation=8587, weight=0.3465997704352227, enabled=False)
+	DefaultConnectionGene(key=(1383, 0), innovation=8588, weight=-2.40512034214515, enabled=True)
+	DefaultConnectionGene(key=(1384, 0), innovation=8589, weight=-1.6322643199744464, enabled=False)
+	DefaultConnectionGene(key=(1385, 0), innovation=8590, weight=0.1118535474100826, enabled=True)
+	DefaultConnectionGene(key=(1386, 0), innovation=8591, weight=0.058829254132215625, enabled=True)
+	DefaultConnectionGene(key=(1387, 0), innovation=8592, weight=-0.5358907511587995, enabled=True)
+	DefaultConnectionGene(key=(1388, 0), innovation=8593, weight=-0.5486642487791591, enabled=True)
+	DefaultConnectionGene(key=(1389, 0), innovation=8594, weight=1.0617860995275263, enabled=True)
+	DefaultConnectionGene(key=(1390, 0), innovation=8595, weight=-0.3901099631324666, enabled=True)
+	DefaultConnectionGene(key=(1391, 0), innovation=8596, weight=-0.2916611359499768, enabled=True)
+	DefaultConnectionGene(key=(1392, 0), innovation=8597, weight=1.4394343767844329, enabled=True)
+	DefaultConnectionGene(key=(1393, 0), innovation=8598, weight=1.0101933892575288, enabled=False)
+	DefaultConnectionGene(key=(1394, 0), innovation=8599, weight=-0.03454305014786406, enabled=True)
+	DefaultConnectionGene(key=(1395, 0), innovation=8600, weight=-0.40141096485152067, enabled=True)
+	DefaultConnectionGene(key=(1396, 0), innovation=8601, weight=1.2398687055268212, enabled=True)
+	DefaultConnectionGene(key=(1397, 0), innovation=8602, weight=-1.6159016937085704, enabled=True)
+	DefaultConnectionGene(key=(1398, 0), innovation=8603, weight=-1.145432901060627, enabled=True)
+	DefaultConnectionGene(key=(1399, 0), innovation=8604, weight=-3.3283315484633778, enabled=True)
+	DefaultConnectionGene(key=(1400, 0), innovation=8605, weight=-0.10745631067634168, enabled=True)
+	DefaultConnectionGene(key=(1401, 0), innovation=8606, weight=-0.30140131204382914, enabled=True)
+	DefaultConnectionGene(key=(1402, 0), innovation=8607, weight=-0.3643929718245027, enabled=True)
+	DefaultConnectionGene(key=(1403, 0), innovation=8608, weight=-0.7124205126493882, enabled=True)
+	DefaultConnectionGene(key=(1404, 0), innovation=8609, weight=-0.06483277934277443, enabled=True)
+	DefaultConnectionGene(key=(1405, 0), innovation=8610, weight=0.7207444800812214, enabled=True)
+	DefaultConnectionGene(key=(1406, 0), innovation=8611, weight=-0.47141907214972095, enabled=True)
+	DefaultConnectionGene(key=(1407, 0), innovation=8612, weight=1.2348283190295029, enabled=True)
+	DefaultConnectionGene(key=(1408, 0), innovation=8613, weight=-2.992281646323902, enabled=True)
+	DefaultConnectionGene(key=(1409, 0), innovation=8614, weight=0.4301423643925667, enabled=True)
+	DefaultConnectionGene(key=(1410, 0), innovation=8615, weight=1.8517347404462574, enabled=True)
+	DefaultConnectionGene(key=(1411, 0), innovation=8616, weight=2.2428205634670357, enabled=True)
+	DefaultConnectionGene(key=(1412, 0), innovation=8617, weight=0.4336949192371067, enabled=True)
+	DefaultConnectionGene(key=(1413, 0), innovation=8618, weight=-0.45200899390911853, enabled=True)
+	DefaultConnectionGene(key=(1414, 0), innovation=8619, weight=0.6327342088362005, enabled=False)
+	DefaultConnectionGene(key=(1415, 0), innovation=8620, weight=-0.14163002410399395, enabled=True)
+	DefaultConnectionGene(key=(1416, 0), innovation=8621, weight=-0.28916968972506474, enabled=True)
+	DefaultConnectionGene(key=(1417, 0), innovation=8622, weight=-0.1784683141120324, enabled=True)
+	DefaultConnectionGene(key=(1418, 0), innovation=8623, weight=-0.08639196552164297, enabled=True)
+	DefaultConnectionGene(key=(1419, 0), innovation=8624, weight=0.45832359272696294, enabled=True)
+	DefaultConnectionGene(key=(1420, 0), innovation=8625, weight=0.07041390554680882, enabled=False)
+	DefaultConnectionGene(key=(1421, 0), innovation=8626, weight=-0.14945566111401176, enabled=True)
+	DefaultConnectionGene(key=(1422, 0), innovation=8627, weight=0.6004301646388395, enabled=False)
+	DefaultConnectionGene(key=(1423, 0), innovation=8628, weight=-1.6030686754329952, enabled=False)
+	DefaultConnectionGene(key=(1424, 0), innovation=8629, weight=-0.24877960504847446, enabled=True)
+	DefaultConnectionGene(key=(1425, 0), innovation=8630, weight=0.12854827832122773, enabled=True)
+	DefaultConnectionGene(key=(1426, 0), innovation=8631, weight=0.3270232379270323, enabled=True)
+	DefaultConnectionGene(key=(1427, 0), innovation=8632, weight=-0.9410561824835616, enabled=True)
+	DefaultConnectionGene(key=(1428, 0), innovation=8633, weight=0.4092580062118144, enabled=True)
+	DefaultConnectionGene(key=(1429, 0), innovation=8634, weight=-0.47794066882666236, enabled=True)
+	DefaultConnectionGene(key=(1430, 0), innovation=8635, weight=1.4484660088701033, enabled=True)
+	DefaultConnectionGene(key=(1431, 0), innovation=8636, weight=-2.050448002030916, enabled=True)
+	DefaultConnectionGene(key=(1432, 0), innovation=8637, weight=-0.22545406526533637, enabled=True)
+	DefaultConnectionGene(key=(1433, 0), innovation=8638, weight=-0.32742650981500176, enabled=True)
+	DefaultConnectionGene(key=(1434, 0), innovation=8639, weight=1.4402652654577333, enabled=True)
+	DefaultConnectionGene(key=(1435, 0), innovation=8640, weight=-1.2508150051746563, enabled=True)
+	DefaultConnectionGene(key=(1436, 0), innovation=8641, weight=0.9114216592584832, enabled=True)
+	DefaultConnectionGene(key=(1437, 0), innovation=8642, weight=0.5627473613567955, enabled=True)
+	DefaultConnectionGene(key=(1438, 0), innovation=8643, weight=-0.32302420880650373, enabled=True)
+	DefaultConnectionGene(key=(1439, 0), innovation=8644, weight=1.5440201677830392, enabled=True)
+	DefaultConnectionGene(key=(1440, 0), innovation=8645, weight=-0.06713916032366386, enabled=False)
+	DefaultConnectionGene(key=(2317, 1308), innovation=13872, weight=-0.9592744351742266, enabled=True)
+Saved winner genome -> /home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/cppn_arc_grid30_adam100_pop16_h144_s0.pkl
