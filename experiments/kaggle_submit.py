@@ -58,17 +58,20 @@ def load_kaggle2025_eval():
 
 def make_test_episode(task, grid_size: int, max_demos: int,
                       rng: random.Random) -> T.Episode:
-    """Episode: demos = train pairs, query = the task's TEST input.
+    """Episode: demos = ALL train pairs, query = the task's TEST input.
 
-    Unlike ARCStore.make_episode (which holds out a train pair as query for
-    fitness), the Kaggle test task's answer is its TEST output, which we do
-    NOT have. We adapt on all train pairs and query on the test input.
+    Challenge protocol (matches ARCStore.make_challenge_episode): every demo
+    pair is used for adaptation (no max_demos cap), and the query is the real
+    test input.  A test task's output is unknown at submission time, so the
+    target is a dummy placeholder -- adaptation never reads `target` for the
+    query forward; the predicted grid comes from `predict_grid` on the
+    adapted phenotype.  `max_demos`/`rng` are kept for call compatibility and
+    ignored.
     """
     pairs = list(getattr(task, "train", []))
     if not pairs:
         raise ValueError(f"task {task.id} has no train pairs")
-    rng.shuffle(pairs)
-    demos = pairs[:max_demos]
+    demos = pairs                    # ALL train demos, never capped
 
     d_in, d_out, din_sh, dout_sh = [], [], [], []
     for x, y in demos:
@@ -78,11 +81,6 @@ def make_test_episode(task, grid_size: int, max_demos: int,
         d_out.append(to)
         din_sh.append(sh_x)
         dout_sh.append(sh_y)
-    while len(d_in) < max_demos:
-        d_in.append(torch.zeros_like(d_in[0]))
-        d_out.append(torch.zeros_like(d_out[0]))
-        din_sh.append((0, 0))
-        dout_sh.append((0, 0))
 
     test_inputs = list(getattr(task, "test", []))
     if not test_inputs:

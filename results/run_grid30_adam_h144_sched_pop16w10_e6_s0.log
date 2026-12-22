@@ -270,3 +270,26 @@ Generation time: 2092.052 sec (2493.942 average)
 
  ****** Running generation 13 ****** 
 
+[gen 14] sgd_task=070dd51e eval=['6fa7a44f', '1d398264', '846bdb03', '4b6b68e5', '7d18a6fb', 'edcc2ff0', 'aab50785', '278e5215', 'e48d4e1a', 'afe3afe9', '98c475bf', 'e6de6e8f'] best=0.7944 mean=0.6841 (3245.2s)
+    tasks solved (acc>0.99): 0/16
+Population's average fitness: 0.68408 stdev: 0.07563
+Best fitness: 0.79441 - size: (144, 839) - species 1 - id 192
+Average adjusted fitness: 0.138
+Mean genetic distance 0.366, standard deviation 0.071
+Population of 16 members in 1 species (after reproduction):
+   ID   age  size   fitness   adj fit  stag
+  ====  ===  ====  =========  =======  ====
+     1   13    16      0.794    0.138     2
+Total extinctions: 0
+Generation time: 3245.360 sec (2612.711 average)
+
+ ****** Running generation 14 ****** 
+
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)

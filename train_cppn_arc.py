@@ -1572,12 +1572,30 @@ class ARCStore:
         return cls(grid_size, tasks, eligible)
 
     def make_episode(self, task, max_demos: int, rng: random.Random) -> Episode:
+        """Challenge protocol: adapt on ALL train demos, predict the real test
+        output (see make_challenge_episode).  `max_demos`/`rng` are accepted
+        for call compatibility and ignored."""
+        return self.make_challenge_episode(task, rng)
+
+    def make_challenge_episode(self, task, rng: random.Random,
+                               max_demos: Optional[int] = None) -> Episode:
+        """ARC-challenge-protocol episode (the canonical training/eval unit).
+
+        SGD adaptation runs on ALL of the task's train demo pairs (no
+        held-out train query, no max_demos cap), and the scored target is
+        the task's real test input/output pair -- the ARC challenge asks the
+        solver to produce task.test output given the train demos and the test
+        input.  `max_demos` is accepted for call compatibility and ignored
+        (all demos are always used).  `rng` is unused (no sampling left).
+        """
         pairs = list(getattr(task, "train", []))
-        q = rng.randrange(len(pairs))
-        qx, qy = pairs[q]
-        demo_pairs = [p for i, p in enumerate(pairs) if i != q]
-        rng.shuffle(demo_pairs)
-        demo_pairs = demo_pairs[:max_demos]
+        test_pairs = list(getattr(task, "test", []))
+        if not pairs:
+            raise ValueError(f"task {task.id} has no train pairs")
+        if not test_pairs:
+            raise ValueError(f"task {task.id} has no test pair")
+
+        demo_pairs = list(pairs)          # ALL train demos, never capped
 
         d_in, d_out, din_sh, dout_sh = [], [], [], []
         for p in demo_pairs:
@@ -1588,15 +1606,10 @@ class ARCStore:
             d_out.append(to)
             din_sh.append(sh_x)
             dout_sh.append(sh_y)
-        # pad to exactly max_demos with zeros if a task has fewer
-        while len(d_in) < max_demos:
-            d_in.append(torch.zeros_like(d_in[0]))
-            d_out.append(torch.zeros_like(d_out[0]))
-            din_sh.append((0, 0))
-            dout_sh.append((0, 0))
 
-        query_in, sh_qx = _grid_to_tensor(qx, self.grid_size)
-        target, shape = _grid_to_tensor(qy, self.grid_size)
+        tx, ty = test_pairs[0]            # the real test input/output pair
+        query_in, sh_qx = _grid_to_tensor(tx, self.grid_size)
+        target, shape = _grid_to_tensor(ty, self.grid_size)
 
         return Episode(
             task_id=str(getattr(task, "id", "unknown")),
@@ -1605,7 +1618,7 @@ class ARCStore:
             query_in=query_in,
             target=target,
             shape=shape,
-            n_demos=len([p for p in pairs if p is not pairs[q]]),
+            n_demos=len(demo_pairs),
             demo_in_shape=din_sh,
             demo_out_shape=dout_sh,
             query_in_shape=sh_qx,
@@ -1967,6 +1980,13 @@ def evaluate_genome(genome, neat_cfg, pc: ParamCoords, sgd_ep: Episode,
             cppn_opt.step()
 
     # --- evaluation on the shared eval task sample ---
+    # CHALLENGE PROTOCOL: every eval episode is a challenge-protocol episode
+    # (make_challenge_episode): the phenotype is SGD-adapted on ALL of the
+    # task's train demo pairs, then scored on how close its prediction of the
+    # task's REAL test output is (cell accuracy vs task.test[0][1]).  The
+    # episode's query_in IS the test input and its target IS the test output,
+    # so the per-episode adaptation (sgd_adapt on demo_in/demo_out) and the
+    # accuracy readout below are the competition's scoring procedure.
     # cfg.es_encode: score the SUBDIVIDED phenotype (ES-HyperNEAT real
     # fitness).  Bias-pruned module regions contribute their verified
     # constant, live regions the live CPPN response; a CPPN that flattens a
