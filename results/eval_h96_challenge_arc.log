@@ -1,0 +1,13 @@
+[challenge:arc] 400 official tasks at grid 30 | genome=genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl | device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [challenge:arc] 10/400 done, 2148s elapsed (214.8s/task) (mean@300 so far 1.0000)
+  [challenge:arc] 20/400 done, 3742s elapsed (187.1s/task) (mean@300 so far 1.0000)
+  [challenge:arc] 30/400 done, 4995s elapsed (166.5s/task) (mean@300 so far 1.0000)
+  [challenge:arc] 40/400 done, 6868s elapsed (171.7s/task) (mean@300 so far 1.0000)
+  [challenge:arc] 50/400 done, 8502s elapsed (170.0s/task) (mean@300 so far 0.9998)
+  [challenge:arc] 60/400 done, 10105s elapsed (168.4s/task) (mean@300 so far 0.9998)
+  [challenge:arc] 70/400 done, 11671s elapsed (166.7s/task) (mean@300 so far 0.9999)
+  [challenge:arc] 80/400 done, 13158s elapsed (164.5s/task) (mean@300 so far 0.9999)

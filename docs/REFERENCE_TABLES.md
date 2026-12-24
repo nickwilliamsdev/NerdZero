@@ -1,5 +1,11 @@
 # nerd-muzero CPPN line — reference tables
 
+> **NOTE (2026-12-22):** eval scoring changed to the ARC-challenge protocol
+> (adapt on ALL train demos, predict the real TEST output, exact grid match).
+> Scores recorded here under the old protocol (≤3 demos, held-out train query,
+> cell-acc ≥0.99) are superseded; current h96-final is 116/120 cell-solved,
+> mean 0.9969 @300. See `docs/latest.md`.
+
 Plain-language reference for the pieces you can vary when running
 `train_cppn_arc.py`. Everything below is read from the current code
 (`train_cppn_arc.py`) and the committed run logs, not from memory.

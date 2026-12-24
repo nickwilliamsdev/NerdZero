@@ -1,0 +1,19 @@
+[challenge:mcts-h96:arcagi2] 120 official tasks at grid 30 | genome=cppn_arc_mcts_h96_s0.pkl h=96 | device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [challenge:arcagi2] 10/120 done, 2470s elapsed (247.0s/task) (mean@300 1.0000, exact 10/10)
+  [challenge:arcagi2] 20/120 done, 4479s elapsed (223.9s/task) (mean@300 1.0000, exact 20/20)
+  [challenge:arcagi2] 30/120 done, 7384s elapsed (246.1s/task) (mean@300 1.0000, exact 30/30)
+  [challenge:arcagi2] 40/120 done, 9759s elapsed (244.0s/task) (mean@300 1.0000, exact 40/40)
+  [challenge:arcagi2] 50/120 done, 12023s elapsed (240.5s/task) (mean@300 1.0000, exact 50/50)
+  [challenge:arcagi2] 60/120 done, 14296s elapsed (238.3s/task) (mean@300 1.0000, exact 60/60)
+  [challenge:arcagi2] 70/120 done, 16648s elapsed (237.8s/task) (mean@300 1.0000, exact 70/70)
+  [challenge:arcagi2] 80/120 done, 20165s elapsed (252.1s/task) (mean@300 1.0000, exact 80/80)
+  [challenge:arcagi2] 90/120 done, 23925s elapsed (265.8s/task) (mean@300 1.0000, exact 90/90)
+  [challenge:arcagi2] 100/120 done, 27644s elapsed (276.4s/task) (mean@300 1.0000, exact 98/100)
+  [challenge:arcagi2] 110/120 done, 31238s elapsed (284.0s/task) (mean@300 0.9999, exact 107/110)
+  [challenge:arcagi2] 120/120 done, 33589s elapsed (279.9s/task) (mean@300 0.9999, exact 117/120)
+
+[challenge:mcts-h96:arcagi2] mcts-h96 | n=120 mean@200=0.9954  mean@300=0.9999  cell-solved@300(>= 0.99)=119/120  EXACT-solved@300=117/120

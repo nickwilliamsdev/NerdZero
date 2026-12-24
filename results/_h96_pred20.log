@@ -1,0 +1,10 @@
+[challenge:h96-final:arcagi2] 20 official tasks at grid 30 | genome=genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl h=96 | device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [challenge:arcagi2] 10/20 done, 2638s elapsed (263.8s/task) (mean@300 0.9999, exact 9/10)
+  [challenge:arcagi2] 20/20 done, 4678s elapsed (233.9s/task) (mean@300 0.9999, exact 19/20)
+
+[challenge:h96-final:arcagi2] h96-final | n=20 mean@100=0.9547  mean@300=0.9999  cell-solved@300(>= 0.99)=20/20  EXACT-solved@300=19/20
+[challenge] OLD-protocol h96-final bar (ARC-AGI-2): 0.9840@100 / 0.9999@300 / 119/120 cell-solved

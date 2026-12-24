@@ -1,0 +1,42 @@
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[reg-fit] train pool: 1000 eligible tasks | device=cuda | pop=16 gens=30 | targets=12x100steps | cppn 10steps | probe every 5
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+[reg-fit gen 1] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.8300
+[reg-fit gen 1] best_fit=0.9274 (loss=0.0783) mean_fit=0.9191 | phaseA=521s phaseB=151s total=672s
+[reg-fit gen 2] best_fit=0.9279 (loss=0.0777) mean_fit=0.9203 | phaseA=748s phaseB=150s total=898s
+[reg-fit gen 3] best_fit=0.9258 (loss=0.0801) mean_fit=0.9185 | phaseA=1080s phaseB=151s total=1231s
+[reg-fit gen 4] best_fit=0.9282 (loss=0.0773) mean_fit=0.9205 | phaseA=923s phaseB=145s total=1068s
+[reg-fit gen 5] best_fit=0.9301 (loss=0.0752) mean_fit=0.9220 | phaseA=879s phaseB=149s total=1028s
+[reg-fit gen 6] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.6826
+[reg-fit gen 6] best_fit=0.9273 (loss=0.0784) mean_fit=0.9198 | phaseA=874s phaseB=150s total=1025s
+[reg-fit gen 7] best_fit=0.9253 (loss=0.0807) mean_fit=0.9188 | phaseA=757s phaseB=153s total=910s
+[reg-fit gen 8] best_fit=0.9263 (loss=0.0795) mean_fit=0.9191 | phaseA=1262s phaseB=153s total=1415s
+[reg-fit gen 9] best_fit=0.9287 (loss=0.0768) mean_fit=0.9214 | phaseA=1100s phaseB=155s total=1255s
+[reg-fit gen 10] best_fit=0.9273 (loss=0.0784) mean_fit=0.9195 | phaseA=947s phaseB=155s total=1101s
+[reg-fit gen 11] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.8083
+[reg-fit gen 11] best_fit=0.9274 (loss=0.0782) mean_fit=0.9202 | phaseA=742s phaseB=129s total=871s
+[reg-fit gen 12] best_fit=0.9289 (loss=0.0766) mean_fit=0.9219 | phaseA=556s phaseB=125s total=682s
+[reg-fit gen 13] best_fit=0.9261 (loss=0.0798) mean_fit=0.9178 | phaseA=495s phaseB=125s total=621s
+[reg-fit gen 14] best_fit=0.9262 (loss=0.0797) mean_fit=0.9186 | phaseA=495s phaseB=134s total=629s
+[reg-fit gen 15] best_fit=0.9271 (loss=0.0786) mean_fit=0.9199 | phaseA=602s phaseB=134s total=736s
+[reg-fit gen 16] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.5592
+[reg-fit gen 16] best_fit=0.9301 (loss=0.0752) mean_fit=0.9223 | phaseA=512s phaseB=137s total=649s
+[reg-fit gen 17] best_fit=0.9281 (loss=0.0775) mean_fit=0.9204 | phaseA=661s phaseB=169s total=830s
+[reg-fit gen 18] best_fit=0.9268 (loss=0.0790) mean_fit=0.9189 | phaseA=763s phaseB=166s total=929s
+[reg-fit gen 19] best_fit=0.9268 (loss=0.0790) mean_fit=0.9196 | phaseA=817s phaseB=166s total=983s
+[reg-fit gen 20] best_fit=0.9276 (loss=0.0780) mean_fit=0.9205 | phaseA=797s phaseB=133s total=930s
+[reg-fit gen 21] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.7416
+[reg-fit gen 21] best_fit=0.9270 (loss=0.0788) mean_fit=0.9195 | phaseA=592s phaseB=126s total=718s
+[reg-fit gen 22] best_fit=0.9281 (loss=0.0774) mean_fit=0.9205 | phaseA=703s phaseB=141s total=844s
+[reg-fit gen 23] best_fit=0.9281 (loss=0.0775) mean_fit=0.9206 | phaseA=727s phaseB=164s total=890s
+[reg-fit gen 24] best_fit=0.9254 (loss=0.0806) mean_fit=0.9184 | phaseA=871s phaseB=169s total=1040s
+[reg-fit gen 25] best_fit=0.9278 (loss=0.0778) mean_fit=0.9203 | phaseA=709s phaseB=156s total=865s
+[reg-fit gen 26] probe (best-so-far, 50 steps): exact 0/5 mean_acc 0.5745
+[reg-fit gen 26] best_fit=0.9266 (loss=0.0792) mean_fit=0.9189 | phaseA=554s phaseB=134s total=688s
+[reg-fit gen 27] best_fit=0.9264 (loss=0.0795) mean_fit=0.9192 | phaseA=549s phaseB=133s total=682s
+[reg-fit gen 28] best_fit=0.9287 (loss=0.0767) mean_fit=0.9207 | phaseA=470s phaseB=144s total=614s
+[reg-fit gen 29] best_fit=0.9274 (loss=0.0783) mean_fit=0.9198 | phaseA=631s phaseB=132s total=764s
+[reg-fit gen 30] best_fit=0.9279 (loss=0.0777) mean_fit=0.9193 | phaseA=549s phaseB=126s total=675s
+[reg-fit] saved best genome (fit=0.9301, gen 16) -> genomes/cppn_arc_regression_fit_s0.pkl

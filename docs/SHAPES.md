@@ -42,9 +42,14 @@ Notes:
 | `target` | `[10, 30, 30]` | output of the selected query pair | only the top-left h x w block is real data |
 | `shape`, `demo_*_shape`, `query_in_shape` | `(h,w)` per grid | true (unpadded) size | used for truncation and for masking during scoring |
 
-Construction: one of the task's pairs is chosen at random to serve as the
-query; the remaining pairs are shuffled and the first `max_demos = 3` become
-the demos.
+Construction (CHALLENGE protocol, 2026-12-22): the demos are **ALL** of the
+task's train example pairs (no `max_demos` cap — the `max_demos` field is
+accepted for call compatibility and ignored). The query is the task's **real
+TEST input** and the target is the task's **real TEST output**. This replaced
+the old protocol, which held out one *train* pair as the query with ≤3 demos
+(leaky — the query was a training example). Because `D` is now the (variable)
+train-pair count rather than a fixed 3, the shapes above are per-episode
+variable in the demo dimension.
 
 ## 3. Flattening an episode into a token sequence (`episode_to_sequence`, :307-352)
 

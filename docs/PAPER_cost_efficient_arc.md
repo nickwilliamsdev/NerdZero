@@ -4,11 +4,31 @@
 **Author:** nerd-muzero project
 **Dataset:** ARC-AGI-2 official evaluation set (120 held-out tasks), with cross-version transfer to Kaggle-2024, Kaggle-2025, and ARC-2019
 
+> **SCORING CORRECTION (2026-12-22) — READ BEFORE QUOTING ANY NUMBER.** This
+> draft was written under the OLD eval protocol: adapt on ≤3 demos with a
+> held-out *train* pair as the query, predict that held-out train output, and
+> count cell accuracy ≥0.99 as "solved". That protocol was leaky (the query was
+> a training example, not the real test input). The eval has been corrected to
+> the **ARC-challenge protocol** — adapt on ALL train demos, predict the real
+> TEST output, score an **exact grid match** (every cell correct). Under it the
+> hidden-96 champion scores **0.9711 @100 / 0.9969 @300 mean cell accuracy /
+> 116-of-120 cell-solved** on ARC-AGI-2, with the exact-match solve count lower
+> still. The "119/120", "0.9999", and "held-out test grid" claims in the
+> abstract and tables below are SUPERSEDED and must not be quoted as current.
+> The cross-version transfer numbers (Kaggle-2024/2025, ARC-2019) were also
+> computed under the old protocol and need re-running before reuse.
+
 ---
 
 ## Abstract
 
 We present a system that solves 119 of the 120 official ARC-AGI-2 evaluation tasks (99.2%, mean pixel accuracy 0.9999) using a two-stage architecture: a small evolved network ("weight generator") that produces the weights of a second, task-agnostic solver network (~69k parameters), followed by a short gradient-based adaptation (Adam, 300 steps) on the task's training examples before predicting the held-out test grid. The entire searchable object is a 36 KB genome file. Scored with the identical protocol on three out-of-distribution task pools never used for training or model selection — Kaggle-2025 (120 tasks), Kaggle-2024 (400 tasks), and ARC-2019 (400 tasks) — the system transfers with 99.9–99.98% mean accuracy and solves 908 of 920 tasks (98.7%), demonstrating that the learned inductive bias generalizes across puzzle distributions rather than memorizing a single benchmark. We discuss the accuracy/cost tradeoff relative to frontier LLMs, the negative results that shaped the design (ES hypernetwork tuning, population scaling, architecture controllers), and the limits of the current approach.
+
+> **[SUPERSEDED — see correction above.]** The 119/120 and 0.9999 figures above
+> are from the old (leaky) protocol. Under the corrected ARC-challenge protocol
+> (adapt on all train demos, predict the real test output, exact grid match),
+> the system solves 116/120 by cell accuracy (mean 0.9969 @300) with a lower
+> exact-match solve count. Rewrite this abstract before any external use.
 
 ---
 

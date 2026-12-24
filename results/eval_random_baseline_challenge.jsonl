@@ -1,0 +1,3 @@
+{"genome": "random-init-s0", "version": "arcagi2", "task": "0934a4d8", "n_demos": 4, "n_nodes": 97, "n_conn": 581, "acc": {"200": 0.1111, "300": 0.9259}, "exact_match_300": 0}
+{"genome": "random-init-s0", "version": "arcagi2", "task": "135a2760", "n_demos": 2, "n_nodes": 97, "n_conn": 581, "acc": {"200": 0.5422, "300": 0.8074}, "exact_match_300": 0}
+{"genome": "random-init-s0", "version": "arcagi2", "task": "136b0064", "n_demos": 3, "n_nodes": 97, "n_conn": 581, "acc": {"200": 0.9925, "300": 1.0}, "exact_match_300": 1}

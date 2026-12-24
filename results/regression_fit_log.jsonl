@@ -1,0 +1,30 @@
+{"gen": 1, "best_fitness": 0.927398, "best_loss": 0.078286, "mean_fitness": 0.91913, "phaseA_s": 521.3, "phaseB_s": 150.9, "gen_s": 672.1, "probe_exact": "0/5", "probe_mean_acc": 0.83, "probe_tasks": ["9172f3a0", "4df5b0ae", "696d4842", "8be77c9e", "705a3229"]}
+{"gen": 2, "best_fitness": 0.927908, "best_loss": 0.077693, "mean_fitness": 0.920339, "phaseA_s": 748.0, "phaseB_s": 149.9, "gen_s": 897.9}
+{"gen": 3, "best_fitness": 0.925843, "best_loss": 0.080097, "mean_fitness": 0.918462, "phaseA_s": 1079.9, "phaseB_s": 151.4, "gen_s": 1231.3}
+{"gen": 4, "best_fitness": 0.928241, "best_loss": 0.077307, "mean_fitness": 0.920471, "phaseA_s": 922.7, "phaseB_s": 144.9, "gen_s": 1067.7}
+{"gen": 5, "best_fitness": 0.930065, "best_loss": 0.075194, "mean_fitness": 0.922035, "phaseA_s": 879.1, "phaseB_s": 149.0, "gen_s": 1028.1}
+{"gen": 6, "best_fitness": 0.927309, "best_loss": 0.078389, "mean_fitness": 0.919792, "phaseA_s": 874.5, "phaseB_s": 150.3, "gen_s": 1024.8, "probe_exact": "0/5", "probe_mean_acc": 0.6826, "probe_tasks": ["15113be4", "e4941b18", "f45f5ca7", "c62e2108", "890034e9"]}
+{"gen": 7, "best_fitness": 0.925344, "best_loss": 0.08068, "mean_fitness": 0.918824, "phaseA_s": 757.3, "phaseB_s": 153.1, "gen_s": 910.4}
+{"gen": 8, "best_fitness": 0.926328, "best_loss": 0.079532, "mean_fitness": 0.919056, "phaseA_s": 1262.0, "phaseB_s": 152.5, "gen_s": 1414.6}
+{"gen": 9, "best_fitness": 0.928697, "best_loss": 0.076777, "mean_fitness": 0.921371, "phaseA_s": 1100.4, "phaseB_s": 154.7, "gen_s": 1255.1}
+{"gen": 10, "best_fitness": 0.92728, "best_loss": 0.078422, "mean_fitness": 0.919461, "phaseA_s": 946.6, "phaseB_s": 154.5, "gen_s": 1101.1}
+{"gen": 11, "best_fitness": 0.92744, "best_loss": 0.078236, "mean_fitness": 0.920156, "phaseA_s": 742.0, "phaseB_s": 129.3, "gen_s": 871.3, "probe_exact": "0/5", "probe_mean_acc": 0.8083, "probe_tasks": ["b745798f", "17cae0c1", "7468f01a", "d23f8c26", "ae3edfdc"]}
+{"gen": 12, "best_fitness": 0.928869, "best_loss": 0.076578, "mean_fitness": 0.921875, "phaseA_s": 556.3, "phaseB_s": 125.2, "gen_s": 681.5}
+{"gen": 13, "best_fitness": 0.926062, "best_loss": 0.079841, "mean_fitness": 0.917752, "phaseA_s": 495.2, "phaseB_s": 125.3, "gen_s": 620.6}
+{"gen": 14, "best_fitness": 0.926183, "best_loss": 0.079701, "mean_fitness": 0.918639, "phaseA_s": 494.7, "phaseB_s": 133.8, "gen_s": 628.6}
+{"gen": 15, "best_fitness": 0.927105, "best_loss": 0.078627, "mean_fitness": 0.919908, "phaseA_s": 602.1, "phaseB_s": 134.1, "gen_s": 736.2}
+{"gen": 16, "best_fitness": 0.93007, "best_loss": 0.075188, "mean_fitness": 0.922342, "phaseA_s": 512.1, "phaseB_s": 137.2, "gen_s": 649.3, "probe_exact": "0/5", "probe_mean_acc": 0.5592, "probe_tasks": ["aaecdb9a", "22425bda", "bd4472b8", "7d419a02", "c444b776"]}
+{"gen": 17, "best_fitness": 0.928067, "best_loss": 0.077509, "mean_fitness": 0.920433, "phaseA_s": 661.0, "phaseB_s": 169.0, "gen_s": 830.0}
+{"gen": 18, "best_fitness": 0.92679, "best_loss": 0.078993, "mean_fitness": 0.918886, "phaseA_s": 763.1, "phaseB_s": 166.0, "gen_s": 929.1}
+{"gen": 19, "best_fitness": 0.926796, "best_loss": 0.078986, "mean_fitness": 0.919601, "phaseA_s": 816.8, "phaseB_s": 166.2, "gen_s": 983.0}
+{"gen": 20, "best_fitness": 0.927629, "best_loss": 0.078017, "mean_fitness": 0.920459, "phaseA_s": 797.0, "phaseB_s": 132.8, "gen_s": 929.8}
+{"gen": 21, "best_fitness": 0.926971, "best_loss": 0.078782, "mean_fitness": 0.919472, "phaseA_s": 592.0, "phaseB_s": 125.8, "gen_s": 717.8, "probe_exact": "0/5", "probe_mean_acc": 0.7416, "probe_tasks": ["3345333e", "be03b35f", "320afe60", "93c31fbe", "469497ad"]}
+{"gen": 22, "best_fitness": 0.928139, "best_loss": 0.077425, "mean_fitness": 0.920474, "phaseA_s": 702.7, "phaseB_s": 141.0, "gen_s": 843.7}
+{"gen": 23, "best_fitness": 0.928083, "best_loss": 0.07749, "mean_fitness": 0.920585, "phaseA_s": 726.6, "phaseB_s": 163.9, "gen_s": 890.5}
+{"gen": 24, "best_fitness": 0.925437, "best_loss": 0.08057, "mean_fitness": 0.918435, "phaseA_s": 870.7, "phaseB_s": 169.4, "gen_s": 1040.1}
+{"gen": 25, "best_fitness": 0.927791, "best_loss": 0.077829, "mean_fitness": 0.92026, "phaseA_s": 708.7, "phaseB_s": 156.4, "gen_s": 865.2}
+{"gen": 26, "best_fitness": 0.926627, "best_loss": 0.079183, "mean_fitness": 0.918893, "phaseA_s": 554.1, "phaseB_s": 134.1, "gen_s": 688.2, "probe_exact": "0/5", "probe_mean_acc": 0.5745, "probe_tasks": ["9def23fe", "a699fb00", "470c91de", "23b5c85d", "8886d717"]}
+{"gen": 27, "best_fitness": 0.926372, "best_loss": 0.07948, "mean_fitness": 0.919229, "phaseA_s": 549.1, "phaseB_s": 132.6, "gen_s": 681.7}
+{"gen": 28, "best_fitness": 0.928739, "best_loss": 0.076728, "mean_fitness": 0.92071, "phaseA_s": 470.1, "phaseB_s": 143.5, "gen_s": 613.6}
+{"gen": 29, "best_fitness": 0.927394, "best_loss": 0.07829, "mean_fitness": 0.91983, "phaseA_s": 631.1, "phaseB_s": 132.5, "gen_s": 763.6}
+{"gen": 30, "best_fitness": 0.927931, "best_loss": 0.077667, "mean_fitness": 0.919309, "phaseA_s": 548.6, "phaseB_s": 126.1, "gen_s": 674.7}

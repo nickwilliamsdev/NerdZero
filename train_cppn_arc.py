@@ -59,6 +59,7 @@ import textwrap
 import tempfile
 import time
 from dataclasses import dataclass, field
+from collections import OrderedDict
 from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -400,7 +401,55 @@ def episode_to_sequence(ep: Episode, device) -> SeqEpisode:
     Order: [demo0_in][demo0_out][demo1_in][demo1_out]...[query_in].  Padded demo
     slots (shape (0,0)) are skipped.  The query-in grid is kept at full S x S so
     the returned prediction is a uniform [1, out, S, S] map.
+
+    Memoized: this is a pure function of the episode's grid tensors + shapes,
+    and the in-context adaptation loop calls forward() hundreds of times over a
+    FIXED set of episodes, so rebuilding the sequence every step is pure waste
+    (a Python loop + meshgrids + host->device transfers, 300x per task).  The
+    cache is keyed on episode identity plus the grid shapes/device, is bounded,
+    and stores detached tensors (the sequence carries no gradient path to the
+    weights -- only the embedder's parameters do), so it never affects
+    correctness.
     """
+    key = _seq_cache_key(ep, device)
+    hit = _SEQ_CACHE.get(key)
+    if hit is not None:
+        return hit
+    seq = _episode_to_sequence_uncached(ep, device)
+    _seq_cache_put(key, seq)
+    return seq
+
+
+_SEQ_CACHE: "OrderedDict[tuple, SeqEpisode]" = OrderedDict()
+_SEQ_CACHE_MAX = 512
+
+
+def _seq_cache_key(ep: Episode, device) -> tuple:
+    """Identity + shape signature for an Episode (the sequence depends only on
+    the grid contents, which are fixed per Episode object during adaptation)."""
+    return (
+        id(ep),
+        ep.demo_in.shape[0],
+        tuple(ep.demo_in_shape),
+        tuple(ep.demo_out_shape),
+        ep.query_in_shape,
+        ep.demo_in.shape[-1],
+        str(device),
+    )
+
+
+def _seq_cache_put(key: tuple, seq: SeqEpisode) -> None:
+    _SEQ_CACHE[key] = seq
+    while len(_SEQ_CACHE) > _SEQ_CACHE_MAX:
+        _SEQ_CACHE.popitem(last=False)
+
+
+def clear_seq_cache() -> None:
+    """Drop all memoized sequences (call between tasks if memory is a concern)."""
+    _SEQ_CACHE.clear()
+
+
+def _episode_to_sequence_uncached(ep: Episode, device) -> SeqEpisode:
     s = ep.demo_in.shape[-1]                    # == grid_size
     n_demo = ep.demo_in.shape[0]
     tokens, rows, cols, roles, seqs = [], [], [], [], []

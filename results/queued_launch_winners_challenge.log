@@ -1,0 +1,65 @@
+[winner-queue] === scoring grid15-winner under challenge protocol at Tue Dec 22 04:29:02 PM UTC 2026 ===
+[winner-queue] === grid15-winner done at Wed Dec 23 02:23:49 AM UTC 2026 ===
+grid15-winner CHALLENGE protocol | version=arcagi2  | n=120
+  mean@100 = 0.9576
+  mean@300 = 0.9971
+  cell-solved@300 (acc>=0.99) = 117/120
+  EXACT-solved@300 (ARC-team scoring) = 113/120
+  hardest tasks @300:
+    271d71e2  acc300=0.7219  n_demos=3
+    8b7bacbf  acc300=0.9611  n_demos=4
+    a32d8b75  acc300=0.9800  n_demos=3
+    da515329  acc300=0.9926  n_demos=3
+    195c6913  acc300=0.9967  n_demos=3
+    6e4f6532  acc300=0.9976  n_demos=2
+    7b80bb43  acc300=0.9980  n_demos=2
+    0934a4d8  acc300=1.0000  n_demos=4
+[winner-queue] === scoring g30-bestseen under challenge protocol at Wed Dec 23 02:23:50 AM UTC 2026 ===
+[winner-queue] === g30-bestseen done at Wed Dec 23 10:07:14 AM UTC 2026 ===
+g30-bestseen CHALLENGE protocol | version=arcagi2  | n=120
+  mean@100 = 0.9637
+  mean@300 = 0.9961
+  cell-solved@300 (acc>=0.99) = 115/120
+  EXACT-solved@300 (ARC-team scoring) = 114/120
+  hardest tasks @300:
+    20a9e565  acc300=0.8571  n_demos=3
+    67e490f4  acc300=0.8810  n_demos=2
+    a32d8b75  acc300=0.9150  n_demos=3
+    da515329  acc300=0.9201  n_demos=3
+    269e22fb  acc300=0.9700  n_demos=5
+    409aa875  acc300=0.9922  n_demos=3
+    0934a4d8  acc300=1.0000  n_demos=4
+    135a2760  acc300=1.0000  n_demos=2
+[winner-queue] === scoring g30-final under challenge protocol at Wed Dec 23 10:07:14 AM UTC 2026 ===
+[winner-queue] === g30-final done at Wed Dec 23 05:08:46 PM UTC 2026 ===
+g30-final CHALLENGE protocol | version=arcagi2  | n=120
+  mean@200 = 0.9468
+  mean@300 = 0.9981
+  cell-solved@300 (acc>=0.99) = 115/120
+  EXACT-solved@300 (ARC-team scoring) = 102/120
+  hardest tasks @300:
+    b99e7126  acc300=0.9239  n_demos=3
+    981571dc  acc300=0.9633  n_demos=4
+    13e47133  acc300=0.9678  n_demos=3
+    edb79dae  acc300=0.9773  n_demos=2
+    195c6913  acc300=0.9867  n_demos=3
+    a32d8b75  acc300=0.9900  n_demos=3
+    221dfab4  acc300=0.9920  n_demos=2
+    6e4f6532  acc300=0.9929  n_demos=2
+[winner-queue] === scoring mcts-h96 under challenge protocol at Wed Dec 23 05:08:48 PM UTC 2026 ===
+[winner-queue] === mcts-h96 done at Thu Dec 24 02:28:40 AM UTC 2026 ===
+mcts-h96 CHALLENGE protocol | version=arcagi2  | n=120
+  mean@200 = 0.9954
+  mean@300 = 0.9999
+  cell-solved@300 (acc>=0.99) = 119/120
+  EXACT-solved@300 (ARC-team scoring) = 117/120
+  hardest tasks @300:
+    da515329  acc300=0.9896  n_demos=3
+    b99e7126  acc300=0.9952  n_demos=3
+    0934a4d8  acc300=1.0000  n_demos=4
+    135a2760  acc300=1.0000  n_demos=2
+    136b0064  acc300=1.0000  n_demos=3
+    13e47133  acc300=1.0000  n_demos=3
+    142ca369  acc300=1.0000  n_demos=3
+    16b78196  acc300=1.0000  n_demos=2
+[winner-queue] ALL winners complete

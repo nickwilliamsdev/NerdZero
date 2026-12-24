@@ -1,0 +1,19 @@
+[challenge:g30-bestseen:arcagi2] 120 official tasks at grid 30 | genome=genomes/cppn_arc_grid30_adam100_pop16_e12_s0.pkl.ckpt h=48 | device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+  [challenge:arcagi2] 10/120 done, 3487s elapsed (348.7s/task) (mean@300 1.0000, exact 10/10)
+  [challenge:arcagi2] 20/120 done, 5875s elapsed (293.8s/task) (mean@300 0.9914, exact 18/20)
+  [challenge:arcagi2] 30/120 done, 8217s elapsed (273.9s/task) (mean@300 0.9942, exact 28/30)
+  [challenge:arcagi2] 40/120 done, 10319s elapsed (258.0s/task) (mean@300 0.9955, exact 37/40)
+  [challenge:arcagi2] 50/120 done, 12373s elapsed (247.5s/task) (mean@300 0.9940, exact 46/50)
+  [challenge:arcagi2] 60/120 done, 14022s elapsed (233.7s/task) (mean@300 0.9950, exact 56/60)
+  [challenge:arcagi2] 70/120 done, 16195s elapsed (231.4s/task) (mean@300 0.9957, exact 66/70)
+  [challenge:arcagi2] 80/120 done, 18986s elapsed (237.3s/task) (mean@300 0.9963, exact 76/80)
+  [challenge:arcagi2] 90/120 done, 21456s elapsed (238.4s/task) (mean@300 0.9957, exact 85/90)
+  [challenge:arcagi2] 100/120 done, 23704s elapsed (237.0s/task) (mean@300 0.9962, exact 95/100)
+  [challenge:arcagi2] 110/120 done, 25944s elapsed (235.9s/task) (mean@300 0.9958, exact 104/110)
+  [challenge:arcagi2] 120/120 done, 27801s elapsed (231.7s/task) (mean@300 0.9961, exact 114/120)
+
+[challenge:g30-bestseen:arcagi2] g30-bestseen | n=120 mean@100=0.9637  mean@300=0.9961  cell-solved@300(>= 0.99)=115/120  EXACT-solved@300=114/120

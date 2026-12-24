@@ -1,0 +1,27 @@
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+
+[random-init PHENOTYPE seed=0] 69,146 params, no genome/CPPN in the loop
+  seed=0 5/20 | exact 5/5 | mean@300 1.0000 | 1891s elapsed
+  seed=0 10/20 | exact 9/10 | mean@300 0.9900 | 3498s elapsed
+  seed=0 15/20 | exact 11/15 | mean@300 0.9704 | 4519s elapsed
+  seed=0 20/20 | exact 13/20 | mean@300 0.9574 | 5376s elapsed
+[random-init PHENOTYPE seed=0] FINAL: exact 13/20  cell-solved 14/20  mean@300 0.9574
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:917: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+
+[random-init PHENOTYPE seed=1] 69,146 params, no genome/CPPN in the loop
+  seed=1 5/20 | exact 5/5 | mean@300 1.0000 | 6561s elapsed
+  seed=1 10/20 | exact 10/10 | mean@300 1.0000 | 8044s elapsed
+  seed=1 15/20 | exact 15/15 | mean@300 1.0000 | 9267s elapsed
+  seed=1 20/20 | exact 17/20 | mean@300 0.9927 | 10114s elapsed
+[random-init PHENOTYPE seed=1] FINAL: exact 17/20  cell-solved 17/20  mean@300 0.9927
+
+[random-init PHENOTYPE seed=2] 69,146 params, no genome/CPPN in the loop
+  seed=2 5/20 | exact 5/5 | mean@300 1.0000 | 11290s elapsed
+  seed=2 10/20 | exact 8/10 | mean@300 0.9989 | 12462s elapsed
+  seed=2 15/20 | exact 10/15 | mean@300 0.9970 | 13486s elapsed
+  seed=2 20/20 | exact 12/20 | mean@300 0.9952 | 14712s elapsed
+[random-init PHENOTYPE seed=2] FINAL: exact 12/20  cell-solved 17/20  mean@300 0.9952
+
+wrote results/eval_random_phenotype_baseline.jsonl

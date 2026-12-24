@@ -1,5 +1,19 @@
 # CPPN Meta-Learner for Few-Shot ARC — Method & Current State
 
+> **SCORING CORRECTION (2026-12-22).** Every "119/120", "0.9999", and
+> "held-out test grid" number below was produced under the OLD eval protocol:
+> adapt on ≤3 demos with a held-out *train* pair as the query, and count
+> cell accuracy ≥0.99 as "solved". That was leaky. The eval has since been
+> corrected to the **ARC-challenge protocol** — adapt on ALL train demos,
+> predict the real TEST output, and score an **exact grid match** (every cell
+> correct), the way the ARC team scores. Under the corrected protocol the
+> hidden-96 champion scores **0.9711 @100 / 0.9969 @300 mean cell accuracy /
+> 116-of-120 cell-solved**, with the exact-match solve count lower still (see
+> `results/eval_h96_challenge_all120.jsonl`, field `exact_match_300`). The
+> historical tables in this doc are kept as an accurate record of the OLD
+> protocol; do not quote them as current. See `docs/latest.md` §9 for the
+> current recipe and numbers.
+
 > The live research in this repo is **not** the original MuZero/NEAT ARC agent
 > (see `README.md` for that). It is a separate, single-file experiment in
 > `train_cppn_arc.py`: a neuroevolved CPPN that generates a small few-shot ARC

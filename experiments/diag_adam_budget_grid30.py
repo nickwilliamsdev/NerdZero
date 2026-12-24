@@ -12,6 +12,7 @@ random genome. 16 unseen tasks (seed 13) from the grid-30 eligible pool.
 """
 import pickle
 import random
+from typing import Optional
 
 import numpy as np
 import torch
@@ -35,7 +36,8 @@ SET_SEED = 13
 def adapt_curve(phen, ep, device, max_steps, adam_lr=0.01, reads=None):
     """Adapt `phen` on one episode up to max_steps with Adam; return a dict
     {budget: accuracy} read at each budget in `reads` (default BUDGETS) <=
-    max_steps."""
+    max_steps, plus "_pred_<step>": the raw [S,S] predicted colour grid at
+    that budget (for ARC-style EXACT grid-match scoring)."""
     if reads is None:
         reads = BUDGETS
     phen.train()
@@ -52,8 +54,42 @@ def adapt_curve(phen, ep, device, max_steps, adam_lr=0.01, reads=None):
         if step in reads:
             phen.eval()
             got[step] = T.episode_accuracy(phen, epd, device)
+            with torch.no_grad():
+                p = phen(epd).argmax(dim=1).squeeze(0)
+            got[f"_pred_{step}"] = p.detach().to("cpu")
             phen.train()
     return got
+
+
+def exact_grid_match(phen, ep, device, steps: Optional[int] = None):
+    """ARC-team-style scoring: 1.0 iff the predicted grid EXACTLY equals the
+    target grid over the target's true (unpadded) region, else 0.0.  Cell-wise
+    accuracy (episode_accuracy) is the soft companion metric; a task only
+    counts as SOLVED for the challenge under exact match.
+
+    `steps`: if given, run a fresh 300-step Adam adaptation (matching
+    eval/scoring protocol) before the final forward — the caller's `phen` is
+    left untouched.  If None, score the phenotype AS-IS (caller already
+    adapted it, e.g. via adapt_curve)."""
+    if steps is not None:
+        import torch.nn.functional as _F
+        phen.train()
+        opt = torch.optim.Adam(phen.parameters(), lr=0.01)
+        epd = T._ep_on_device(ep, device)
+        tgt = (epd.target.squeeze(0) * 9.0).round().long().unsqueeze(0)
+        for _ in range(steps):
+            opt.zero_grad()
+            loss = _F.cross_entropy(phen(epd), tgt)
+            loss.backward()
+            opt.step()
+    phen.eval()
+    epd = T._ep_on_device(ep, device)
+    with torch.no_grad():
+        pred = phen(epd).argmax(dim=1).squeeze(0)      # [S, S] colours
+        target = (epd.target.squeeze(0) * 9.0).round().long()
+    h, w = ep.shape
+    exact = bool(torch.all(pred[:h, :w] == target[:h, :w]).item())
+    return 1.0 if exact else 0.0
 
 
 def score(genome, eps, pc, neat_cfg, cfg, device, max_steps):

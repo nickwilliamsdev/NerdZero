@@ -1,17 +1,33 @@
 """Generate a Kaggle ARC Prize 2025 submission.csv from the best genome.
 
-FORMAT ASSUMPTION (flagged per reporting hygiene): the Kaggle rules pages
-are JS-rendered and could not be curl-verified from this host on
-2026-12-21. This script implements the documented ARC Prize 2025 Kaggle
-submission format:
+The champion genome is h96-final:
+    genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl
+(the same genome the 20-task challenge-protocol eval run used).
 
-    submission.csv
-      task_id,prediction
-      <8-hex task id>,<predicted output grid, flattened row-major, digits 0-9>
+SUBMISSION FORMAT (confirmed from the competition rules, 2026-12-22):
 
-One row per evaluation task. VERIFY the exact schema (column names, grid
-encoding) against the competition rules page before uploading; the writer
-is isolated in write_submission() so a mismatch is a one-line fix.
+    submission.json  -- a JSON object keyed by task_id:
+
+    {
+      "<8-hex task id>": [
+        {"attempt_1": [[c, ...], ...], "attempt_2": [[c, ...], ...]},
+        ...            # one dict per TEST INPUT, in test-input order
+      ],
+      ...
+    }
+
+  * Each predicted output is a 2-D list of integer colours (the TRUE,
+    unpadded grid -- no zero padding to 30x30).
+  * A task with multiple test inputs gets one dict per test input, in the
+    SAME order as the corresponding test inputs.
+  * BOTH "attempt_1" and "attempt_2" must be present for every output, even
+    when only one prediction is made. We duplicate the single prediction
+    into both attempts (safe: scoring takes the best attempt, and a
+    duplicate can only match).
+  * EVERY task_id in the evaluation set must appear in the file.
+
+The writer is isolated in write_submission() so any residual schema tweak
+is a one-line change.
 
 Model: the best accuracy/cost-ratio version on record — h96-final
 (genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt), gated d48/h4/L2,
@@ -27,8 +43,8 @@ Protocol per task (mirrors experiments/eval_g30_pop16_all120.py):
 
 Usage:
     .venv/bin/python experiments/kaggle_submit.py \
-        --genome genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt \
-        --out submissions/submission.csv [--limit N]
+        --genome genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl \
+        --out submissions/submission.json [--limit N]
 """
 from __future__ import annotations
 
@@ -47,6 +63,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import train_cppn_arc as T  # noqa: E402
 
 GRID = 30
+# Submission attempts: read the predicted test grid at 200 Adam steps
+# (attempt_1) and 300 (attempt_2).  One 300-step adaptation covers both.
+READ_ATTEMPTS = (200, 300)
 
 
 def load_kaggle2025_eval():
@@ -57,8 +76,8 @@ def load_kaggle2025_eval():
 
 
 def make_test_episode(task, grid_size: int, max_demos: int,
-                      rng: random.Random) -> T.Episode:
-    """Episode: demos = ALL train pairs, query = the task's TEST input.
+                      rng: random.Random, test_index: int = 0) -> T.Episode:
+    """Episode: demos = ALL train pairs, query = the task's TEST input #test_index.
 
     Challenge protocol (matches ARCStore.make_challenge_episode): every demo
     pair is used for adaptation (no max_demos cap), and the query is the real
@@ -67,6 +86,10 @@ def make_test_episode(task, grid_size: int, max_demos: int,
     query forward; the predicted grid comes from `predict_grid` on the
     adapted phenotype.  `max_demos`/`rng` are kept for call compatibility and
     ignored.
+
+    test_index selects WHICH test input is the query: a task with multiple
+    test inputs needs one episode (and one prediction) per test input, in
+    order.  The demos are identical across test inputs; only the query changes.
     """
     pairs = list(getattr(task, "train", []))
     if not pairs:
@@ -85,7 +108,11 @@ def make_test_episode(task, grid_size: int, max_demos: int,
     test_inputs = list(getattr(task, "test", []))
     if not test_inputs:
         raise ValueError(f"task {task.id} has no test inputs")
-    qx, = test_inputs[0][:1]
+    if test_index >= len(test_inputs):
+        raise ValueError(
+            f"task {task.id} has {len(test_inputs)} test inputs, "
+            f"requested index {test_index}")
+    qx, = test_inputs[test_index][:1]
     query_in, sh_qx = T._grid_to_tensor(qx, grid_size)
 
     # Target is unknown for test tasks; pad with zeros and mark shape via
@@ -133,8 +160,9 @@ def build_predictor(genome_path, device):
                                leaf_names=[f"c{i}" for i in range(pc.dim)],
                                node_names=["w"])
 
-    def predict(task, rng, steps=300):
-        ep = make_test_episode(task, GRID, cfg.max_demos, rng)
+    def predict(task, rng, steps=300, test_index=0, reads=READ_ATTEMPTS):
+        ep = make_test_episode(task, GRID, cfg.max_demos, rng,
+                               test_index=test_index)
         phen = T.build_phenotype(cfg).to(device)
         substrate = T._substrate_for(ep, pc, cfg)
         with torch.no_grad():
@@ -142,13 +170,22 @@ def build_predictor(genome_path, device):
         T.load_param_vector(phen, pc, W)
         # Adapt on the demos only: sgd_adapt trains on ep (demos+target);
         # for test tasks we must adapt on demos WITHOUT the fake target.
-        _adapt_on_demos(phen, ep, device, cfg, steps=steps)
-        return predict_grid(phen, ep, device)
+        # Snapshot the test-query grid at each read step (default 200/300 =
+        # submission attempt_1/attempt_2).
+        snaps = _adapt_on_demos(phen, ep, device, cfg, steps=steps,
+                                reads=set(reads))
+        if snaps:
+            # Return the snapshot at the LAST read step as the primary grid
+            # (backward compatible), and expose the full snapshot dict for
+            # two-attempt submission writing.
+            last = max(snaps)
+            return snaps[last], snaps
+        return predict_grid(phen, ep, device), {}
 
     return predict
 
 
-def _adapt_on_demos(phen, ep, device, cfg, steps=300):
+def _adapt_on_demos(phen, ep, device, cfg, steps=300, reads=None):
     """Adam adaptation on the demo pairs WITHOUT a query target.
 
     The phenotype was trained to predict query_out from (demo_in, demo_out,
@@ -158,6 +195,11 @@ def _adapt_on_demos(phen, ep, device, cfg, steps=300):
     with the OTHER demos as context. This matches the training objective
     (predict an output grid from demos + a query input) and gives the solver
     a task-specific gradient signal before we forward the real test query.
+
+    `reads`: optional set of step numbers at which to ALSO snapshot the
+    predicted test grid (returned as {step: grid}).  Submission attempts are
+    read at 200 (attempt_1) and 300 (attempt_2); 300 steps cover both in one
+    adaptation pass.
     """
     import torch.nn.functional as F
     phen.train()
@@ -196,6 +238,9 @@ def _adapt_on_demos(phen, ep, device, cfg, steps=300):
     # Move every adaptation episode to the device ONCE (avoid per-step
     # host<->device transfers, which dominated runtime under contention).
     adapt_epd = [T._ep_on_device(ae, device) for ae in adapt_eps]
+    q_epd = T._ep_on_device(ep, device)          # the real test-query episode
+    h, w = ep.query_in_shape
+    snapshots = {}
     # Round-robin over the adaptation episodes for `steps` total updates.
     for s in range(steps):
         epd = adapt_epd[s % len(adapt_epd)]
@@ -205,24 +250,59 @@ def _adapt_on_demos(phen, ep, device, cfg, steps=300):
         loss = F.cross_entropy(pred, target)
         loss.backward()
         opt.step()
+        if reads and (s + 1) in reads:
+            phen.eval()
+            with torch.no_grad():
+                g = phen(q_epd).argmax(dim=1).squeeze(0)[:h, :w]
+            snapshots[s + 1] = g.cpu().numpy().astype(np.int32)
+            phen.train()
     phen.eval()
+    return snapshots
 
 
 def write_submission(rows, out_path):
-    """Write submission.csv: task_id,prediction (flattened row-major)."""
+    """Write submission.json in the confirmed competition schema.
+
+    rows: list of (task_id, [list_of_attempt_grids, ...]) where the inner
+    list has ONE entry per test input, in test-input order, and each entry
+    is [grid_200, grid_300] -- the prediction read at 200 Adam steps
+    (attempt_1) and at 300 (attempt_2).  A missing second entry falls back
+    to duplicating the first (both attempts must always be present).
+
+    Schema (confirmed 2026-12-22):
+      { "<task_id>": [ {"attempt_1": [[c,...],...], "attempt_2": [...]}, ... ] }
+    """
+    import json
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    submission = {}
+    for task_id, per_input in rows:
+        attempts = []
+        for entry in per_input:
+            if isinstance(entry, (list, tuple)) and len(entry) == 2 \
+                    and all(np.asarray(e).ndim == 2 for e in entry):
+                g1, g2 = entry
+            else:  # single grid -> duplicate (attempt_2 == attempt_1)
+                g1 = g2 = entry
+            a1 = np.asarray(g1)
+            a2 = np.asarray(g2)
+            if a1.ndim != 2 or a2.ndim != 2:
+                raise ValueError(f"task {task_id}: predicted grid is not 2-D "
+                                 f"(shapes {a1.shape}, {a2.shape})")
+            attempts.append({
+                "attempt_1": [[int(v) for v in row] for row in a1],
+                "attempt_2": [[int(v) for v in row] for row in a2],
+            })
+        submission[str(task_id)] = attempts
     with open(out_path, "w") as f:
-        f.write("task_id,prediction\n")
-        for task_id, grid in rows:
-            flat = "".join(str(int(v)) for v in np.asarray(grid).reshape(-1))
-            f.write(f"{task_id},{flat}\n")
+        json.dump(submission, f)
+    return submission
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--genome",
-                    default="genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl.ckpt")
-    ap.add_argument("--out", default="submissions/submission.csv")
+                    default="genomes/cppn_arc_grid30_adam100_pop16_h96_s0.pkl")
+    ap.add_argument("--out", default="submissions/submission.json")
     ap.add_argument("--limit", type=int, default=None,
                     help="only score the first N tasks (smoke)")
     ap.add_argument("--steps", type=int, default=300,
@@ -245,16 +325,35 @@ def main():
     rng = random.Random(0)
     rows = []
     t0 = time.time()
+    n_preds = 0
     for i, task in enumerate(tasks):
-        grid = predict(task, rng, steps=args.steps)
-        rows.append((str(getattr(task, "id", "")), grid))
+        tid = str(getattr(task, "id", ""))
+        test_inputs = list(getattr(task, "test", []))
+        # One prediction per TEST INPUT, in test-input order (a task with
+        # multiple test outputs needs one dict per input -- confirmed format).
+        # Each entry is [grid@200, grid@300] = attempt_1 / attempt_2.
+        grids = []
+        for ti in range(len(test_inputs)):
+            _, snaps = predict(task, rng, steps=args.steps, test_index=ti)
+            r1, r2 = READ_ATTEMPTS
+            if r1 in snaps and r2 in snaps:
+                grids.append((snaps[r1], snaps[r2]))
+            elif snaps:
+                g = snaps[max(snaps)]
+                grids.append((g, g))
+            else:
+                raise RuntimeError(f"task {tid}: no adaptation snapshots")
+            n_preds += 1
+        rows.append((tid, grids))
         if (i + 1) % 10 == 0 or i + 1 == len(tasks):
             el = time.time() - t0
-            print(f"  {i+1}/{len(tasks)} done, {el:.0f}s elapsed "
-                  f"({el/(i+1):.1f}s/task)", flush=True)
+            print(f"  {i+1}/{len(tasks)} tasks done ({n_preds} predictions), "
+                  f"{el:.0f}s elapsed ({el/(i+1):.1f}s/task)", flush=True)
 
-    write_submission(rows, args.out)
-    print(f"wrote {args.out} ({len(rows)} rows)")
+    submission = write_submission(rows, args.out)
+    n_inputs = sum(len(v) for v in submission.values())
+    print(f"wrote {args.out}: {len(submission)} tasks, {n_inputs} test-input "
+          f"predictions (attempt_1 + attempt_2 each)")
 
 
 if __name__ == "__main__":

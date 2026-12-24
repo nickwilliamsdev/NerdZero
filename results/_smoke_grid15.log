@@ -1,0 +1,7 @@
+[challenge:grid15-winner:arcagi2] 2 official tasks at grid 30 | genome=genomes/cppn_arc_adam100_pop16_e12_s0.pkl h=48 | device=cuda
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+/home/nwilliamsdev/ai-dev/nerd_learner/nerd-muzero/train_cppn_arc.py:868: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=L)
+
+[challenge:grid15-winner:arcagi2] grid15-winner | n=2 mean@100=0.9899  mean@300=1.0000  solved@300=2/2

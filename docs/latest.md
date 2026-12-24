@@ -27,26 +27,32 @@ A one-paragraph version:
 pairs plus, at test time, a query input whose output we must predict.
 
 **An episode** is one task turned into tensors for one trial. Built by
-`ARCStore.make_episode`:
+`ARCStore.make_episode` (which delegates to `make_challenge_episode`, the
+ARC-challenge protocol):
 
-- Pick **one random example pair to be the query** (the thing we must
-  predict). The remaining pairs are the **demos** (the examples we are
-  allowed to look at). We keep up to `max_demos = 3` of them (shuffled).
+- The **demos are ALL of the task's train example pairs** (input → output).
+  There is no `max_demos` cap and no held-out train query — `max_demos` is
+  accepted for call compatibility and ignored.
+- The **query is the task's real TEST input**, and the **target is the
+  task's real TEST output**. This is the scored prediction: the model adapts
+  on the train demos, then must produce the test output. (The old protocol
+  instead held out one *train* pair as the query with ≤3 demos; that was
+  leaky and has been replaced.)
 - Every grid is **padded with zeros to a square `S × S`** (here `S = 30`,
   called `grid_size`), top-left anchored. Colours (0–9) are **divided by 9**
   so every cell is in `[0, 1]`.
 - The true (unpadded) height/width of each grid is remembered, so the
   sequence encoder can truncate to the real cells later.
 
-Resulting shapes (with `S = 30`, `D = 3` demo slots, `C = 10` colour
-classes):
+Resulting shapes (with `S = 30`, `D = ` number of train demos, `C = 10`
+colour classes):
 
 | tensor | shape | meaning |
 |---|---|---|
-| `demo_in`  | `[D, C, S, S]` | up to 3 input example grids |
-| `demo_out` | `[D, C, S, S]` | up to 3 output example grids |
-| `query_in` | `[C, S, S]`  | the input we must transform |
-| `target`   | `[C, S, S]`  | the true output (for scoring) |
+| `demo_in`  | `[D, C, S, S]` | ALL train input example grids |
+| `demo_out` | `[D, C, S, S]` | ALL train output example grids |
+| `query_in` | `[C, S, S]`  | the real TEST input we must transform |
+| `target`   | `[C, S, S]`  | the real TEST output (for scoring) |
 | `shape`    | `(h, w)`    | true size of the target grid |
 
 Only the top-left `h × w` of `target` is real; the rest is padding.
@@ -293,7 +299,7 @@ CPPN fan-in of the same delta meta-loss).
 |---|---|
 | `phenotype` | gated (dn + attn + conv, 3 branches) |
 | `grid_size` | 30 |
-| `max_demos` | 3 |
+| `max_demos` | (ignored — challenge protocol uses ALL train demos) |
 | `channels` / `out_channels` | 8 / 10 colours |
 | `attn_dim` / `attn_heads` / `attn_layers` | 48 / 4 / 2 |
 | `pop_size` | 16 (champion) · 32 (pop A/B, rejected) |
@@ -307,10 +313,23 @@ CPPN fan-in of the same delta meta-loss).
 | `seed` | 0 |
 
 **Reference results** (all 120 official test tasks, grid 30):
-the hidden-96 genome (`cppn_arc_grid30_adam100_pop16_h96_s0.pkl`) scores
-**0.9840 @100 / 0.9999 @300 / 119 solved** — the current champion (capacity
-A/B confirmed: hidden 48→96 gained +0.012 @100 over the old h48 champion).
-A random init scores 0.7731 / 0.9183 / 42, so the genome is load-bearing
-(it solves the hard tasks that Adam-from-random cannot). The population
-A/B (16→32) went the other way: 0.9567 @100 — bigger populations hurt
+
+Scoring was corrected on 2026-12-22 to the **ARC-challenge protocol**: adapt on
+ALL train demos, predict the real TEST output, and score an **exact grid match**
+(every cell correct) — the way the ARC team scores.  The old protocol held out a
+*train* pair as the query with ≤3 demos and used cell accuracy ≥0.99 as
+"solved", which was leaky.
+
+- **OLD protocol (superseded):** h96-final scored 0.9840 @100 / 0.9999 @300 /
+  119-of-120 cell-solved.
+- **CHALLENGE protocol (current):** h96-final scores **0.9711 @100 / 0.9969
+  @300 mean cell accuracy / 116-of-120 cell-solved**, with the exact-match solve
+  count lower still (reported per-run in `results/eval_h96_challenge_all120.jsonl`
+  under `exact_match_300`).  The drop vs the old number is the removed leakage —
+  the 119/120 was real skill, not a scoring artifact, but exact-match is the
+  honest bar.
+
+A random init scores 0.7731 / 0.9183 / 42 under the old protocol, so the genome
+is load-bearing (it solves the hard tasks that Adam-from-random cannot). The
+population A/B (16→32) went the other way: 0.9567 @100 — bigger populations hurt
 under the rotating-12 eval (selection noise).

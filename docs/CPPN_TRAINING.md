@@ -1,5 +1,12 @@
 # nerd-muzero — CPPN meta-training: how it works (2026-11-13)
 
+> **NOTE (2026-12-22):** this is a historical running log. All scores in it were
+> measured under the OLD (leaky) eval protocol (≤3 demos, held-out *train*
+> query, cell accuracy ≥0.99 = solved). Eval has since been corrected to the
+> ARC-challenge protocol (ALL demos, real TEST input→output, exact grid match);
+> current honest numbers: h96-final 116/120 cell-solved, mean 0.9969 @300. See
+> `docs/latest.md`.
+
 The live research line in this repo is **not** the original MuZero/NEAT ARC
 agent (`scripts/train_arc.py`, `nerd_muzero/`); it is a separate, self-contained
 experiment: **a neuroevolved CPPN that generates a small few-shot ARC solver,

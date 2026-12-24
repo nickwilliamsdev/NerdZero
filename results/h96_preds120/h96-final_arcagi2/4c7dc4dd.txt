@@ -1,0 +1,13 @@
+task 4c7dc4dd  exact_match=1  acc300=1.0000  n_demos=2
+PREDICTED:
+2 4 2 4 2
+4 2 0 2 4
+2 0 0 0 2
+4 2 0 2 4
+2 4 2 4 2
+TARGET:
+2 4 2 4 2
+4 2 0 2 4
+2 0 0 0 2
+4 2 0 2 4
+2 4 2 4 2

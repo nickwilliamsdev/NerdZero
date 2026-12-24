@@ -1,5 +1,12 @@
 # Retrospective — the CPPN ARC meta-learner line
 
+> **NOTE (2026-12-22):** all scores in this retrospective were measured under
+> the OLD (leaky) eval protocol — ≤3 demos, held-out *train* query, cell
+> accuracy ≥0.99 as "solved". Eval has been corrected to the ARC-challenge
+> protocol (ALL demos, real TEST input→output, exact grid match). Current
+> honest numbers: h96-final 116/120 cell-solved, mean 0.9969 @300, with a lower
+> exact-match count. See `docs/latest.md`.
+
 A sit-down with what we've done so far: the algorithm, the effort
 actually spent, the score curve over time, what worked, what didn't, and
 where we are right now. Companion docs: `RESEARCH.md` (method),
